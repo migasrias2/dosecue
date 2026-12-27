@@ -21,7 +21,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-.app{display:grid;grid-template-columns:minmax(0,1fr);max-width:1520px;margin:auto}
+.app{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
 aside{padding:24px clamp(16px,2.2vw,28px) 6px;display:flex;flex-direction:column;gap:20px}
 .brand{font-size:21px;font-weight:600;letter-spacing:-.045em}
 #tabs{display:flex;gap:22px}#tabs button{background:none;box-shadow:none;padding:0;border-radius:6px;font-size:32px;line-height:1.1;letter-spacing:-.045em;color:#6b6b6b}#tabs [aria-pressed=true]{color:var(--ink)}
@@ -84,7 +84,7 @@ main{padding:24px clamp(16px,2.2vw,32px) 56px}
 </section>
 <div id="review">
 <style>
-#review{display:grid;gap:34px}.head{display:grid;gap:24px}#stats{display:flex;flex-wrap:wrap;gap:14px clamp(24px,5vw,76px)}#stats div{display:flex;align-items:flex-start;gap:6px}#stats .dot{font-size:48px}#stats .pill:not(.lime){background:#f0f0f0}
+#review{display:grid;gap:34px}.head{display:grid;gap:24px}.title-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px}#stats{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:14px clamp(24px,4vw,64px);margin-left:auto}#stats div{display:flex;align-items:flex-start;gap:6px}#stats .dot{font-size:48px}#stats .pill:not(.lime){background:#f0f0f0}@media(max-width:619px){#stats{justify-content:flex-start;margin-left:0}}
 /* progress: one column of dots per item, a dot per flag, filled in once decided */
 #strip{display:flex;align-items:center;gap:8px;background:var(--row);border-radius:40px;padding:7px;min-height:78px}
 #go{flex:none;min-height:64px;border-radius:32px;padding:8px 24px;text-align:left;line-height:1.3;background:linear-gradient(180deg,#fff,#f8f8f8);box-shadow:0 6px 18px -10px #0003}#go b{display:block;font-weight:500}
@@ -114,7 +114,7 @@ main{padding:24px clamp(16px,2.2vw,32px) 56px}
 @media(min-width:620px){#hero{grid-template-columns:repeat(2,minmax(0,1fr))}.first{grid-column:1/-1;min-height:0}}
 @media(min-width:1280px){#hero{grid-template-columns:repeat(3,minmax(0,1fr))}.first{grid-column:auto;min-height:300px}}
 </style>
-<section class="head"><h1 id="title"></h1><div id="stats"></div>
+<section class="head"><div class="title-row"><h1 id="title"></h1><div id="stats"></div></div>
 <div id="strip"><button id="go"></button><div id="cols" aria-hidden="true"></div></div>
 <div id="hero"><div id="risk" class="glow"></div><div id="kidney" class="glow"></div><div class="first" id="checks"></div></div></section>
 <style>
