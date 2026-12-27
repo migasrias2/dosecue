@@ -93,11 +93,6 @@ main{padding:24px clamp(16px,2.2vw,32px) 56px}
 <div id="review">
 <style>
 #review{display:grid;gap:34px}.head{display:grid;gap:24px}.title-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px}#stats{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:14px clamp(24px,4vw,64px);margin-left:auto}#stats div{display:flex;align-items:flex-start;gap:6px}#stats .dot{font-size:48px}#stats .pill:not(.lime){background:#f0f0f0}@media(max-width:619px){#stats{justify-content:flex-start;margin-left:0}}
-/* progress: one column of dots per item, a dot per flag, filled in once decided */
-#strip{display:flex;align-items:center;gap:8px;background:var(--row);border-radius:40px;padding:7px;min-height:78px}
-#go{flex:none;min-height:64px;border-radius:32px;padding:8px 24px;text-align:left;line-height:1.3;background:linear-gradient(180deg,#fff,#f8f8f8);box-shadow:0 6px 18px -10px #0003}#go b{display:block;font-weight:500}
-#cols{flex:1;display:flex;justify-content:space-evenly;align-items:flex-end;height:46px;padding-right:20px}.col{display:grid;gap:4px;justify-items:center;align-content:end}.col i{width:7px;height:7px;border-radius:50%;background:var(--o)}.col.done i{background:var(--ink)}.col.pop i{animation:pop .6s var(--ease) both}.col.pop i:nth-child(2){animation-delay:.07s}.col.pop i:nth-child(3){animation-delay:.14s}@keyframes pop{40%{transform:scale(2.1);background:var(--lime)}}
-.col.now::after{content:"";width:2px;height:9px;background:var(--ink)}
 .o-high{--o:#ea2c67}.o-moderate{--o:#ff8a1f}.o-low{--o:#5b8def}.o-none{--o:#a3a3a3}.o-new{--o:#58b13c}
 #hero{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 .glow,.first{border-radius:38px;min-height:280px;padding:32px 24px 28px;display:flex;flex-direction:column}
@@ -123,7 +118,6 @@ main{padding:24px clamp(16px,2.2vw,32px) 56px}
 @media(min-width:1280px){#hero{grid-template-columns:repeat(3,minmax(0,1fr))}.first{grid-column:auto;min-height:300px}}
 </style>
 <section class="head"><div class="title-row"><h1 id="title"></h1><div id="stats"></div></div>
-<div id="strip"><button id="go"></button><div id="cols" aria-hidden="true"></div></div>
 <div id="hero"><div id="risk" class="glow"></div><div id="kidney" class="glow"></div><div class="first" id="checks"></div></div></section>
 <style>
 #meds{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));margin:18px 0 10px}
@@ -134,7 +128,6 @@ main{padding:24px clamp(16px,2.2vw,32px) 56px}
 @media(hover:hover){.med:hover:not(:disabled){transform:translateY(-6px);background:#fff;box-shadow:var(--sh2)}.med[aria-pressed=true]:hover:not(:disabled){box-shadow:0 2px 4px #0000000a,0 18px 30px -14px color-mix(in srgb,var(--o),transparent 68%),0 42px 60px -28px color-mix(in srgb,var(--o),transparent 48%)}
 .med:hover .caps span{transform:translateY(-9px) rotate(-16deg) scale(1.08)}.med:hover .caps::before{transform:scale(.8);opacity:.6}.med:hover .caps span::after{transform:translateX(150%)}}
 .enter .title-row{animation:panelIn .46s cubic-bezier(.22,1,.36,1) backwards}
-.enter #strip{animation:panelIn .5s cubic-bezier(.22,1,.36,1) .05s backwards}
 .enter #hero>*{animation:cardIn .58s cubic-bezier(.22,1,.36,1) backwards}
 .enter #hero>:nth-child(1){animation-delay:.09s}.enter #hero>:nth-child(2){animation-delay:.14s}.enter #hero>:nth-child(3){animation-delay:.19s}
 .enter #medsec>h2,.enter #medsec>.small{animation:panelIn .48s cubic-bezier(.22,1,.36,1) .18s backwards}
@@ -220,8 +213,6 @@ function note(){const f=st.facts,p=f.patient,k=f.kidney,it=items(),todo=it.filte
  $('left').textContent=!it.length?'Check a case first.':todo.length?`${it.length-todo.length} of ${it.length} decided. You can copy the note once everything is decided.`:'Everything is decided. Read it through before you copy it.';
  $('out').textContent=['Medication regimen review',[p.age&&`${p.age}-year-old`,p.sex].filter(Boolean).join(' ')+(k.egfr?`, eGFR ${Math.round(k.egfr)} (${k.stage})`:', kidney function not available'),'',...meds.map((m,n)=>`${n+1}. ${m.name}${m.sub?` (${m.sub})`:''}${m.dose?' '+m.dose:''}: ${plan(m)||'not decided yet'}`),...(add.length?['','Also recommended:',...add.map(x=>`- ${x.title?x.title+': ':''}${plan(x)}`)]:[]),...(f.missing.length?['',`Please provide: ${f.missing.join(', ')}.`]:[]),'','Reviewed by:'].join('\n');
  $('copy').disabled=todo.length>0||!it.length;$('undo').disabled=!st.log.length;
- $('go').innerHTML=`<b>${it.length-todo.length} of ${it.length} decided</b><span class="small">${todo.length?'Next: '+esc(todo[0].name):'Open the note'}</span>`;
- $('cols').innerHTML=it.map((x,n)=>`<span class="col o-${x.level} ${done(x)?'done':''} ${n===st.sel?'now':''} ${x.key===just?'pop':''}">${'<i></i>'.repeat(Math.min(3,Math.max(1,x.flags.length)))}</span>`).join('');
  it.forEach((x,n)=>{const b=document.querySelector(`#meds [data-n="${n}"] .bar`);if(b&&!!b.querySelector('svg')!==done(x))b.lastElementChild.innerHTML='<span class="now"></span>'+(done(x)?svg('ok'):'')});
  const nx=$('next');if(nx&&it[st.sel])nx.className=done(it[st.sel])?'lime':''}
 
@@ -280,7 +271,7 @@ function draw(){const f=st.facts,p=f.patient,k=f.kidney,c=st.check,has=f.meds.le
  document.body.classList.toggle('adding',isAdding);
  syncCases(n,leftAdding&&innerWidth<1080);
  $('title').textContent=has?([p.age&&`${p.age}-year-old`,p.sex].filter(Boolean).join(' ')||'Age and sex not given'):st.text.trim()?'No medications found in this note':'Paste a case note to begin';
- for(const x of['stats','strip','hero','medsec'])$(x).hidden=!has;
+ for(const x of['stats','hero','medsec'])$(x).hidden=!has;
  $('stats').innerHTML=[[f.meds.length,'Medications','lime'],[hi,'High risk',''],[f.meds.filter(m=>m.taper).length,'Need a taper if stopped',''],[f.meds.filter(m=>m.level==='none').length,'No flag found','']].map(([a,b,c])=>`<div><span class="dot">${a}</span><span class="pill ${c}">${b}</span></div>`).join('');
  $('risk').className='glow '+(hi?'g-risk':'g-clear');$('risk').innerHTML=`<p>High-risk medications</p><div><span class="dot">${hi}</span><p>of ${f.meds.length} on the list</p></div><div class="mat" aria-hidden="true">${f.meds.map((m,i)=>`<i style="--n:${i}" class="${i<hi?'on':''}"></i>`).join('')}</div>`;
  const kv=k.egfr??k.crcl,at=Math.min(24,Math.round((kv||0)/5));
@@ -361,7 +352,6 @@ const fine=()=>$('fine').textContent='Leave out names and record numbers. '+(ser
  const paint=T=>{const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(!w)return;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);const t=T/1000;
   for(let y=C/2;y<h;y+=C)for(let x=C/2;x<w;x+=C){const u=(x/w-.5)/.62,v=y/h/.94,e=Math.hypot(u,v)-.8;if(e<-.2)continue;let s=Math.min(1,(e+.2)*1.7)*(.62+.38*Math.sin(x*.021+t*.7)*Math.sin(y*.027-t*(busy?5:.5)));const q=Math.exp(-((x-m.x)**2+(y-m.y)**2)/7000);s=Math.min(1.25,s+q*.8*Math.min(1,(e+.2)*4));if(s<.1)continue;g.globalAlpha=.2+.5*s;g.fillStyle=q>.35?'#fff':(Math.abs(Math.sin(x*12.9898+y*78.233)*43758.5453)%1<.78?'#7f9000':'#fbffd0');g.beginPath();g.arc(x,y,s*3.1,0,7);g.fill()}};
  const go=T=>{if(!on)return;paint(T);requestAnimationFrame(go)};new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v&&calm.matches)return paint(4000);if(v&&!on){on=true;requestAnimationFrame(go)}else if(!v)on=false}).observe(cv)}
-$('go').onclick=()=>{const n=items().findIndex(i=>!done(i));if(n<0)return show('note');pick(n);$('one').scrollIntoView({block:'center'})};
 $('meds').onclick=e=>{const b=e.target.closest('[data-n]');if(b)pick(+b.dataset.n)};
 $('one').onclick=e=>{const ph=e.target.closest('[data-p]');if(ph)return shoot(ph.dataset.p);const g=e.target.closest('[data-go]');if(g)return step(g.dataset.go);const b=e.target.closest('[data-k]');if(!b)return;const x=items()[st.sel],old=st.dec[x.key],k=b.dataset.k;st.log.push([x.key,old]);just=x.key;$('one').classList.add('still');
  st.dec[x.key]={k,t:k==='change'?(old?.k==='change'?old.t:x.full||''):''};one();($('own')||document.querySelector(`#one [data-k=${k}]`))?.focus()};
