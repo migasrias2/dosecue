@@ -42,16 +42,19 @@ api.facts("82 yo woman, 54 kg, falls. Meds: Ambien 10 mg qhs, glipizide 5 mg. Cr
 
 50 messy, made-up case notes (typos, brand names, missing labs), graded automatically by `benchmark/grade.py`:
 
-| Setup | Errors found | Tapers given when needed | Answers cut off |
-|---|---|---|---|
-| Untrained Qwen3.5-4B | 15 | 22 of 42 | 10 |
-| Untrained Qwen3.5-4B + rules | 0 | 29 of 42 | 3 |
-| Fine-tuned (run 3b) + rules | 0 | 41 of 42 | 0 |
-| Fine-tuned (run 3c) + rules | 0 | 37 of 42 | 0 |
+| Setup | Errors found | Tapers given when needed | Answers cut off | Average length |
+|---|---|---|---|---|
+| Untrained Qwen3.5-4B, no rules | 15 | 22 of 42 | 10 | 1,686 tokens |
+| Untrained Qwen3.5-4B + rules | 2 | 38 of 42 | 3 | 1,560 tokens |
+| **GeriRx: Run 5 + rules** | **0** | **41 of 42** | **0** | **746 tokens** |
 
 "Errors" are a wrong kidney stage, a sudden stop of a drug that needs a taper, an invented drug, or an answer about the wrong patient.
 
-**Read these with care.** The grader uses the same rules that feed the model its facts, so it can't see mistakes outside those rules. The latest adapter, Run 5, isn't in the table yet. In a blind review of 10 hard cases it averaged 4.15 out of 5, against 3.45 for run 3c, but an AI did that scoring.
+**Read these with care.** The grader uses the same rules that feed the model its facts, so it can't see mistakes outside those rules.
+
+**What the numbers support.** Most of the safety gain comes from the rules. Training's clear effect is notes less than half as long, in all 50 cases. The gaps between the last two rows in tapers (95% interval: -4 to +19 points), errors and cut-off answers are too small to be sure of with 50 cases.
+
+The first row was run on 7 December with the raw notes. The other two were run on 27 December with the current rules (`benchmark/results/run5_vs_untrained.csv`). An earlier version of the rules gave the untrained model 29 of 42 tapers. In a separate blind review of 10 hard cases, Run 5 averaged 4.15 out of 5 against 3.45 for an earlier adapter, but an AI did that scoring.
 
 ## What's here
 

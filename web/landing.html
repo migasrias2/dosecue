@@ -127,7 +127,7 @@ section.b{padding-block:clamp(76px,11vw,150px)}
 .glow .dot{font-size:clamp(84px,9vw,128px);font-variant-numeric:tabular-nums}.glow p{max-width:24ch;text-wrap:balance}
 .g1{--cast:#1c7d2cb3;--rim:#e4c29c;--fill:linear-gradient(180deg,#8d6a34 0,#457d2e 24%,#1c7d2c 48%,#0f5a1c 84%,#2a7534 100%)}
 .g2{--cast:#c24d05b3;--rim:#c3ccd6;--fill:radial-gradient(ellipse 74% 78% at 56% 54%,#b84300 0,#c24a06 52%,#c9603f 100%)}
-.g3{--cast:#c01349b3;--rim:#f2b6bd;--fill:radial-gradient(ellipse 70% 74% at 50% 52%,#b30a42 0,#c9154a 55%,#d23a64 100%)}
+.g3{--cast:#4a525d99;--rim:#cfd3d8;--fill:radial-gradient(ellipse 72% 76% at 50% 52%,#30353c 0,#474e57 55%,#666e78 100%)}
 @media(max-width:860px){#nums{grid-template-columns:1fr}.glow{min-height:300px}}
 
 /* limits and questions */
@@ -155,8 +155,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;p
 <li><a href="#hero" data-nav="0" aria-current="location">Overview</a></li>
 <li><a href="#checked" data-nav="1">What it checks</a></li>
 <li><a href="#how" data-nav="2">How it works</a></li>
-<li><a href="#limits" data-nav="3">Limits</a></li>
-<li><a href="#questions" data-nav="4">Questions</a></li>
+<li><a href="#results" data-nav="3">Results</a></li>
+<li><a href="#limits" data-nav="4">Limits</a></li>
+<li><a href="#questions" data-nav="5">Questions</a></li>
 </ul>
 <span class="nav-active-label" id="nav-active-label" aria-hidden="true">Overview</span>
 <div class="nav-right">
@@ -173,8 +174,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;p
 <li><a href="#hero" data-nav="0" aria-current="location"><span>Overview</span><span class="here">You are here</span></a></li>
 <li><a href="#checked" data-nav="1"><span>What it checks</span></a></li>
 <li><a href="#how" data-nav="2"><span>How it works</span></a></li>
-<li><a href="#limits" data-nav="3"><span>Limits</span></a></li>
-<li><a href="#questions" data-nav="4"><span>Questions</span></a></li>
+<li><a href="#results" data-nav="3"><span>Results</span></a></li>
+<li><a href="#limits" data-nav="4"><span>Limits</span></a></li>
+<li><a href="#questions" data-nav="5"><span>Questions</span></a></li>
 </ul>
 <div class="nav-menu-foot"><a class="btn lime" data-app href="index.html">Open the demo<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div>
@@ -223,7 +225,15 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;p
 <li class="rv"><span class="dot" aria-hidden="true">3</span><h3>Rules check the draft</h3><p>They correct known slips and warn about the rest. Then you accept, change or reject each line.</p></li>
 </ol></section>
 
-<!--RESULTS-->
+<section class="b wrap" id="results" style="padding-top:0">
+<div class="top rv"><h2>What we measured</h2><p class="lead">We gave GeriRx 50 messy, made-up case notes and graded every answer automatically.</p></div>
+<div id="nums" class="rv">
+<div class="glow g1"><p>Errors found</p><span class="dot" data-from="15" data-to="0">0</span><p>The same model without our rules or training made 15</p></div>
+<div class="glow g2"><p>Tapers given</p><span class="dot" data-to="41">41</span><p>of 42 drugs that shouldn't be stopped at once</p></div>
+<div class="glow g3"><p>Percent shorter notes</p><span class="dot" data-to="52">52</span><p>than the untrained model writes with the same rules</p></div>
+</div>
+<p class="small" style="margin-top:18px;max-width:86ch">Zero errors found doesn't mean zero errors. The grader uses the same rules as GeriRx, so it can't see mistakes outside them, and no pharmacist has reviewed the answers yet.</p>
+</section>
 
 <section class="b wrap" id="limits" style="padding-top:0">
 <div class="top rv"><h2>What it can't do</h2></div>
@@ -356,7 +366,7 @@ document.querySelectorAll('.scene').forEach(e=>{const D=new Dots(e.querySelector
 
 /* navigation 17: condense into centered pill with sliding scroll-spy */
 {const bar=$('nav-bar'),ul=$('nav-links'),ind=$('nav-ind'),lab=$('nav-active-label'),tgl=$('nav-toggle'),menu=$('nav-menu'),root=$('site-nav');
- const SECS=[{id:'hero',label:'Overview'},{id:'checked',label:'What it checks'},{id:'how',label:'How it works'},{id:'limits',label:'Limits'},{id:'questions',label:'Questions'}];
+ const SECS=[{id:'hero',label:'Overview'},{id:'checked',label:'What it checks'},{id:'how',label:'How it works'},{id:'results',label:'Results'},{id:'limits',label:'Limits'},{id:'questions',label:'Questions'}];
  const deskLinks=[...ul.querySelectorAll('a[data-nav]')],mobLinks=[...menu.querySelectorAll('a[data-nav]')];
  const isDesk=()=>innerWidth>=960;
  let active=0,condensed=false,menuOpen=false,locked=false,raf=0,settle=0,closeT=0,wTimer=0;
