@@ -1,7 +1,7 @@
 [project]
 name = "dosecue"
 version = "0.1.0"
-description = "Local-first deprescribing co-pilot: a rules engine, a small fine-tuned model and a review app"
+description = "Polypharmacy practice for doctors: made-up cases, a rules engine and a small fine-tuned model"
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.10"

@@ -8,3 +8,7 @@ __pycache__/
 out/
 adapters/
 .DS_Store
+build/
+.vercel/
+docs/landing-previous.html
+review-walkthrough.html

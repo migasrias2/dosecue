@@ -1,46 +1,72 @@
 # DoseCue
 
-**Every pill needs a reason to stay.** DoseCue helps a consultant pharmacist review an older patient's medication list. It flags what may no longer help, shows the rule behind each flag and drafts the taper. The pharmacist decides on every line.
+**Get better at polypharmacy.** DoseCue is practice for doctors and doctors in training. You open a made-up patient with a messy medication list, make your own call on every drug, then compare it with safety rules and a drafted plan.
+
+![DoseCue landing page](docs/screenshot.png)
 
 > [!WARNING]
-> **Research prototype. Not for real patients.** Every case here is made up, and no pharmacist has reviewed the model's answers yet. The rules cover part of the 2023 AGS Beers Criteria, were written from memory and still need checking against the published tables.
+> **Practice prototype. Not for real patients.** Every case is made up. No doctor or pharmacist has reviewed the model's answers yet. The rules cover part of the 2023 AGS Beers Criteria, were written from memory and still need checking against the published tables.
 
-## How it works
+## Why
 
-1. **Rules read the note.** Code pulls out each drug and dose, resolves brand names and typos, works out kidney function and runs the safety rules.
-2. **A small model writes the draft.** It gets the note plus those checked facts. The model is Qwen3.5-4B with an 83 MB LoRA adapter trained on [Adaption](https://adaptionlabs.ai) AutoScientist.
-3. **Rules check the draft.** They correct known slips and warn about the rest.
-4. **The pharmacist decides.** Accept, edit or reject each line, then copy the note.
+Reviewing a long medication list is hard to practise. Real charts are messy, and a textbook question tells you what to look for. DoseCue gives you the mess first: typos, brand names, missing labs, one drug treating another drug's side effect. You decide before you see any flags.
 
-The model never decides a fact: kidney stages, dose limits and taper requirements all come from code in `dosecue/`.
+## How a case works
+
+1. **First priority.** Read the note and say what you would deal with first.
+2. **Reflection.** A few questions to make you look again. Nothing is marked right or wrong.
+3. **Medications.** One drug at a time: how risky is it, what would you do, and why?
+4. **Compare.** Your answers appear beside the rules and the drafted plan. Keep yours or change it, then copy a practice note.
+
+There is no score. Neither the rules nor the draft is a verified answer, and finding the draft's mistakes is part of the practice.
 
 ## Try it
 
-No model or GPU needed. The rules run on your machine, and new cases get live flags. Drafts are saved answers for three sample cases.
+You need Python 3.10 or newer. There is nothing to install.
 
 ```bash
 git clone https://github.com/migasrias2/gerirx && cd gerirx
-pip install -e .
-python web/dev.py          # review app at localhost:5173, landing page at /landing.html
+python3 web/dev.py
 ```
 
-To get live drafts, you need a GPU and the adapter. It isn't in this repo yet:
+This opens the landing page at `localhost:5173`. The app is at `/app.html`.
+
+The three built-in cases come with saved drafts. You can also paste a case you made up under **New patient**. The rules check it in your browser, so the note isn't sent anywhere, but it won't get a draft. That step needs an internet connection the first time, to download the software that runs the rules.
+
+<details>
+<summary>Live drafts from the model</summary>
+
+You need a GPU and the trained adapter, which isn't in this repo yet.
 
 ```bash
 pip install -e ".[model]"
 DOSECUE_ADAPTER=path/to/adapter python web/server.py     # localhost:7860
 ```
+</details>
 
-Or use the rules from Python:
+<details>
+<summary>The rules from Python</summary>
 
+```bash
+pip install -e .
+```
 ```python
 from dosecue import api
 api.facts("82 yo woman, 54 kg, falls. Meds: Ambien 10 mg qhs, glipizide 5 mg. Creatinine 1.6")
 ```
+</details>
 
-## Results so far
+## How it's built
 
-50 messy, made-up case notes (typos, brand names, missing labs), graded automatically by `benchmark/grade.py`:
+- **Rules read the note.** Code picks out each drug and dose, resolves brand names and typos, works out kidney function and runs the safety rules.
+- **A small model writes the draft.** It gets the note plus those checked facts. It is Qwen3.5-4B with an 83 MB LoRA adapter, trained on 6,389 made-up cases with [Adaption](https://adaptionlabs.ai) AutoScientist.
+- **Rules check the draft.** They correct slips they know and warn about others.
+
+Kidney stages, dose limits and which drugs need a taper all come from code in `dosecue/`, not from the model. On the website the drafts are saved ones, so no model runs there.
+
+## How good are the drafts?
+
+We tested 50 messy, made-up notes and graded them automatically with `benchmark/grade.py`:
 
 | Setup | Errors found | Tapers given when needed | Answers cut off | Average length |
 |---|---|---|---|---|
@@ -50,35 +76,43 @@ api.facts("82 yo woman, 54 kg, falls. Meds: Ambien 10 mg qhs, glipizide 5 mg. Cr
 
 "Errors" are a wrong kidney stage, a sudden stop of a drug that needs a taper, an invented drug, or an answer about the wrong patient.
 
-**Read these with care.** The grader uses the same rules that feed the model its facts, so it can't see mistakes outside those rules. It also counts a taper as given without judging how good the schedule is.
+**What this supports.** Most of the safety gain comes from the rules. What training clearly did was cut the length of the notes by about half, in all 50 cases. The other gaps between the last two rows are too small to be sure of.
 
-**Taper quality.** A later check (`dosecue/tapers.py`) read 17 benzodiazepine tapers in Run 5's 50 answers. 16 made cuts bigger than 25% in 2 weeks, the limit in the [2025 joint guideline](https://pmc.ncbi.nlm.nih.gov/articles/PMC12463801/) for people who take them regularly. The 17th stopped from a high last step, on a dose the note never gave. The app now shows these warnings beside the drug. The check can't read every way of writing a schedule, so no warning doesn't mean the taper is right.
+**What it doesn't.**
 
-**What the numbers support.** Most of the safety gain comes from the rules. Training's clear effect is notes less than half as long, in all 50 cases. The gaps between the last two rows in tapers (95% interval: -4 to +19 points), errors and cut-off answers are too small to be sure of with 50 cases.
+- The grader uses the same rules that feed the model, so it can't see mistakes outside them. We already know the rules miss some emergencies, such as muscle breakdown from simvastatin with clarithromycin.
+- In 5 of the 50 notes, DoseCue also stopped a drug the answer key had not flagged.
+- Counting a taper says nothing about its quality. We could check 17 benzodiazepine tapers, and 16 cut more than 25% in 2 weeks, the limit in the [2025 joint guideline](https://pmc.ncbi.nlm.nih.gov/articles/PMC12463801/) for people who take them regularly.
 
-The first row was run on 7 December with the raw notes. The other two were run on 27 December with the current rules (`benchmark/results/run5_vs_untrained.csv`). An earlier version of the rules gave the untrained model 29 of 42 tapers. In a separate blind review of 10 hard cases, Run 5 averaged 4.15 out of 5 against 3.45 for an earlier adapter, but an AI did that scoring.
+The first row was run on 7 December on the raw notes. The other two were run on 27 December with the current rules. Details are in the [model card](docs/model-card.md) and `benchmark/results/`.
+
+## Known limits
+
+- "No flag found" doesn't mean safe.
+- Some tapers are too fast. The app warns about the ones it can read, which isn't all of them.
+- The model can state something the note never said, such as a weight. The app tries to catch this.
+- Progress stays in the browser tab and is lost when you reload.
+- Never paste anything from a real chart.
 
 ## What's here
 
 | Folder | What it holds |
 |---|---|
+| `web/` | Landing page (`index.html`), app (`app.html`), start page (`login.html`) and local servers |
 | `dosecue/` | Rules engine, note reader, draft checker and dataset tools |
-| `web/` | Review app, landing page and servers |
-| `benchmark/` | The 50 cases, answer key, grader and earlier results |
+| `benchmark/` | The 50 cases, answer key, grader and results |
 | `training/` | Settings and writing guideline used for Run 5 |
 | `docs/` | [Model card](docs/model-card.md) and [data toolkit guide](docs/data-toolkit.md) |
 | `tests/` | `pip install -e ".[dev]" && python -m pytest -q tests` |
 
-## Known limits
+## Deploy
 
-- Some of the model's tapers are too fast, and it can contradict itself.
-- It once stated a patient weight that nobody had written down. The app now warns about that.
-- "No flag found" doesn't mean safe.
-- A drug counts as stopped only when the note says so clearly. Anything unclear stays on the list.
-- Remove names and record numbers before pasting a note.
+The site is plain files in `web/`, with no build step and no keys. On Vercel, import the repo and press Deploy: `vercel.json` has the settings. Any other static host works too if you point it at `web/`.
+
+If you change the rules, run `python web/build.py` first (it needs `pyyaml`) so the browser gets the new version.
 
 ## Licence
 
 Code: [Apache 2.0](LICENSE). Not affiliated with or endorsed by the American Geriatrics Society. "AGS Beers Criteria" is their registered trademark, and this repo contains short paraphrased rules, not their tables.
 
-Built for Holiday Hacks 2026.
+Built for [Agora EdTech Sprint](https://agora-edtech-sprint-hcm.devpost.com/) and Holiday Hacks 2026.
