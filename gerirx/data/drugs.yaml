@@ -1,0 +1,282 @@
+# Drug knowledge base: generic name -> classes, plus brand/alias names.
+# Classes drive every rule in rules.yaml. Add drugs here, not in rules.
+# DEMO SUBSET written for the hackathon: verify against the published
+# 2023 AGS Beers Criteria tables before any clinical use.
+
+drugs:
+  # --- sedative-hypnotics ---
+  alprazolam:      {classes: [benzodiazepine, cns_active], brands: [xanax]}
+  lorazepam:       {classes: [benzodiazepine, cns_active], brands: [ativan]}
+  diazepam:        {classes: [benzodiazepine, cns_active], brands: [valium]}
+  clonazepam:      {classes: [benzodiazepine, cns_active], brands: [klonopin]}
+  temazepam:       {classes: [benzodiazepine, cns_active], brands: [restoril]}
+  triazolam:       {classes: [benzodiazepine, cns_active], brands: [halcion]}
+  chlordiazepoxide: {classes: [benzodiazepine, cns_active], brands: [librium]}
+  oxazepam:        {classes: [benzodiazepine, cns_active]}
+  zolpidem:        {classes: [z_drug, cns_active], brands: [ambien]}
+  eszopiclone:     {classes: [z_drug, cns_active], brands: [lunesta]}
+  zopiclone:       {classes: [z_drug, cns_active], brands: [imovane]}
+  zaleplon:        {classes: [z_drug, cns_active], brands: [sonata]}
+  phenobarbital:   {classes: [barbiturate, antiepileptic, cns_active]}
+  butalbital:      {classes: [barbiturate], brands: [fioricet, fiorinal]}
+
+  # --- first-generation antihistamines / antispasmodics ---
+  diphenhydramine: {classes: [first_gen_antihistamine, strong_anticholinergic], brands: [benadryl, zzzquil]}
+  hydroxyzine:     {classes: [first_gen_antihistamine, strong_anticholinergic], brands: [atarax, vistaril]}
+  chlorpheniramine: {classes: [first_gen_antihistamine, strong_anticholinergic], brands: [chlor-trimeton]}
+  promethazine:    {classes: [first_gen_antihistamine, strong_anticholinergic, dopamine_antagonist_antiemetic], brands: [phenergan]}
+  meclizine:       {classes: [first_gen_antihistamine, strong_anticholinergic], brands: [antivert]}
+  doxylamine:      {classes: [first_gen_antihistamine, strong_anticholinergic], brands: [unisom]}
+  cyproheptadine:  {classes: [first_gen_antihistamine, strong_anticholinergic]}
+  dicyclomine:     {classes: [antispasmodic, strong_anticholinergic], brands: [bentyl]}
+  hyoscyamine:     {classes: [antispasmodic, strong_anticholinergic], brands: [levsin]}
+  scopolamine:     {classes: [antispasmodic, strong_anticholinergic], brands: [transderm scop]}
+
+  # --- bladder antimuscarinics ---
+  oxybutynin:      {classes: [bladder_antimuscarinic, strong_anticholinergic], brands: [ditropan]}
+  tolterodine:     {classes: [bladder_antimuscarinic, strong_anticholinergic], brands: [detrol]}
+  solifenacin:     {classes: [bladder_antimuscarinic, strong_anticholinergic], brands: [vesicare]}
+  darifenacin:     {classes: [bladder_antimuscarinic, strong_anticholinergic], brands: [enablex]}
+  trospium:        {classes: [bladder_antimuscarinic, strong_anticholinergic]}
+  fesoterodine:    {classes: [bladder_antimuscarinic, strong_anticholinergic], brands: [toviaz]}
+  mirabegron:      {classes: [beta3_agonist], brands: [myrbetriq]}
+
+  # --- antidepressants ---
+  amitriptyline:   {classes: [tca, antidepressant, strong_anticholinergic, cns_active], brands: [elavil]}
+  nortriptyline:   {classes: [tca, antidepressant, strong_anticholinergic, cns_active], brands: [pamelor]}
+  imipramine:      {classes: [tca, antidepressant, strong_anticholinergic, cns_active], brands: [tofranil]}
+  desipramine:     {classes: [tca, antidepressant, strong_anticholinergic, cns_active]}
+  clomipramine:    {classes: [tca, antidepressant, strong_anticholinergic, cns_active]}
+  doxepin:         {classes: [tca, antidepressant, strong_anticholinergic, cns_active], brands: [silenor], note: "Doxepin <=6 mg/day is not on the avoid list"}
+  paroxetine:      {classes: [ssri, antidepressant, strong_anticholinergic, cns_active], brands: [paxil]}
+  sertraline:      {classes: [ssri, antidepressant, cns_active], brands: [zoloft]}
+  citalopram:      {classes: [ssri, antidepressant, cns_active], brands: [celexa]}
+  escitalopram:    {classes: [ssri, antidepressant, cns_active], brands: [lexapro]}
+  fluoxetine:      {classes: [ssri, antidepressant, cns_active], brands: [prozac]}
+  fluvoxamine:     {classes: [ssri, antidepressant, cns_active]}
+  venlafaxine:     {classes: [snri, antidepressant, cns_active], brands: [effexor]}
+  desvenlafaxine:  {classes: [snri, antidepressant, cns_active], brands: [pristiq]}
+  duloxetine:      {classes: [snri, antidepressant, cns_active], brands: [cymbalta]}
+  mirtazapine:     {classes: [other_antidepressant, cns_active], brands: [remeron]}
+  trazodone:       {classes: [other_antidepressant], brands: [desyrel]}
+  bupropion:       {classes: [other_antidepressant], brands: [wellbutrin]}
+
+  # --- antipsychotics ---
+  haloperidol:     {classes: [antipsychotic, cns_active], brands: [haldol]}
+  quetiapine:      {classes: [antipsychotic, cns_active, pd_safer_antipsychotic], brands: [seroquel]}
+  olanzapine:      {classes: [antipsychotic, cns_active, strong_anticholinergic], brands: [zyprexa]}
+  risperidone:     {classes: [antipsychotic, cns_active], brands: [risperdal]}
+  aripiprazole:    {classes: [antipsychotic, cns_active], brands: [abilify]}
+  ziprasidone:     {classes: [antipsychotic, cns_active], brands: [geodon]}
+  clozapine:       {classes: [antipsychotic, cns_active, strong_anticholinergic, pd_safer_antipsychotic], brands: [clozaril]}
+  chlorpromazine:  {classes: [antipsychotic, cns_active, strong_anticholinergic]}
+  pimavanserin:    {classes: [antipsychotic, cns_active, pd_safer_antipsychotic], brands: [nuplazid]}
+  prochlorperazine: {classes: [dopamine_antagonist_antiemetic], brands: [compazine]}
+  metoclopramide:  {classes: [dopamine_antagonist_antiemetic], brands: [reglan]}
+
+  # --- opioids / analgesics ---
+  oxycodone:       {classes: [opioid, cns_active], brands: [oxycontin, roxicodone]}
+  hydrocodone:     {classes: [opioid, cns_active], brands: []}
+  morphine:        {classes: [opioid, cns_active], brands: [ms contin, contin]}
+  hydromorphone:   {classes: [opioid, cns_active], brands: [dilaudid]}
+  tramadol:        {classes: [opioid, cns_active], brands: [ultram]}
+  buprenorphine:   {classes: [opioid, opioid_partial_agonist, cns_active], brands: [subutex, butrans, belbuca, sublocade]}
+  naloxone:        {classes: [opioid_antagonist], brands: [narcan]}
+  tapentadol:      {classes: [opioid, cns_active], brands: [nucynta]}
+  codeine:         {classes: [opioid, cns_active], brands: ["tylenol #3"]}
+  fentanyl:        {classes: [opioid, cns_active], brands: [duragesic]}
+  methadone:       {classes: [opioid, cns_active]}
+  meperidine:      {classes: [opioid, cns_active], brands: [demerol]}
+  acetaminophen:   {classes: [analgesic_simple], brands: [tylenol, paracetamol]}
+
+  # --- antiepileptics / gabapentinoids ---
+  gabapentin:      {classes: [gabapentinoid, antiepileptic, cns_active], brands: [neurontin]}
+  pregabalin:      {classes: [gabapentinoid, antiepileptic, cns_active], brands: [lyrica]}
+  levetiracetam:   {classes: [antiepileptic, cns_active], brands: [keppra]}
+  phenytoin:       {classes: [antiepileptic, cns_active], brands: [dilantin]}
+  carbamazepine:   {classes: [antiepileptic, cns_active, siadh_risk], brands: [tegretol]}
+  oxcarbazepine:   {classes: [antiepileptic, cns_active, siadh_risk], brands: [trileptal]}
+  valproate:       {classes: [antiepileptic, cns_active], brands: [depakote, divalproex]}
+  lamotrigine:     {classes: [antiepileptic, cns_active], brands: [lamictal]}
+  topiramate:      {classes: [antiepileptic, cns_active], brands: [topamax]}
+  lacosamide:      {classes: [antiepileptic, cns_active], brands: [vimpat]}
+
+  # --- muscle relaxants ---
+  cyclobenzaprine: {classes: [skeletal_muscle_relaxant, strong_anticholinergic, cns_active], brands: [flexeril]}
+  methocarbamol:   {classes: [skeletal_muscle_relaxant, cns_active], brands: [robaxin]}
+  carisoprodol:    {classes: [skeletal_muscle_relaxant, cns_active], brands: [soma]}
+  metaxalone:      {classes: [skeletal_muscle_relaxant, cns_active], brands: [skelaxin]}
+  orphenadrine:    {classes: [skeletal_muscle_relaxant, strong_anticholinergic, cns_active], brands: [norflex]}
+  chlorzoxazone:   {classes: [skeletal_muscle_relaxant, cns_active]}
+  baclofen:        {classes: [antispastic], brands: [lioresal]}
+  tizanidine:      {classes: [antispastic], brands: [zanaflex]}
+
+  # --- diabetes ---
+  glipizide:       {classes: [sulfonylurea], brands: [glucotrol]}
+  glyburide:       {classes: [sulfonylurea], brands: [diabeta, micronase]}
+  glimepiride:     {classes: [sulfonylurea], brands: [amaryl]}
+  metformin:       {classes: [biguanide], brands: [glucophage]}
+  pioglitazone:    {classes: [thiazolidinedione], brands: [actos]}
+  "insulin sliding scale": {classes: [sliding_scale_insulin, insulin], brands: ["sliding scale insulin", "sliding-scale insulin", "sliding scale"]}
+  "insulin glargine": {classes: [basal_insulin, insulin], brands: [lantus, basaglar, toujeo, glargine]}
+  "insulin detemir": {classes: [basal_insulin, insulin], brands: [levemir, detemir]}
+  "insulin degludec": {classes: [basal_insulin, insulin], brands: [tresiba, degludec]}
+  "insulin nph":     {classes: [basal_insulin, insulin], brands: [humulin n, novolin n, nph insulin, nph]}
+  "insulin lispro":  {classes: [prandial_insulin, insulin], brands: [humalog, lispro]}
+  "insulin aspart":  {classes: [prandial_insulin, insulin], brands: [novolog, aspart]}
+  insulin:          {classes: [insulin]}
+  empagliflozin:   {classes: [sglt2i], brands: [jardiance]}
+  dapagliflozin:   {classes: [sglt2i], brands: [farxiga]}
+  sitagliptin:     {classes: [dpp4i], brands: [januvia]}
+
+  # --- GI ---
+  omeprazole:      {classes: [ppi], brands: [prilosec]}
+  pantoprazole:    {classes: [ppi], brands: [protonix]}
+  esomeprazole:    {classes: [ppi], brands: [nexium]}
+  lansoprazole:    {classes: [ppi], brands: [prevacid]}
+  rabeprazole:     {classes: [ppi], brands: [aciphex]}
+  famotidine:      {classes: [h2ra], brands: [pepcid]}
+  cimetidine:      {classes: [h2ra], brands: [tagamet]}
+  "mineral oil":   {classes: [mineral_oil_oral]}
+  docusate:        {classes: [laxative], brands: [colace]}
+  senna:           {classes: [laxative], brands: [senokot]}
+  "polyethylene glycol": {classes: [laxative], brands: [miralax, peg 3350]}
+  loperamide:      {classes: [antidiarrheal], brands: [imodium]}
+
+  # --- NSAIDs / antiplatelets ---
+  ibuprofen:       {classes: [nsaid, nsaid_nonselective], brands: [advil, motrin]}
+  naproxen:        {classes: [nsaid, nsaid_nonselective], brands: [aleve, naprosyn]}
+  meloxicam:       {classes: [nsaid, nsaid_nonselective], brands: [mobic]}
+  diclofenac:      {classes: [nsaid, nsaid_nonselective], brands: [voltaren]}
+  indomethacin:    {classes: [nsaid, nsaid_nonselective, nsaid_high_risk], brands: [indocin]}
+  ketorolac:       {classes: [nsaid, nsaid_nonselective, nsaid_high_risk], brands: [toradol]}
+  etodolac:        {classes: [nsaid, nsaid_nonselective]}
+  nabumetone:      {classes: [nsaid, nsaid_nonselective]}
+  celecoxib:       {classes: [nsaid, cox2], brands: [celebrex]}
+  aspirin:         {classes: [aspirin, antiplatelet], brands: [asa, "baby aspirin", ecotrin]}
+  clopidogrel:     {classes: [antiplatelet], brands: [plavix]}
+  cilostazol:      {classes: [cilostazol], brands: [pletal]}
+
+  # --- anticoagulants ---
+  warfarin:        {classes: [warfarin, anticoagulant], brands: [coumadin, jantoven]}
+  apixaban:        {classes: [doac, anticoagulant], brands: [eliquis]}
+  rivaroxaban:     {classes: [doac, anticoagulant], brands: [xarelto]}
+  dabigatran:      {classes: [doac, anticoagulant], brands: [pradaxa]}
+  edoxaban:        {classes: [doac, anticoagulant], brands: [savaysa]}
+  enoxaparin:      {classes: [lmwh, anticoagulant], brands: [lovenox]}
+  fondaparinux:    {classes: [anticoagulant], brands: [arixtra]}
+
+  # --- cardiovascular ---
+  furosemide:      {classes: [loop_diuretic, diuretic], brands: [lasix]}
+  torsemide:       {classes: [loop_diuretic, diuretic], brands: [demadex]}
+  bumetanide:      {classes: [loop_diuretic, diuretic], brands: [bumex]}
+  hydrochlorothiazide: {classes: [thiazide, diuretic], brands: [hctz, microzide]}
+  chlorthalidone:  {classes: [thiazide, diuretic]}
+  indapamide:      {classes: [thiazide, diuretic]}
+  spironolactone:  {classes: [k_sparing, diuretic, mra], brands: [aldactone]}
+  eplerenone:      {classes: [k_sparing, diuretic, mra], brands: [inspra]}
+  amiloride:       {classes: [k_sparing, diuretic, k_sparing_non_mra]}
+  triamterene:     {classes: [k_sparing, diuretic, k_sparing_non_mra]}
+  lisinopril:      {classes: [acei, ras_inhibitor], brands: [zestril, prinivil]}
+  enalapril:       {classes: [acei, ras_inhibitor], brands: [vasotec]}
+  ramipril:        {classes: [acei, ras_inhibitor], brands: [altace]}
+  benazepril:      {classes: [acei, ras_inhibitor], brands: [lotensin]}
+  losartan:        {classes: [arb, ras_inhibitor], brands: [cozaar]}
+  valsartan:       {classes: [arb, ras_inhibitor], brands: [diovan]}
+  irbesartan:      {classes: [arb, ras_inhibitor], brands: [avapro]}
+  olmesartan:      {classes: [arb, ras_inhibitor], brands: [benicar]}
+  candesartan:     {classes: [arb, ras_inhibitor], brands: [atacand]}
+  telmisartan:     {classes: [arb, ras_inhibitor], brands: [micardis]}
+  "sacubitril-valsartan": {classes: [arni, ras_inhibitor], brands: [entresto, "sacubitril/valsartan"]}
+  amlodipine:      {classes: [ccb_dhp], brands: [norvasc]}
+  nifedipine:      {classes: [ccb_dhp], brands: [procardia, adalat]}
+  felodipine:      {classes: [ccb_dhp], brands: [plendil]}
+  diltiazem:       {classes: [ccb_nondhp], brands: [cardizem]}
+  verapamil:       {classes: [ccb_nondhp], brands: [calan]}
+  metoprolol:      {classes: [beta_blocker], brands: [lopressor, toprol]}
+  atenolol:        {classes: [beta_blocker], brands: [tenormin]}
+  carvedilol:      {classes: [beta_blocker], brands: [coreg]}
+  propranolol:     {classes: [beta_blocker], brands: [inderal]}
+  bisoprolol:      {classes: [beta_blocker], brands: [zebeta]}
+  nebivolol:       {classes: [beta_blocker], brands: [bystolic]}
+  doxazosin:       {classes: [alpha1_blocker_nonselective], brands: [cardura]}
+  prazosin:        {classes: [alpha1_blocker_nonselective], brands: [minipress]}
+  terazosin:       {classes: [alpha1_blocker_nonselective], brands: [hytrin]}
+  tamsulosin:      {classes: [alpha1_blocker_uroselective], brands: [flomax]}
+  clonidine:       {classes: [central_alpha_agonist], brands: [catapres]}
+  guanfacine:      {classes: [central_alpha_agonist], brands: [tenex]}
+  methyldopa:      {classes: [central_alpha_agonist]}
+  digoxin:         {classes: [digoxin], brands: [lanoxin]}
+  amiodarone:      {classes: [amiodarone], brands: [cordarone, pacerone]}
+  dronedarone:     {classes: [dronedarone], brands: [multaq]}
+  dofetilide:      {classes: [dofetilide], brands: [tikosyn]}
+  atorvastatin:    {classes: [statin], brands: [lipitor]}
+  simvastatin:     {classes: [statin], brands: [zocor]}
+  rosuvastatin:    {classes: [statin], brands: [crestor]}
+  pravastatin:     {classes: [statin], brands: [pravachol]}
+  "isosorbide mononitrate": {classes: [nitrate], brands: [imdur]}
+  "potassium chloride": {classes: [potassium_supplement], brands: [klor-con, kcl]}
+
+  # --- neuro / dementia / parkinson ---
+  donepezil:       {classes: [ache_inhibitor], brands: [aricept]}
+  rivastigmine:    {classes: [ache_inhibitor], brands: [exelon]}
+  galantamine:     {classes: [ache_inhibitor], brands: [razadyne]}
+  memantine:       {classes: [nmda_antagonist], brands: [namenda]}
+  "carbidopa-levodopa": {classes: [antiparkinson, levodopa], brands: [sinemet, "carbidopa/levodopa", levodopa, carbidopa, "levodopa/carbidopa", "levodopa-carbidopa"]}
+  benztropine:     {classes: [antiparkinson, strong_anticholinergic], brands: [cogentin]}
+  trihexyphenidyl: {classes: [antiparkinson, strong_anticholinergic], brands: [artane]}
+  amantadine:      {classes: [antiparkinson], brands: [symmetrel]}
+  lithium:         {classes: [lithium], brands: [lithobid]}
+
+  # --- anti-infectives ---
+  nitrofurantoin:  {classes: [nitrofurantoin], brands: [macrobid, macrodantin]}
+  ciprofloxacin:   {classes: [fluoroquinolone, cipro], brands: [cipro]}
+  levofloxacin:    {classes: [fluoroquinolone], brands: [levaquin]}
+  "trimethoprim-sulfamethoxazole": {classes: [tmp_smx], brands: [bactrim, septra, "tmp-smx", "smx-tmp", "sulfamethoxazole-trimethoprim", cotrimoxazole, co-trimoxazole]}
+  clarithromycin:  {classes: [macrolide_interacting], brands: [biaxin]}
+  erythromycin:    {classes: [macrolide_interacting]}
+  azithromycin:    {classes: [azithromycin], brands: [zithromax, z-pak]}
+
+  # --- endocrine / other ---
+  prednisone:      {classes: [systemic_corticosteroid], brands: [deltasone]}
+  methylprednisolone: {classes: [systemic_corticosteroid], brands: [medrol]}
+  dexamethasone:   {classes: [systemic_corticosteroid], brands: [decadron]}
+  hydrocortisone:  {classes: [systemic_corticosteroid]}
+  levothyroxine:   {classes: [thyroid], brands: [synthroid, levoxyl, lt4]}
+  megestrol:       {classes: [megestrol], brands: [megace]}
+  estradiol:       {classes: [estrogen], brands: [estrace]}
+  "conjugated estrogens": {classes: [estrogen], brands: [premarin]}
+  testosterone:    {classes: [androgen], brands: [androgel]}
+  desmopressin:    {classes: [desmopressin], brands: [ddavp]}
+  colchicine:      {classes: [colchicine], brands: [colcrys]}
+  allopurinol:     {classes: [urate_lowering], brands: [zyloprim]}
+  probenecid:      {classes: [probenecid]}
+  theophylline:    {classes: [theophylline]}
+  benzonatate:     {classes: [antitussive], brands: [tessalon]}
+  dextromethorphan: {classes: [antitussive], brands: [robitussin dm, delsym]}
+  finasteride:     {classes: [5ari], brands: [proscar]}
+  alendronate:     {classes: [bisphosphonate], brands: [fosamax]}
+  "vitamin d":     {classes: [supplement], brands: [cholecalciferol, vitamin d3]}
+  "calcium carbonate": {classes: [supplement], brands: ["calcium citrate"]}
+
+# Combination products: name -> list of generics.
+combos:
+  "tylenol pm": [acetaminophen, diphenhydramine]
+  "advil pm": [ibuprofen, diphenhydramine]
+  "aleve pm": [naproxen, diphenhydramine]
+  percocet: [oxycodone, acetaminophen]
+  norco: [hydrocodone, acetaminophen]
+  vicodin: [hydrocodone, acetaminophen]
+  "hydrocodone/apap": [hydrocodone, acetaminophen]
+  "buprenorphine/naloxone": [buprenorphine, naloxone]
+  "buprenorphine-naloxone": [buprenorphine, naloxone]
+  suboxone: [buprenorphine, naloxone]
+  zubsolv: [buprenorphine, naloxone]
+  "hydrocodone-acetaminophen": [hydrocodone, acetaminophen]
+  "oxycodone/apap": [oxycodone, acetaminophen]
+  "oxycodone-acetaminophen": [oxycodone, acetaminophen]
+  "losartan-hydrochlorothiazide": [losartan, hydrochlorothiazide]
+  "lisinopril-hydrochlorothiazide": [lisinopril, hydrochlorothiazide]
+  "triamterene-hydrochlorothiazide": [triamterene, hydrochlorothiazide]
+  dyazide: [triamterene, hydrochlorothiazide]
+  maxzide: [triamterene, hydrochlorothiazide]

@@ -1,0 +1,14 @@
+[
+ {
+  "id": "messy-044",
+  "prompt": "From: night RN\nRe: rm 214\n\nA 74-year-old male with CKD, atrial fbirillation, and chronic pain presents with dizziness and gastrointestinal bleeding. Meds: Eliquis 5mg, diclofenac 50mg PRN, Lopressor 25 mg, and Neurontin 300mg. Labs:, creatinine 1.4mg/dL, hemoglobin 10.5 g/dL.\n\nConsultant pharmacist reivew requested before care conference Thurs. Prioritized recs pls."
+ },
+ {
+  "id": "messy-013",
+  "prompt": "MRR request - unit 3B\nReview the regimen of a 75-year-old female with Parkinson's, dementia, and incontinence. Drugs: Carbidopa/Levodopa 25/100 TID, Quetiapine 100mg nightly, Oxybutynin 10mg ER, Aricept 5 mg, loperamide PRN. Labs: eGFR 48 mL/min, Sodium 128 mEq/L. She presents with worsening hallucinatoins and falls. Conduct a medication review using AGS Beers Criteria to assess anticholinergic burden and inappropriate antipsychotic use. Detect prescribing cascades and genertae a step-by-step deprescribing plan."
+ },
+ {
+  "id": "messy-014",
+  "prompt": "Review the case of an 88yo M with Alzheimer's, agitation, and insomnia experiencing severe sedation and gait ataxia. Medications: Seroquel 200 mg, temazepam 20mg, donepezil 10 mg, and Benadryl 25 mg. Labs:. Perform a medication audit applying AGS Beers Criteria to pinpoint inpapropriate psychotropic polypharmacy. Outline a cautiosu deprescribing and substitution plan to reduce sedation and fall risk."
+ }
+]

@@ -1,0 +1,352 @@
+[
+{
+"id": "messy-000",
+"tags": [
+"has_high"
+],
+"prompt": "MRR request - unit 3B\nA 77yo F with T2DM, hypertension, and insomnia presents with noctunral hypoglycemia and daytime somnolence. Meds: Diabeta 5mg, Zestril 20 mg, temazepam 15 mg, and Norvasc 10 mg. Labs: CrCl 38 mL/min, HbA1c 6.5%.\n\nFamily asknig if she can take fewer pills. Pls review and give a plan."
+},
+{
+"id": "messy-001",
+"tags": [
+"no_high"
+],
+"prompt": "Pharmacy consult note (draft)\nA 72-year-old male with COPD, CKD, and depression presents with severe drowsiness and hyperkalemia. Regimen: Tiotropium, Spironolactone 25mg, Celexa 20 mg, and Tylenol #3 30mg PRN. Labs: K+ 5.6 mEq/L, CrCl 33 mL/min. Please provide a pharmacologcial audit per AGS Beers Criteria, identfiy prescribing cascades, and outline a prioritized substitution plan."
+},
+{
+"id": "messy-002",
+"tags": [
+"has_high"
+],
+"prompt": "Review the case of an 86yo F with Alzheimer's disease, incontiennce, and recurrent falls presenting with hip fracture and delirium. She takes Ditropan 10mg ER daily, Risperdal 1mg b.i.d., zolpidem 5 mg qhs, and donepezil 10 mg daily. Labs show eGFR 35 mL/min and vitamin d 10 ng/mL. Apply the AGS Beers Criteria to audit for anticholinergic and sdeative risks contributing to the fracture. Develop a post-operative deprescribing plan to enhance recovery and prevent future falls."
+},
+{
+"id": "messy-003",
+"tags": [
+"has_high"
+],
+"prompt": "An 82yo M with COPD, atrial fibrillation, and chronci pain presents with delirium and respiratory depression. Meds: Fluticasone, Warfarin 5 mg, Demerol 50 mg, and Valium 2mg. Labs: creatinine 1.6mg/dL, eGFR 37mL/min.\n\nDoc wants a quick deprecsribing plan. What's inappropriate here and what's the taper?"
+},
+{
+"id": "messy-004",
+"tags": [
+"has_high"
+],
+"prompt": "From: night RN\nRe: rm 214\n\nAn 87yo F with ostepoorosis, insomnia, and anxiety presents with hip fracture after a fall. Regimen: temazepam 20 mg, Xanax, Ambien, calcium, and Fosamax. Sedation profound, eGFR 30 mL/min.\n\nPt keeps falling. Any meds to blame? What would you stop first + how?"
+},
+{
+"id": "messy-005",
+"tags": [
+"has_high"
+],
+"prompt": "MRR request - unit 3B\nA 75-year-old male with HFpEF, CKD, and chronic insomnia presnets with worsening edema and daytime lethargy. Meds: lasix 40 mg, Enalapril 5 mg, zolpidem 10mg, and digoxin 0.25 mg. Labs: Cr 2.0mg/dL, eGFR 28 mL/min/1.73m\u00b2, K+ 4.8 mEq/L.\n\ncan u look over her meds? anything we should cut, and how do we come off it sfaely?"
+},
+{
+"id": "messy-006",
+"tags": [
+"has_high"
+],
+"prompt": "From: night RN\nRe: rm 214\n\nA 73-year-old male with T2DM, BPH, and deprsesion presents with acute confusion and urinary retention. Meds: metformin 1000mg, Flomax 0.4 mg, Paxil 20mg, and Ditropan 5 mg. Labs: CrCl 47 mL/min, Glucose 145 mg/dL.\n\nConsultant pharmacist review requested befoer care conference Thurs. Prioritized recs pls."
+},
+{
+"id": "messy-007",
+"tags": [
+"has_high"
+],
+"prompt": "Pharmacy consult note (draft)\nAnalyze the case of a 89yo F with dementia, incontinence, and agitation. Medications: risperidone 1mg BID, Oxybutynin 10mg ER, Benadryl 50 mg nightly, and Ativan 1mg PRN. Labs: eGFR 30 mL/min, Creatinine 1.9 mg/dL, Sodium 130 mEq/L. Perform a structured review citing AGS Beers Criteria to flag antipsychotic use in dementia and anticholinergic toxicity. Identify prescirbing cascades and propose a comprehensive deprescribing roadmap with non-pharmacologic and safer pharmacologic optiosn."
+},
+{
+"id": "messy-008",
+"tags": [
+"has_high"
+],
+"prompt": "Pharmacy consult note (draft)\nA 72-year-old female with T2DM, CKD, and anxiety presents with hypoglycemic episodes and gait instability. Meds: glyburide 5 mg, Metformin 850mg, alprazolam 0.5mg, and enalapril 10mg. Labs: Cr 1.9 mg/dL, eGFR 30 mL/min/1.73m\u00b2, HbA1c 6.8%.\n\nMonthly MRR due. Flag issues (Beers, kidney dsoing, cascades) and recommend changes."
+},
+{
+"id": "messy-009",
+"tags": [
+"has_high"
+],
+"prompt": "Review the case of a 75-year-old male with BPH, depression, and orthostatic hypotension. Current drugs: Tamsulosin 0.4mg, Cardura 8 mg nightly, nortriptyline 75 mg nightly, and diphenhydramine 50mg PRN. Labs:, Creatinine 1.4mg/dL, Potassium 3.6 mEq/L. Apply AGS Beers Criteria to audit for alpha-blocker duplication and anticholinergic toxicity. Identify prescribing cascades and outline a prioritized tapering plan with specific substituitons to manage his urinary and mood symptoms safeyl."
+},
+{
+"id": "messy-010",
+"tags": [
+"has_high"
+],
+"prompt": "From: night RN\nRe: rm 214\n\nA 74-year-old male with CKD, hypertension, and insomnia presents with worsening edema and mental fog. Meds: Aldactone 25mg, Enalapril 5mg, Restoril 15 mg, and Hydrochlorothiazide 12.5 mg. Labs: eGFR 31 mL/min, potsasium 5.5 mEq/L, creatinine 1.9mg/dL. Perform a pharmacological audit, identify high-risk medications per AGS Beers Criteria, analyze prescribing cascades, and outlien a substitution plan."
+},
+{
+"id": "messy-011",
+"tags": [
+"has_high"
+],
+"prompt": "From: night RN\nRe: rm 214\n\nAn 87-year-old male with heart failure, atrial fibrillation, and gout presnets with acute kidney injury and delirium. Regimen: Zestril 20 mg, spironolactone 25mg, Coumadin 7.5mg, Colcrys 0.6mg BID, and Indocin 50mg t.i.d.. Labs show eGFR 18 mL/min, cretainine 3.2 mg/dL, and INR 4.5. Audit this list against AGS Beers Criteria to identify nephrotoxic agents and bleeding risks. Design an urgent deprescribing and dose-adjustment protocol to stabilize renal function and prevent hemorrhage."
+},
+{
+"id": "messy-012",
+"tags": [
+"no_high"
+],
+"prompt": "MRR request - unit 3B\nA 78yo M with COPD, atrila fibrillation, and depression presents with lethargy and confusion. Meds: Salmeterol, Coumadin 2mg, Sertraline 100mg, and digoxin 0.125mg. Labs: Serum Creatinine 1.8 mg/dL, INR 2.2.\n\nFamily asking if she can take fewer pills. Pls review and give a plan."
+},
+{
+"id": "messy-013",
+"tags": [
+"has_high"
+],
+"prompt": "MRR request - unit 3B\nReview the regimen of a 75-year-old female with Parkinson's, dementia, and incontinence. Drugs: Carbidopa/Levodopa 25/100 TID, Quetiapine 100mg nightly, Oxybutynin 10mg ER, Aricept 5 mg, loperamide PRN. Labs: eGFR 48 mL/min, Sodium 128 mEq/L. She presents with worsening hallucinatoins and falls. Conduct a medication review using AGS Beers Criteria to assess anticholinergic burden and inappropriate antipsychotic use. Detect prescribing cascades and genertae a step-by-step deprescribing plan."
+},
+{
+"id": "messy-014",
+"tags": [
+"has_high"
+],
+"prompt": "Review the case of an 88yo M with Alzheimer's, agitation, and insomnia experiencing severe sedation and gait ataxia. Medications: Seroquel 200 mg, temazepam 20mg, donepezil 10 mg, and Benadryl 25 mg. Labs:. Perform a medication audit applying AGS Beers Criteria to pinpoint inpapropriate psychotropic polypharmacy. Outline a cautiosu deprescribing and substitution plan to reduce sedation and fall risk."
+},
+{
+"id": "messy-015",
+"tags": [
+"has_high"
+],
+"prompt": "From: night RN\nRe: rm 214\n\nA 72yo M with BPH, HTN, and anxiety presents with acute urianry rteention and confusion. Meds: Finasteride 5mg, Amlodipine 10 mg, Ativan 0.5mg, and Oxybutynin 5mg. Labs: BUN 35mg/dL, Creatinine 1.9 mg/dL.\n\nDoc wants a quick deprescribing plan. What's inappropriate here and what's the taper?"
+},
+{
+"id": "messy-016",
+"tags": [
+"has_high"
+],
+"prompt": "Hi,\nEvaluate the medication profile of a 73-year-old music therapist with substance use disordre history, chronic pain, and insomnia. Current meds: buprenorphine/naloxone 8/2 mg b.i.d., Ultram 50 mg Q6H, zolpidem 10mg nightly, Flexeril 10mg PRN, and diphenhydramine 25mg PRN. Labs: eGFR 65 mL/min, normal LFTs. The patient presents with sedation, confusion, and a fall. Conduct a comprehensive audit using AGS Beers Criteria to identify high-risk agents and potential relapse triggers. Outline a deprescribing and substitution plan focusign on pain management and sleep hygiene."
+},
+{
+"id": "messy-017",
+"tags": [
+"has_high"
+],
+"prompt": "Hi,\nConduct a geriatric pharmacological audit for a 72yo M with type 2 diabetes, neuropatyh, and depression presenting with hypoglycemia and falls. Current drugs: Metformin 2000 mg qd, pioglitazone 45 mg qd, amitriptyline 75 mg qhs, and gabapentin 600 mg t.i.d.. Labs reveal eGFR 52 mL/min/1.73m\u00b2 and fasting glucose 52 mg/dL. Apply AGS Beers Criteria to pinpoint potentially inappropriate medications and cascades. Formulate a prioritized deprescribing protocol with specific tapering instructions and safer agents to prevent hypoglycemia and improve gait."
+},
+{
+"id": "messy-018",
+"tags": [
+"has_high"
+],
+"prompt": "An 86-year-old female with a history of overatcive bladder and chronic anxiety presents with severe dry mouth, constipation, and a recent fall. Her regimen includes Ditropan 10 mg ER qd, Alprazolam 0.5mg TID, Sertraline 50mg qd, and Furosemide 40 mg qd. Lab work shows, potassimu 3.1 mEq/L, and serum creatinine 1.8mg/dL.\n\nConsultant pharmacist review requested before care conference Thurs. Prioritized recs pls."
+},
+{
+"id": "messy-019",
+"tags": [
+"has_high"
+],
+"prompt": "Pharmacy consult note (draft)\nAn 86yo F with dementia, HFpEF, and anxiety presents with paradxoically increased agitation and edema. Meds: Namenda 10 mg, lasix 20mg, Xanax 0.5mg, and Zestril 5 mg. Labs: eGFR 32 mL/min, creatinine 1.7 mg/dL, Na+ 130 mEq/L. Conduct a pharmacological audit, flag Beers Criteria risks, identify prescribing cascdaes, and propose a substitution plan."
+},
+{
+"id": "messy-020",
+"tags": [
+"has_high"
+],
+"prompt": "MRR request - unit 3B\nAn 87yo M with COPD, depression, and hypertension presenst with urinary retention and cognitive decline. Meds: Tiotropium, Pamelor 25 mg, Norvasc 5mg, and oxybutynin 5 mg. Labs: eGFR 37 mL/min, Creatinine 1.6mg/dL.\n\nFamily asikng if she can take fewer pills. Pls review and give a plan."
+},
+{
+"id": "messy-021",
+"tags": [
+"has_high"
+],
+"prompt": "MRR request - unit 3B\nA 71yo M with CKD, T2DM, and chronic pain presents with severe renal failure and sedation. Meds: metformin 1000 mg, Morphine 15 mg, glipizide 5mg, ibuprofen 400mg. Labs: eGFR 25 mL/min, Creatinine 2.6mg/dL. Execute a pharmacological audit using AGS Beers Criteria, identify prescriibng cascades, and propose a substitution and tapering plan."
+},
+{
+"id": "messy-022",
+"tags": [
+"has_high"
+],
+"prompt": "From: night RN\nRe: rm 214\n\nAssess this 83yo F with atrial fibrillation, hypotyhroidism, and anxiety. She takes Coumadin 7.5 mg daily, Levothyroxine 100mcg daily, Xanax 0.25 mg t.i.d., and Amiodarone 200mg daily. Labs: INR 5.2, TSH 0.02 mIU/L, eGFR 48 mL/min. She presents with bruising and palpitations. Conduct a pharmacological audit applying AGS Beers Criteria to identify drug-drug interactions affecting INR and thyroid. Create a prioritized adjsutment and tapering plan."
+},
+{
+"id": "messy-023",
+"tags": [
+"has_high"
+],
+"prompt": "A 79-year-old male with COPD, BPH, and chronic insomnia reports severe daytime drowisness and dizziness. Current meds - Tiotropium, Albuterol, oxybutynin 5mg BID, Ambien 5 mg, and Amlodipine 5mg. Lab values: CrCl 45 mL/min, ALT 52 U/L.\n\nMonthly MRR due. Flag isuses (Beers, kidney dosing, cascades) and recommend changes."
+},
+{
+"id": "messy-024",
+"tags": [
+"has_high"
+],
+"prompt": "Pharmacy consult note (draft)\nAn 84-year-old female with heart failure, dementia, and inosmnia presenst with acute delirium and edema. Meds: Furosemide 40 mg, Seroquel 25mg, Temazepam 15mg, Zestril 10 mg. Labs: eGFR 33 mL/min, Creatinine 1.8mg/dL.\n\ncan u look over her meds? anything we should cut, and how do we come off it safely?"
+},
+{
+"id": "messy-025",
+"tags": [
+"has_high"
+],
+"prompt": "A 73yo F with CKD stage 3, hypertension, and anxiety presents with severe dizziness and bradycardia. Current meds - Vasotec 10 mg, Norvasc 5 mg, Ativan 1 mg BID, and Tenormin 25 mg. Labs: Potassium 5.2 mEq/L.\n\nConsultant pharmacist rveiew requesetd before care conference Thurs. Prioritized recs pls."
+},
+{
+"id": "messy-026",
+"tags": [
+"has_high"
+],
+"prompt": "From: night RN\nRe: rm 214\n\nReview the regimen of a 73-year-old woman with type 2 diabetes, neuroptahy, and hypoglycemia. MAR: glipizide 10mg BID, Insulin Glargine 40 units, Elavil 50mg qhs, and Neurontin 600mg t.i.d.. Labs: HbA1c 5.8%, Creatinine 1.4 mg/dL. Apply AGS Beers Criteria to audit for hypoglycemic agents and sedative neuropathic treatments. Identify prescribing cascades and outline a prioritized deprescribing plan with safer glycemic and pain management substituitons."
+},
+{
+"id": "messy-027",
+"tags": [
+"has_high"
+],
+"prompt": "Pharmacy consult note (draft)\nA 78yo F with rheumatoid arthritis, COPD, and depression presents with gastric bleeding and lethargy. Medications: prednisone 20 mg, Tiotropium, Amitriptyline 10 mg, and Aleve 500 mg. Labs: ALT 52 U/L, CrCl 41 mL/min.\n\nConsultant pharmacist review rqeuested befroe care conference Thurs. Prioritized recs pls."
+},
+{
+"id": "messy-028",
+"tags": [
+"has_high"
+],
+"prompt": "Pharmacy consult note (draft)\nAn 84-year-old female with COPD, hypertension, and anxeity presents with tachycardia and insomnia. Regimen: Tiotropium 18mcg, amlodipine 10 mg, Valium 2 mg, and prednisone 5mg. Labs: SCr 1.5 mg/dL, ALT 50 U/L.\n\nDoc wants a quick deprescribing plan. What's inpapropriate here and what's the taper?"
+},
+{
+"id": "messy-029",
+"tags": [
+"has_high"
+],
+"prompt": "Pharmacy consult note (draft)\nA 75-year-old female with T2DM, obesity, and depression presents with weight gain and ltehargy. Meds: Pioglitazone 15mg, glipizide 5 mg, paroxetine 20 mg, Seroquel 25 mg. Labs: eGFR 57 mL/min, ALT 55 U/L.\n\nConsultant phamracist review requested before care conference Thurs. Prioritized recs pls."
+},
+{
+"id": "messy-030",
+"tags": [
+"has_high"
+],
+"prompt": "Hi,\nA 74yo F with RA, Type 2 diabetes, and deperssion presents with acute kidney injury and lethargy. Meds: Methotrexate 15 mg, Glucotrol 5mg, Paroxetine 20 mg, and Aleve 500 mg. Labs: eGFR 40 mL/min, Creatinine 1.6 mg/dL.\n\nDoc wants a quick dperescribing plan. What's inappropriate here and what's the taper?"
+},
+{
+"id": "messy-031",
+"tags": [
+"has_high"
+],
+"prompt": "Analyze the drug regimne of a 79-year-old with a history of trauma and suicidla ideation now presenting with increased agitation and falls. Meds: Seroquel 200 mg qhs, lorazepam 1mg t.i.d., Desyrel 100mg qhs. Labs: eGFR 34 mL/min, sodium 130 mEq/L. Apply AGS Beers Criteria to identify high-risk sedatives and antipsychotics. Map out prescribing cascades and design a compassionate, prioritized tapering plan with non-pharmacologic interventions for mood stabilization."
+},
+{
+"id": "messy-032",
+"tags": [
+"no_high"
+],
+"prompt": "Pharmacy consult note (draft)\nEvaluate the case of a 74-year-old female with type 2 diaebtes, lipid disorder, and hypothyroidism. Meds: Zocor 80 mg, LT4, metformin, and Gemfibrozil. Labs:, CK 800 U/L, TSH 0.1. She presents with rhabdomyolysis symptoms and thyrotoxicosis. Perform a structured audit citing AGS Beers Criteria to detect statin-fibrate interactions and dosing errors. Create an urgent deprescribing and monitornig plan to prevent renal failure."
+},
+{
+"id": "messy-033",
+"tags": [
+"has_high"
+],
+"prompt": "From: night RN\nRe: rm 214\n\nA 90yo M with dementia, HFpEF, and BPH presents with acute confusion and urinary incontinence. Meds: Razadyne 12mg, carvedilol 6.25mg, Flomax 0.4 mg, and Ditropan 5 mg. Labs: Serum Creatinine 1.9 mg/dL, Na 134 mEq/L. Perform a pharamcological audit and identify prescrbiing cascades per Beers Criteria."
+},
+{
+"id": "messy-034",
+"tags": [
+"has_high"
+],
+"prompt": "From: night RN\nRe: rm 214\n\nAn 81yo F with CKD stage 3, rheumatoid arthritis, and insomnia presents with recurrent GI bleeding and drowsiness. Meds: naproxen 500 mg, prednisone 10mg, Restoril 15 mg, and enalapril 10mg. Labs: eGFR 28 mL/min, Cr 1.9mg/dL.\n\nMonthly MRR due. Flag issues (Beers, kidney dosing, cascades) and recommend changes."
+},
+{
+"id": "messy-035",
+"tags": [
+"has_high"
+],
+"prompt": "Hi,\nA 83-year-old female with T2DM, HFpEF, and insomnia presenst with nocturnal hypoglycemia and daytime somnolence. Meds: Diabeta 2.5mg, Carvedilol 6.25 mg, temazepam 15mg, and Norvasc 5 mg. Labs: CrCl 37 mL/min, HbA1c 6.8%. Conduct a pharmacological audit using AGS Beers Criteria, identify prescribing cascades, and develop a prioritzied substitution strategy."
+},
+{
+"id": "messy-036",
+"tags": [
+"has_high"
+],
+"prompt": "MRR request - unit 3B\nAn 81yo M with Parkinson's disease, BPH, and insomnia presents with orthostatic hypotension and confusion. Medications include pramipexole 1 mg t.i.d., Flomax 0.4 mg, temazepam 15mg qhs, and promethazine 25 mg PRN nausea. Labs show eGFR 40 mL/min and creatinine 1.8 mg/dL. Execute a pharmacological reivew per AGS Beers Criteria to detect dopaminergic and anticholinergic conflicts and prescribing cascadse. Propose a prioritized tapering plan and substitution strategy to stabilize hemodynamics and cognition."
+},
+{
+"id": "messy-037",
+"tags": [
+"has_high"
+],
+"prompt": "Pharmacy consult note (draft)\nAn 85-year-old male with Parkinson's, BPH, and depression presents with acute urinary retention and cognitive decline. Meds: Levodopa/Carbidopa, tamsulosin 0.4mg, paroxetine 20 mg, and Ditropan 5mg. Labs: eGFR 48 mL/min/1.73m\u00b2, Creatinine 1.4 mg/dL. Conduct a pharmacoloigcal audit citing AGS Beers Criteria, identify prescribing cascades, and outline a detailed substitution and deprescrbiing plan."
+},
+{
+"id": "messy-038",
+"tags": [
+"has_high"
+],
+"prompt": "Pharmacy consult note (draft)\nAnalyze the drug regimen of a 76-year-old with multiple trauma injuries and acute pain presenting with ileus. Current list: Ms contin PCA, ketorolac 30 mg Q6H, Transderm scop patch. Labs: eGFR 34 mL/min, creatinine 1.9 mg/dL, BUN 50mg/dL. Execute a pharmacological audit citnig AGS Beers Criteria to identify NSAID risks in trauma and anticholinergic burden. Propose a tpaering and substitution plan to restore bowel function and manage pain."
+},
+{
+"id": "messy-039",
+"tags": [
+"has_high"
+],
+"prompt": "MRR request - unit 3B\nA 72-year-old male with CKD stage 4, hypertension, and gout persents with acute confusion and hyperkalemia. MAR: Cozaar 50mg, spironolactone 25mg, Zyloprim 300 mg, and Diabeta 5 mg. Labs:, Potassium 5.6 mEq/L.\n\ncan u look over her meds? anything we sohuld cut, and how do we come off it safely?"
+},
+{
+"id": "messy-040",
+"tags": [
+"has_high"
+],
+"prompt": "Assess an 76yo F with dementia, agitation, and constipation showing signs of fecal impaciton and delriium. Meds: haloperidol 2 mg b.i.d., oxybutynin 5mg TID, Senokot, and Aricept. Abdominal distension present, eGFR 48 mL/min. Perform a clinical audit per AGS Beers Criteria to highlight anticholinergic and antipsychotic risks in dementia. Develop a comprehensive plan to deprescribe offending agents and manage agitation behaviorally."
+},
+{
+"id": "messy-041",
+"tags": [
+"has_high"
+],
+"prompt": "Pharmacy consult note (draft)\nAn 80-year-old woman with rheumatoid arthritis, peptic ulcer disease, and insomnia preesnts with melena and dizziness. She takes Deltasone 10mg daily, Advil 600mg TID, Prilosec 20 mg, zopiclone 7.5mg HS, and methotrexate 15 mg weekly. Labs indicate eGFR 36 mL/min, hemoglobin 9.2 g/dL, and elevated liver enzymes. Execute a pharmacological audit using AGS Beers Criteria to identify GI bleeding risks and inappropriate sedatives. Propose a deprescribing and substitution plan to manage inflammation withotu exacerbating ulcer disease or renal failure."
+},
+{
+"id": "messy-042",
+"tags": [
+"has_high"
+],
+"prompt": "An 85yo M with Parkinson's, depression, and BPH takes carbiodpa-levodopa, Zoloft, Flomax, and diphenhydramine 50mg qhs. He experiences worsening rigidity and urinary retention. Labs show eGFR 40 mL/min. Execute a medication rveiew citing AGS Beers Criteria to evaluate anticholinergic interference with Parkinson's therapy.\n\nConsultant pharmacist review requested before care conference Thurs. Prioritized recs pls."
+},
+{
+"id": "messy-043",
+"tags": [
+"no_high"
+],
+"prompt": "A 74-year-old male with CKD stage 3, BPH, and depression presents with acute lethargy and hyponatremia. Meds: Spironolactone 25 mg, Sertraline 50mg, finasteride 5 mg, HCTZ 25 mg. Labs: eGFR 41 mL/min, Na+ 128 mEq/L.\n\nDoc wants a quick deprescribing plan. What's inappropriaet here and what's the taper?"
+},
+{
+"id": "messy-044",
+"tags": [
+"no_high"
+],
+"prompt": "From: night RN\nRe: rm 214\n\nA 74-year-old male with CKD, atrial fbirillation, and chronic pain presents with dizziness and gastrointestinal bleeding. Meds: Eliquis 5mg, diclofenac 50mg PRN, Lopressor 25 mg, and Neurontin 300mg. Labs:, creatinine 1.4mg/dL, hemoglobin 10.5 g/dL.\n\nConsultant pharmacist reivew requested before care conference Thurs. Prioritized recs pls."
+},
+{
+"id": "messy-045",
+"tags": [
+"no_high"
+],
+"prompt": "Hi,\nEvaluate the case of a 75yo F with osetoarthritis, hypertension, and anxiety. Meds: Naproxen 500mg BID, Lisinopril 40 mg, Buspirone 15 mg TID, cyclobenzaprine 10 mg qhs, omeprazole 20 mg. Labs: eGFR 52 mL/min, Hemoglobin 10.5 g/dL, Stool occult blood positive. She reports dizziness and fatigue. Perform a pharmacological audit using AGS Beers Criteria to detect NSAID-related bleeding and anticholinergic burden. Map out prescribing cascades and design a tapering plan to switch to safer analgesics and address the anemia soruce."
+},
+{
+"id": "messy-046",
+"tags": [
+"no_high"
+],
+"prompt": "Hi,\nA 76-year-old male with AFib, BPH, and chronic pain presents with bradyacrdia and severe constipation. Meds: Lanoxin 0.125mg, tamsulosin 0.4 mg, oxycodone 10 mg b.i.d., and Hydrochlorothiazide 25 mg. Labs: SCr 1.6 mg/dL, K+ 3.8 mEq/L.\n\nMonthly MRR due. Flag issues (Beers, kidney dosing, cascades) and recommend changes."
+},
+{
+"id": "messy-047",
+"tags": [
+"no_high"
+],
+"prompt": "A 77-year-old male with COPD, HTN, and depression persents with somnolenec and bradycardia. Meds: Tiotropium, atenolol 50 mg, Prozac 40 mg, and Deltasone 5 mg. Labs:, K+ 3.6 mEq/L.\n\nMonthly MRR due. Flag issues (Beers, kidney dosing, cascades) and recommend changes."
+},
+{
+"id": "messy-048",
+"tags": [
+"no_high"
+],
+"prompt": "MRR request - unit 3B\nReview a 72yo M with Type 2 diabetes, hyperlipidemia, and erectile dysfunction presenting with rhabdomyolysis symptoms. He takes simvastatin 80mg, ezetimibe 10mg, Glucotrol 5 mg, sildenafil 100 mg, and clarithromycin 500mg BID for infection. Labs show CK 5000 U/L, eGFR 45 mL/min, and elevated creatinine. Execute a pharmacological audit citing AGS Beers Criteria to idetnify dangerous drug interactions and high-intensity statin use. Propose an immediate deprsecribing and management plan."
+},
+{
+"id": "messy-049",
+"tags": [
+"no_high"
+],
+"prompt": "An 80-year-old male with COPD, CKD, and chronic pain presents with respiraotry depression and sedation. Meds: Tiotropium, morphine 15 mg ER, Oxycontin 5mg PRN, and Zestril 20mg. Labs: Cr 1.7mg/dL, eGFR 34 mL/min/1.73m\u00b2. Perform a pharmacological audit, identify high-risk opioid use, and develop a prioritized tapreing and substitution plan."
+}
+]

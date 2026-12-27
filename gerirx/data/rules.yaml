@@ -1,0 +1,411 @@
+# GeriRx rules — DEMO SUBSET of the 2023 AGS Beers Criteria plus common
+# prescribing cascades and taper requirements, written for the hackathon.
+# Every rule carries a `source`. Verify each entry against the published
+# tables before clinical use. "AGS Beers Criteria" is a registered trademark
+# of the American Geriatrics Society; check licensing before redistributing
+# the full tables.
+#
+# Matching: `classes` and `drugs` are OR-ed. `except_classes` / `except_drugs`
+# remove matches. Severity: high | moderate | low.
+# Actions: deprescribe | taper | dose_reduce | substitute | monitor | review
+
+version: "demo-2026-12"
+
+# ---------------------------------------------------------------- Table 2-like
+avoid:
+  - id: B2-ANTIHIST1
+    classes: [first_gen_antihistamine]
+    criterion: "First-generation antihistamine: highly anticholinergic; confusion, constipation, falls"
+    severity: high
+    action: deprescribe
+    source: "AGS Beers 2023, Table 2"
+  - id: B2-ANTISPASM
+    classes: [antispasmodic]
+    criterion: "GI antispasmodic: highly anticholinergic, uncertain effectiveness"
+    severity: high
+    action: deprescribe
+    source: "AGS Beers 2023, Table 2"
+  - id: B2-BZD
+    classes: [benzodiazepine]
+    criterion: "Benzodiazepine: cognitive impairment, delirium, falls, fractures"
+    severity: high
+    action: taper
+    source: "AGS Beers 2023, Table 2"
+  - id: B2-ZDRUG
+    classes: [z_drug]
+    criterion: "Z-drug hypnotic: delirium, falls, fractures; minimal sleep benefit"
+    severity: high
+    action: taper
+    source: "AGS Beers 2023, Table 2"
+  - id: B2-BARB
+    classes: [barbiturate]
+    criterion: "Barbiturate: high dependence, overdose risk at low doses"
+    severity: high
+    action: taper
+    source: "AGS Beers 2023, Table 2"
+  - id: B2-ANTICHOL-AD
+    drugs: [amitriptyline, nortriptyline, imipramine, desipramine, clomipramine, doxepin, paroxetine]
+    criterion: "Strongly anticholinergic antidepressant: sedation, orthostatic hypotension, confusion (doxepin <=6 mg/day excepted)"
+    severity: high
+    action: taper
+    source: "AGS Beers 2023, Table 2"
+  - id: B2-SMR
+    classes: [skeletal_muscle_relaxant]
+    criterion: "Skeletal muscle relaxant: anticholinergic effects, sedation, fracture risk; poorly tolerated"
+    severity: moderate
+    action: deprescribe
+    source: "AGS Beers 2023, Table 2"
+  - id: B2-SU
+    classes: [sulfonylurea]
+    criterion: "Sulfonylurea: prolonged hypoglycemia risk; avoid as first- or second-line"
+    severity: moderate
+    action: substitute
+    source: "AGS Beers 2023, Table 2"
+  - id: B2-SSI
+    classes: [sliding_scale_insulin]
+    criterion: "Sliding-scale insulin alone: hypoglycemia without benefit"
+    severity: moderate
+    action: substitute
+    source: "AGS Beers 2023, Table 2"
+  - id: B2-MEPERIDINE
+    drugs: [meperidine]
+    criterion: "Meperidine: neurotoxic metabolite, delirium"
+    severity: high
+    action: substitute
+    source: "AGS Beers 2023, Table 2"
+  - id: B2-NSAID
+    classes: [nsaid_nonselective]
+    except_classes: [nsaid_high_risk]
+    criterion: "Chronic non-COX-selective NSAID: GI bleeding, AKI, hypertension (avoid unless alternatives fail and gastroprotection used)"
+    severity: moderate
+    action: deprescribe
+    source: "AGS Beers 2023, Table 2"
+  - id: B2-NSAID-HIGH
+    classes: [nsaid_high_risk]
+    criterion: "Indomethacin / ketorolac: highest GI bleeding and renal risk"
+    severity: high
+    action: deprescribe
+    source: "AGS Beers 2023, Table 2"
+  - id: B2-PPI
+    classes: [ppi]
+    criterion: "PPI >8 weeks: C. difficile, bone loss, fractures (unless high-risk indication) - verify duration and indication"
+    severity: low
+    action: taper
+    source: "AGS Beers 2023, Table 2"
+  - id: B2-METOCLOP
+    drugs: [metoclopramide]
+    except_conditions: [gastroparesis]
+    criterion: "Metoclopramide: extrapyramidal effects, tardive dyskinesia"
+    severity: moderate
+    action: deprescribe
+    source: "AGS Beers 2023, Table 2"
+  - id: B2-MINOIL
+    classes: [mineral_oil_oral]
+    criterion: "Oral mineral oil: aspiration risk"
+    severity: moderate
+    action: substitute
+    source: "AGS Beers 2023, Table 2"
+  - id: B2-ANTIPSYCH
+    classes: [antipsychotic]
+    except_conditions: [schizophrenia, bipolar]
+    criterion: "Antipsychotic without psychotic-disorder indication: stroke, cognitive decline, mortality in dementia"
+    severity: high
+    action: taper
+    source: "AGS Beers 2023, Table 2"
+  - id: B2-ALPHA1
+    classes: [alpha1_blocker_nonselective]
+    except_conditions: [bph]
+    criterion: "Nonselective peripheral alpha-1 blocker as antihypertensive: orthostatic hypotension (not applied when BPH is a possible indication)"
+    severity: moderate
+    action: review
+    source: "AGS Beers 2023, Table 2"
+  - id: B2-CENTRAL-ALPHA
+    classes: [central_alpha_agonist]
+    criterion: "Central alpha-agonist as first-line antihypertensive: CNS effects, bradycardia, orthostasis"
+    severity: moderate
+    action: taper
+    source: "AGS Beers 2023, Table 2"
+  - id: B2-DIGOXIN
+    drugs: [digoxin]
+    criterion: "Digoxin as first-line for AF/HF; avoid doses >0.125 mg/day"
+    severity: moderate
+    action: review
+    source: "AGS Beers 2023, Table 2"
+  - id: B2-AMIODARONE
+    drugs: [amiodarone]
+    except_conditions: [heart_failure]
+    criterion: "Amiodarone as first-line for AF (unless HF or substantial LVH): greater toxicity"
+    severity: moderate
+    action: review
+    source: "AGS Beers 2023, Table 2"
+  - id: B2-ASPIRIN-PRIMARY
+    drugs: [aspirin]
+    except_conditions: [ascvd]
+    criterion: "Aspirin for primary prevention: bleeding risk outweighs benefit"
+    severity: moderate
+    action: deprescribe
+    source: "AGS Beers 2023, Table 2"
+  - id: B2-WARFARIN
+    drugs: [warfarin]
+    criterion: "Warfarin as initial therapy for AF/VTE unless DOACs contraindicated (do not switch if long-term stable INR without review)"
+    severity: low
+    action: review
+    source: "AGS Beers 2023, Table 2"
+  - id: B2-RIVAROXABAN
+    drugs: [rivaroxaban]
+    criterion: "Rivaroxaban for long-term AF/VTE: higher major/GI bleeding than safer alternatives (e.g., apixaban)"
+    severity: moderate
+    action: substitute
+    source: "AGS Beers 2023, Table 2"
+  - id: B2-HORMONES
+    classes: [megestrol, estrogen, androgen]
+    criterion: "Megestrol / systemic estrogen / testosterone: thrombosis, cardiovascular risk, minimal benefit"
+    severity: moderate
+    action: deprescribe
+    source: "AGS Beers 2023, Table 2"
+  - id: B2-DESMO
+    classes: [desmopressin]
+    criterion: "Desmopressin for nocturia: hyponatremia"
+    severity: moderate
+    action: deprescribe
+    source: "AGS Beers 2023, Table 2"
+
+# ---------------------------------------------------------------- Table 3-like
+disease:
+  - id: B3-FALLS
+    condition: falls
+    classes: [antiepileptic, antipsychotic, benzodiazepine, z_drug, tca, ssri, snri, opioid]
+    criterion: "History of falls/fractures: drug increases fall risk"
+    severity: high
+    action: review
+    source: "AGS Beers 2023, Table 3"
+  - id: B3-DEMENTIA
+    condition: dementia
+    classes: [strong_anticholinergic, benzodiazepine, z_drug, antipsychotic]
+    criterion: "Dementia/cognitive impairment: drug worsens cognition"
+    severity: high
+    action: deprescribe
+    source: "AGS Beers 2023, Table 3"
+  - id: B3-DELIRIUM
+    condition: delirium
+    classes: [strong_anticholinergic, benzodiazepine, z_drug, antipsychotic, systemic_corticosteroid]
+    criterion: "Delirium / acute confusion: drug can induce or worsen delirium"
+    severity: high
+    action: deprescribe
+    source: "AGS Beers 2023, Table 3"
+  - id: B3-HF
+    condition: heart_failure
+    classes: [nsaid, ccb_nondhp, thiazolidinedione, cilostazol, dronedarone]
+    criterion: "Heart failure: fluid retention / worsening HF (non-DHP CCB: avoid in HFrEF)"
+    severity: high
+    action: deprescribe
+    source: "AGS Beers 2023, Table 3"
+  - id: B3-SYNCOPE
+    condition: syncope
+    classes: [ache_inhibitor, alpha1_blocker_nonselective, tca]
+    drugs: [chlorpromazine, olanzapine]
+    criterion: "Syncope: orthostatic hypotension or bradycardia risk"
+    severity: moderate
+    action: review
+    source: "AGS Beers 2023, Table 3"
+  - id: B3-PARKINSON
+    condition: parkinson
+    classes: [antipsychotic, dopamine_antagonist_antiemetic]
+    except_classes: [pd_safer_antipsychotic]
+    criterion: "Parkinson disease: dopamine antagonist worsens parkinsonism"
+    severity: high
+    action: substitute
+    source: "AGS Beers 2023, Table 3"
+  - id: B3-ULCER
+    condition: gi_ulcer
+    classes: [nsaid]
+    criterion: "History of gastric/duodenal ulcer: NSAID may exacerbate or cause new ulcers"
+    severity: high
+    action: deprescribe
+    source: "AGS Beers 2023, Table 3"
+  - id: B3-LUTS
+    condition: bph
+    classes: [strong_anticholinergic]
+    except_classes: [bladder_antimuscarinic]
+    criterion: "LUTS/BPH: strongly anticholinergic drug may cause urinary retention"
+    severity: moderate
+    action: deprescribe
+    source: "AGS Beers 2023, Table 3"
+
+# ---------------------------------------------------------------- Table 4-like
+caution:
+  - id: B4-SIADH
+    condition: hyponatremia
+    classes: [ssri, snri, tca, diuretic, siadh_risk]
+    drugs: [mirtazapine, tramadol]
+    criterion: "Hyponatremia present: drug can cause SIADH/hyponatremia"
+    severity: moderate
+    action: monitor
+    source: "AGS Beers 2023, Table 4"
+
+# ---------------------------------------------------------------- Table 5-like
+ddi:
+  - id: B5-OPIOID-BZD
+    a: {classes: [opioid]}
+    b: {classes: [benzodiazepine]}
+    criterion: "Opioid + benzodiazepine: overdose and respiratory depression"
+    severity: high
+    action: taper
+    source: "AGS Beers 2023, Table 5"
+  - id: B5-OPIOID-GABA
+    a: {classes: [opioid]}
+    b: {classes: [gabapentinoid]}
+    criterion: "Opioid + gabapentinoid: severe sedation and respiratory depression"
+    severity: high
+    action: taper
+    source: "AGS Beers 2023, Table 5"
+  - id: B5-CNS3
+    count_classes: [antiepileptic, antidepressant, antipsychotic, benzodiazepine, z_drug, opioid, skeletal_muscle_relaxant]
+    count_drug_classes_field: cns_active
+    min_count: 3
+    criterion: ">=3 CNS-active drugs: falls and fractures"
+    severity: high
+    action: review
+    source: "AGS Beers 2023, Table 5"
+  - id: B5-ANTICHOL2
+    count_classes: [strong_anticholinergic]
+    min_count: 2
+    criterion: ">=2 strongly anticholinergic drugs: cognitive decline"
+    severity: high
+    action: deprescribe
+    source: "AGS Beers 2023, Table 5"
+  - id: B5-WARFARIN
+    a: {drugs: [warfarin]}
+    b: {drugs: [amiodarone, ciprofloxacin, trimethoprim-sulfamethoxazole], classes: [macrolide_interacting, ssri]}
+    criterion: "Warfarin interaction: increased bleeding risk / INR rise"
+    severity: moderate
+    action: monitor
+    source: "AGS Beers 2023, Table 5"
+  - id: B5-LITHIUM
+    a: {drugs: [lithium]}
+    b: {classes: [acei, arb, arni, loop_diuretic]}
+    criterion: "Lithium + ACEI/ARB/ARNI/loop diuretic: lithium toxicity"
+    severity: high
+    action: monitor
+    source: "AGS Beers 2023, Table 5"
+  - id: B5-RAS2
+    count_classes: [ras_inhibitor]
+    min_count: 2
+    criterion: ">=2 RAS inhibitors: hyperkalemia, AKI"
+    severity: high
+    action: deprescribe
+    source: "AGS Beers 2023, Table 5"
+  - id: B5-RAS-KSPARING
+    a: {classes: [ras_inhibitor]}
+    b: {classes: [k_sparing_non_mra]}
+    require: {egfr_lt: 60}
+    criterion: "RAS inhibitor + potassium-sparing diuretic with CKD 3a or worse: hyperkalemia"
+    severity: high
+    action: review
+    source: "AGS Beers 2023, Table 5"
+  - id: B5-STEROID-NSAID
+    a: {classes: [systemic_corticosteroid]}
+    b: {classes: [nsaid]}
+    criterion: "Corticosteroid + NSAID: peptic ulcer / GI bleeding"
+    severity: moderate
+    action: review
+    source: "AGS Beers 2023, Table 5"
+  - id: B5-PHENYTOIN-TMP
+    a: {drugs: [phenytoin]}
+    b: {classes: [tmp_smx]}
+    criterion: "Phenytoin + TMP-SMX: phenytoin toxicity"
+    severity: high
+    action: review
+    source: "AGS Beers 2023, Table 5"
+  - id: B5-THEO
+    a: {drugs: [theophylline]}
+    b: {drugs: [ciprofloxacin, cimetidine]}
+    criterion: "Theophylline + ciprofloxacin/cimetidine: theophylline toxicity"
+    severity: moderate
+    action: review
+    source: "AGS Beers 2023, Table 5"
+  - id: B5-ALPHA-LOOP-F
+    a: {classes: [alpha1_blocker_nonselective]}
+    b: {classes: [loop_diuretic]}
+    require: {sex: female}
+    criterion: "Peripheral alpha-1 blocker + loop diuretic in older women: urinary incontinence"
+    severity: moderate
+    action: review
+    source: "AGS Beers 2023, Table 5"
+
+# ---------------------------------------------------------------- Table 6-like
+# Thresholds use creatinine clearance (Cockcroft-Gault). If CrCl is unavailable
+# the engine falls back to eGFR and says so in the evidence string.
+renal:
+  - {id: B6-NITRO, drugs: [nitrofurantoin], crcl_lt: 30, action: deprescribe, severity: high, criterion: "Nitrofurantoin with CrCl <30: ineffective, toxicity"}
+  - {id: B6-CIPRO, drugs: [ciprofloxacin], crcl_lt: 30, action: dose_reduce, severity: moderate, criterion: "Ciprofloxacin with CrCl <30: reduce dose (CNS effects, tendon rupture)"}
+  - {id: B6-TMP-AVOID, classes: [tmp_smx], crcl_lt: 15, action: deprescribe, severity: high, criterion: "TMP-SMX with CrCl <15: avoid (hyperkalemia, worsening renal function)"}
+  - {id: B6-TMP-REDUCE, classes: [tmp_smx], crcl_lt: 30, crcl_gte: 15, action: dose_reduce, severity: moderate, criterion: "TMP-SMX with CrCl 15-29: reduce dose"}
+  - {id: B6-GABAPENTINOID, classes: [gabapentinoid], crcl_lt: 60, action: dose_reduce, severity: moderate, criterion: "Gabapentin/pregabalin with CrCl <60: reduce dose (CNS adverse effects)"}
+  - {id: B6-LEVETIRACETAM, drugs: [levetiracetam], crcl_lt: 80, action: dose_reduce, severity: low, criterion: "Levetiracetam with CrCl <=80: reduce dose"}
+  - {id: B6-DULOXETINE, drugs: [duloxetine], crcl_lt: 30, action: deprescribe, severity: moderate, criterion: "Duloxetine with CrCl <30: avoid (GI adverse effects)"}
+  - {id: B6-TRAMADOL, drugs: [tramadol], crcl_lt: 30, action: dose_reduce, severity: moderate, criterion: "Tramadol with CrCl <30: reduce IR dose, avoid ER"}
+  - {id: B6-H2RA, classes: [h2ra], crcl_lt: 50, action: dose_reduce, severity: low, criterion: "H2 blocker with CrCl <50: reduce dose (mental status changes)"}
+  - {id: B6-ENOX, drugs: [enoxaparin], crcl_lt: 30, action: dose_reduce, severity: high, criterion: "Enoxaparin with CrCl <30: reduce dose (bleeding)"}
+  - {id: B6-FONDA, drugs: [fondaparinux], crcl_lt: 30, action: deprescribe, severity: high, criterion: "Fondaparinux with CrCl <30: avoid (bleeding)"}
+  - {id: B6-RIVA-AVOID, drugs: [rivaroxaban], crcl_lt: 15, action: deprescribe, severity: high, criterion: "Rivaroxaban with CrCl <15: avoid"}
+  - {id: B6-RIVA-REDUCE, drugs: [rivaroxaban], crcl_lt: 50, crcl_gte: 15, action: dose_reduce, severity: moderate, criterion: "Rivaroxaban (AF) with CrCl 15-50: reduce dose"}
+  - {id: B6-EDOX-AVOID, drugs: [edoxaban], crcl_lt: 15, action: deprescribe, severity: high, criterion: "Edoxaban with CrCl <15: avoid"}
+  - {id: B6-EDOX-REDUCE, drugs: [edoxaban], crcl_lt: 50, crcl_gte: 15, action: dose_reduce, severity: moderate, criterion: "Edoxaban (AF) with CrCl 15-50: reduce dose"}
+  - {id: B6-DABI, drugs: [dabigatran], crcl_lt: 30, action: deprescribe, severity: high, criterion: "Dabigatran with CrCl <30: avoid (bleeding)"}
+  - {id: B6-SPIRO, drugs: [spironolactone], crcl_lt: 30, action: deprescribe, severity: high, criterion: "Spironolactone with CrCl <30: avoid (hyperkalemia)"}
+  - {id: B6-KSPARING, classes: [k_sparing_non_mra], crcl_lt: 30, action: deprescribe, severity: high, criterion: "Amiloride/triamterene with CrCl <30: avoid (hyperkalemia, hyponatremia)"}
+  - {id: B6-BACLOFEN, drugs: [baclofen], crcl_lt: 60, action: taper, severity: high, criterion: "Baclofen with reduced kidney function (CrCl/eGFR <60): encephalopathy risk"}
+  - {id: B6-COLCH, drugs: [colchicine], crcl_lt: 30, action: dose_reduce, severity: moderate, criterion: "Colchicine with CrCl <30: reduce dose, monitor for toxicity"}
+  - {id: B6-PROBEN, drugs: [probenecid], crcl_lt: 30, action: deprescribe, severity: moderate, criterion: "Probenecid with CrCl <30: ineffective"}
+  - {id: B6-DOFE, drugs: [dofetilide], crcl_lt: 60, action: dose_reduce, severity: high, criterion: "Dofetilide with CrCl <60: reduce dose (QT prolongation); avoid <20"}
+  - {id: B6-NSAID, classes: [nsaid], crcl_lt: 30, action: deprescribe, severity: high, criterion: "NSAID with CrCl <30 (CKD 4+): AKI, further decline"}
+  - {id: LBL-METFORMIN, drugs: [metformin], egfr_lt: 30, action: deprescribe, severity: high, criterion: "Metformin with eGFR <30: contraindicated (lactic acidosis)", source: "FDA label"}
+
+# ---------------------------------------------------------------- cascades
+# Flagged as "possible" whenever index drug and marker drug co-occur; the
+# timeline is not in the data, so a pharmacist must confirm.
+cascades:
+  - {id: C-CCB-EDEMA, index: {classes: [ccb_dhp]}, marker: {classes: [loop_diuretic]}, effect: "peripheral edema", mechanism: "Dihydropyridine CCB -> ankle edema -> loop diuretic"}
+  - {id: C-GABA-EDEMA, index: {classes: [gabapentinoid]}, marker: {classes: [loop_diuretic]}, effect: "peripheral edema", mechanism: "Gabapentinoid -> edema -> loop diuretic"}
+  - {id: C-ACHEI-INCONT, index: {classes: [ache_inhibitor]}, marker: {classes: [bladder_antimuscarinic]}, effect: "urinary incontinence", mechanism: "Cholinesterase inhibitor -> incontinence -> bladder antimuscarinic (also opposes the AChEI)"}
+  - {id: C-DA-PARK, index: {classes: [antipsychotic, dopamine_antagonist_antiemetic], except_classes: [pd_safer_antipsychotic]}, marker: {classes: [antiparkinson]}, effect: "drug-induced parkinsonism", mechanism: "Dopamine antagonist -> parkinsonism -> antiparkinson agent"}
+  - {id: C-THIAZIDE-GOUT, index: {classes: [thiazide, loop_diuretic]}, marker: {classes: [urate_lowering, colchicine]}, effect: "hyperuricemia / gout", mechanism: "Diuretic -> hyperuricemia/gout -> gout therapy"}
+  - {id: C-ACEI-COUGH, index: {classes: [acei]}, marker: {classes: [antitussive]}, effect: "cough", mechanism: "ACE inhibitor -> dry cough -> antitussive"}
+  - {id: C-LOOP-INCONT, index: {classes: [loop_diuretic]}, marker: {classes: [bladder_antimuscarinic]}, effect: "urinary frequency / incontinence", mechanism: "Loop diuretic -> urgency/incontinence -> bladder antimuscarinic"}
+  - {id: C-NSAID-HTN, index: {classes: [nsaid]}, marker: {classes: [acei, arb, ccb_dhp, thiazide]}, effect: "blood-pressure rise", mechanism: "NSAID -> raised BP -> added antihypertensive (confirm timeline)", weak: true}
+  - {id: C-LITHIUM-TREMOR, index: {drugs: [lithium]}, marker: {drugs: [propranolol]}, effect: "tremor", mechanism: "Lithium -> tremor -> propranolol"}
+  - {id: C-STEROID-GLUC, index: {classes: [systemic_corticosteroid]}, marker: {classes: [sulfonylurea, basal_insulin, sliding_scale_insulin]}, effect: "hyperglycemia", mechanism: "Systemic corticosteroid -> hyperglycemia -> glucose-lowering drug", weak: true}
+
+# ---------------------------------------------------------------- tapering
+# required: stopping abruptly risks withdrawal/rebound -> plan must taper.
+# recommended: taper preferred (rebound) but abrupt stop is not dangerous.
+taper:
+  required: [benzodiazepine, z_drug, barbiturate, beta_blocker, central_alpha_agonist, gabapentinoid, antiepileptic, opioid, antipsychotic, tca, ssri, snri, other_antidepressant, antispastic, systemic_corticosteroid]
+  recommended: [ppi, bladder_antimuscarinic]
+
+# Conditions that suppress some rules (e.g. aspirin with ASCVD is secondary prevention).
+condition_keywords:
+  falls: ["falls", "fall", "fell", "fallen", "falling", "fracture", "fractured"]
+  dementia: ["dementia", "alzheimer", "alzheimer's", "cognitive impairment", "major neurocognitive", "mci", "memory loss"]
+  delirium: ["delirium", "confusion", "confused", "disoriented", "disorientation", "altered mental status", "acute mental status change"]
+  heart_failure: ["heart failure", "hfref", "hfpef", "chf", "reduced ejection fraction", "cardiomyopathy"]
+  syncope: ["syncope", "syncopal", "fainting", "passed out"]
+  parkinson: ["parkinson", "parkinson's", "parkinsonism"]
+  gi_ulcer: ["peptic ulcer", "gastric ulcer", "duodenal ulcer", "gi bleed", "gastrointestinal bleed", "upper gi bleed", "ulcer disease"]
+  bph: ["bph", "benign prostatic", "prostatic hyperplasia", "luts", "lower urinary tract symptoms", "urinary retention"]
+  ascvd: ["myocardial infarction", "mi", "stent", "stents", "heart attack", "coronary artery disease", "cad", "coronary stent", "pci", "cabg", "stroke", "cva", "tia", "transient ischemic", "peripheral arterial disease", "peripheral artery disease", "ascvd", "nstemi", "stemi", "angina"]
+  schizophrenia: ["schizophrenia", "schizoaffective"]
+  bipolar: ["bipolar"]
+  hyponatremia: ["hyponatremia", "low sodium"]
+  gastroparesis: ["gastroparesis"]
+  atrial_fibrillation: ["atrial fibrillation", "afib", "a-fib", "a fib"]
+  diabetes: ["diabetes", "t2dm", "dm2", "type 2 diabetes"]
+  insomnia: ["insomnia", "trouble sleeping", "poor sleep"]
+  gi_bleed: ["gi bleed", "gi bleeding", "gastrointestinal bleed", "gastrointestinal bleeding", "gastric bleeding", "gastric bleed", "upper gi bleed", "melena", "hematemesis", "bloody stool", "black stools", "rectal bleeding", "active bleeding", "intracranial hemorrhage", "gi hemorrhage", "bleeding ulcer"]
+  hypoglycemia: ["hypoglycemia", "hypoglycemic", "low blood sugar", "low glucose"]
+  substance_use: ["substance use", "substance-use", "opioid use disorder", "oud", "addiction", "alcohol use disorder", "sud", "drug misuse"]
+  bradycardia: ["bradycardia", "bradycardic", "slow heart rate", "slow pulse"]
+  neuropathy: ["neuropathy", "neuropathic"]
+  hypertension: ["hypertension", "htn", "high blood pressure"]
+  constipation: ["constipation", "constipated", "fecal impaction", "ileus"]

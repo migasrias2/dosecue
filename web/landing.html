@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>GeriRx: find the pills that can go</title>
+<meta name="description" content="GeriRx reads an older patient's medication list, flags what may no longer help and drafts the taper. A pharmacist makes every call.">
+<meta name="claude:search" content="Landing page for GeriRx, a deprescribing co-pilot for consultant pharmacists. A large pill made of dots follows the pointer, opens and tapers away as you scroll. Explains the safety rules, the small fine-tuned model, test results, limits and questions, and links to the demo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@800&family=Inter+Tight:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght,ROND@800,100&display=swap">
+<style>
+/* same tokens as the app: one light palette, lime for action, risk colours only for risk */
+:root{color-scheme:light;--bg:#e3e3e3;--row:#ebebeb;--card:#f6f6f6;--ink:#1c1c1c;--soft:#5c5c5c;--line:#d0d0d0;--lime:#dff500;--red:#d81650;--ease:cubic-bezier(.2,.8,.2,1);--sh1:0 1px 2px #0000000f,0 8px 20px -8px #00000033;--sh2:0 2px 4px #0000000a,0 12px 22px -10px #00000024,0 34px 54px -26px #00000040;--gut:clamp(18px,4vw,56px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0;font-weight:400}ul,ol{list-style:none}
+h1{font-size:clamp(40px,5.7vw,84px);line-height:.98;letter-spacing:-.055em;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,62px);line-height:1.02;letter-spacing:-.05em;text-wrap:balance}
+h3{font-size:24px;line-height:1.15;letter-spacing:-.035em}
+.dot{font-family:Doto,"Inter Tight",sans-serif;font-variation-settings:"ROND" 100;font-weight:800;line-height:1;letter-spacing:-.02em}
+.soft{color:var(--soft)}.small{font-size:14px;line-height:1.45;color:var(--soft)}.lead{font-size:clamp(17px,1.45vw,20px);line-height:1.45;color:var(--soft);max-width:52ch;text-wrap:pretty}
+.wrap{max-width:1360px;margin:auto;padding-inline:var(--gut)}
+.btn,button{font:inherit;color:inherit;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 26px;border-radius:28px;background:#fff;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .25s,color .25s}
+.btn:active,button:active{transform:scale(.97)}.lime{background:var(--lime);font-weight:500}
+@media(hover:hover){.btn:hover,button:hover{transform:translateY(-1px);box-shadow:var(--sh1)}.lime:hover{box-shadow:0 1px 2px #5a660026,0 10px 24px -8px #b6cf00cc}}
+:focus-visible{outline:3px solid #3b6cff;outline-offset:3px}
+.pill{font-size:14px;line-height:1.2;padding:6px 12px;border-radius:14px;background:#fff;display:inline-block;white-space:nowrap}.pill.high{background:var(--red);color:#fff}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9}
+canvas{display:block;width:100%;height:100%}
+
+/* nav */
+nav{position:fixed;z-index:5;inset:14px var(--gut) auto;max-width:1248px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;pointer-events:none}nav>*{pointer-events:auto}
+.brand{font-size:23px;font-weight:600;letter-spacing:-.045em;color:inherit;text-decoration:none;padding:12px 0}
+.links{display:flex;background:#f6f6f6d9;backdrop-filter:blur(14px);border-radius:28px;padding:5px;box-shadow:0 10px 30px -20px #0006}.links a{color:var(--soft);text-decoration:none;font-size:15px;padding:9px 17px;border-radius:22px;transition:background .25s,color .25s}.links a:hover{background:#fff;color:var(--ink)}
+nav .btn{min-height:48px;padding:8px 22px;font-size:15px}
+@media(max-width:760px){.links{display:none}}
+
+/* hero and story share one sticky dot field */
+#journey{position:relative;isolation:isolate}
+#stage{position:absolute;inset:0;z-index:-1}#stage canvas{position:sticky;top:0;height:100svh}
+#hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:clamp(32px,6svh,64px)}
+#slot{flex:1;width:100%;min-height:260px;margin-top:76px}
+#hero .lead{margin-top:20px}#hero .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}#hero .small{margin-top:20px}
+#story{height:340svh}
+.pin{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}
+#statement{font-size:clamp(27px,3.1vw,46px);line-height:1.12;letter-spacing:-.042em;max-width:17em}#statement span{opacity:var(--o,.14)}
+#steps{margin-top:clamp(24px,4svh,44px);display:grid;gap:20px;max-width:470px}#steps li{opacity:var(--o,0);transform:translateY(calc((1 - var(--o,0))*18px));display:grid;grid-template-columns:22px 1fr;gap:12px;color:var(--soft)}
+#steps b{font-weight:500;color:var(--ink)}#steps i{margin-top:8px;width:10px;height:10px;border-radius:50%;background:var(--c)}
+#target{height:76svh}
+@media(max-width:860px){.pin{grid-template-columns:1fr;grid-template-rows:34svh auto;align-items:start;align-content:start;gap:14px;padding-top:74px}#target{height:34svh;order:-1}#steps{gap:12px;margin-top:20px;font-size:16px}#hero .acts{width:100%}#hero .acts .btn{flex:1 1 200px}}
+
+section.b{padding-block:clamp(76px,11vw,150px)}
+.top{display:grid;gap:18px;margin-bottom:clamp(32px,4.5vw,60px)}
+@media(min-width:900px){.top{grid-template-columns:1.25fr 1fr;align-items:end;column-gap:56px}.top .lead{justify-self:end}}
+
+/* try a case */
+#case{display:grid;gap:10px;background:var(--row);border-radius:46px;padding:10px}
+#meds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.o-high{--o:#ea2c67}.o-low{--o:#5b8def}.o-new{--o:#58b13c}
+.med{background:var(--card);border-radius:36px;padding:16px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;text-align:left;min-height:290px;line-height:1.3}
+.bar{display:flex;justify-content:space-between;align-items:flex-start;min-height:36px}.bar .pill:not(.high){background:#e6e6e6}
+.now{width:34px;height:34px;border-radius:50%;display:grid;place-items:center}.now::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 5px #dff50040;opacity:0;transform:scale(.3);transition:.35s var(--ease)}
+.med[aria-pressed=true] .now::before{opacity:1;transform:none}.med.done .now{background:var(--lime)}.med.done .now::before{display:none}.now svg{display:none;stroke-dasharray:24}.med.done .now svg{display:block;animation:tick .5s var(--ease)}@keyframes tick{from{stroke-dashoffset:24}}
+.caps{flex:1;display:grid;place-items:center;position:relative;min-height:120px}
+.caps::before{content:"";position:absolute;width:150px;height:62px;left:calc(50% - 66px);bottom:8px;background:radial-gradient(closest-side,color-mix(in srgb,var(--o),transparent 40%) 0,color-mix(in srgb,var(--o),transparent 62%) 34%,color-mix(in srgb,var(--o),transparent 88%) 66%,transparent);transition:transform .6s var(--ease),opacity .6s}
+.caps span{position:relative;overflow:hidden;width:98px;height:42px;border-radius:21px;transform:rotate(-34deg);transition:transform .6s var(--ease);background:linear-gradient(180deg,#ffffffb8 0,#ffffff30 26%,transparent 46%,#0000001f 100%),linear-gradient(90deg,color-mix(in srgb,var(--o),#000 8%) 0,var(--o) 50%,color-mix(in srgb,var(--o),#fff 66%) 50.5%,color-mix(in srgb,var(--o),#fff 78%) 100%)}
+.caps span::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffffa6 50%,transparent 70%);transform:translateX(-150%);transition:transform .8s var(--ease)}
+.med .nm{font-size:22px;letter-spacing:-.035em}
+.med[aria-pressed=true]{background:#fff;box-shadow:0 2px 4px #0000000a,0 14px 26px -14px color-mix(in srgb,var(--o),transparent 74%),0 36px 56px -28px color-mix(in srgb,var(--o),transparent 58%)}
+@media(hover:hover){.med:hover{transform:translateY(-6px);background:#fff;box-shadow:var(--sh2)}.med:hover .caps span{transform:translateY(-9px) rotate(-16deg) scale(1.08)}.med:hover .caps::before{transform:scale(.8);opacity:.6}.med:hover .caps span::after{transform:translateX(150%)}}
+#one{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px}#one>div{background:var(--card);border-radius:36px;padding:clamp(20px,2.6vw,34px);display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:236px}#one>div:last-child{background:#fff}
+#one p.big{font-size:clamp(20px,1.9vw,27px);line-height:1.2;letter-spacing:-.035em}#one .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}#one .acts button{background:var(--row);min-height:48px;padding:8px 20px}#one .acts [aria-pressed=true]{background:var(--ink);color:#fff}#one>div>*{animation:swap .45s var(--ease)}@keyframes swap{from{opacity:0;transform:translateY(8px)}}#one.still>div>*{animation:none}
+@media(max-width:860px){#meds{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:-10px calc(-10px - var(--gut)) -34px;padding:10px calc(10px + var(--gut)) 44px;scroll-padding-inline:calc(10px + var(--gut))}.med{flex:0 0 196px;scroll-snap-align:center}#one{grid-template-columns:1fr}#one>div{min-height:0}}
+
+/* what it checks */
+#checks{display:grid;gap:10px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.chk{grid-column:span 5;background:var(--card);border-radius:42px;padding:10px;display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s var(--ease),background .4s}.chk.w{grid-column:span 7}
+.scene{position:relative;height:clamp(210px,22vw,300px);border-radius:33px;background:var(--row);overflow:hidden}.scene .small{position:absolute;left:18px;top:16px;z-index:1;color:var(--ink)}
+.chk div:last-child{padding:22px 18px 18px;display:grid;gap:8px}.chk p{color:var(--soft);max-width:46ch}
+@media(hover:hover){.chk:hover{transform:translateY(-5px);background:#fff;box-shadow:var(--sh2)}}
+@media(max-width:860px){.chk,.chk.w{grid-column:1/-1}}
+
+/* how a note travels */
+#flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);counter-reset:s}#flow li{border-top:2px dotted #a9a9a9;padding-top:22px;display:grid;gap:10px;align-content:start}#flow .dot{font-size:44px}#flow p{color:var(--soft)}
+@media(max-width:860px){#flow{grid-template-columns:1fr}}
+
+/* results */
+#nums{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.glow{position:relative;overflow:hidden;isolation:isolate;background:var(--rim);color:#fff;text-align:center;border-radius:42px;min-height:360px;padding:34px 24px 30px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-weight:500;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.glow::before{content:"";position:absolute;inset:12px;z-index:-1;border-radius:32px;background:var(--fill);filter:blur(18px);transition:transform .9s var(--ease)}
+.glow::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle 190px at var(--x,50%) var(--y,50%),#ffffff4d,#ffffff1a 45%,transparent);opacity:0;transition:opacity .5s}
+@media(hover:hover){.glow:hover{box-shadow:0 2px 4px #0000000d,0 30px 50px -24px var(--cast)}.glow:hover::after{opacity:1}.glow:hover::before{transform:translate(var(--dx,0),var(--dy,0)) scale(1.07)}}
+.glow .dot{font-size:clamp(84px,9vw,128px);font-variant-numeric:tabular-nums}.glow p{max-width:24ch;text-wrap:balance}
+.g1{--cast:#1c7d2cb3;--rim:#e4c29c;--fill:linear-gradient(180deg,#8d6a34 0,#457d2e 24%,#1c7d2c 48%,#0f5a1c 84%,#2a7534 100%)}
+.g2{--cast:#c24d05b3;--rim:#c3ccd6;--fill:radial-gradient(ellipse 74% 78% at 56% 54%,#b84300 0,#c24a06 52%,#c9603f 100%)}
+.g3{--cast:#c01349b3;--rim:#f2b6bd;--fill:radial-gradient(ellipse 70% 74% at 50% 52%,#b30a42 0,#c9154a 55%,#d23a64 100%)}
+@media(max-width:860px){#nums{grid-template-columns:1fr}.glow{min-height:300px}}
+
+/* limits and questions */
+#limits ul{display:grid}#limits li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:8px 40px;padding:24px 0;border-top:2px dotted #a9a9a9}#limits li p{color:var(--soft)}
+@media(max-width:860px){#limits li{grid-template-columns:1fr}}
+.faq{display:grid;gap:8px}.faq details{background:var(--row);border-radius:32px;transition:background .3s}.faq details[open]{background:var(--card)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:72px;padding:16px 16px 16px 28px;font-size:21px;letter-spacing:-.03em;line-height:1.2;border-radius:32px}.faq summary::-webkit-details-marker{display:none}
+.faq summary span{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .45s var(--ease),background .3s}.faq [open] summary span{transform:rotate(45deg);background:var(--lime)}.faq details p{padding:0 72px 26px 28px;max-width:74ch;color:var(--soft)}
+@media(hover:hover){.faq summary:hover span{background:var(--lime)}}
+
+#end{text-align:center;padding-bottom:0!important}#end .btn{margin-top:30px}#end .lead{margin:18px auto 0;text-wrap:balance}
+#mark{height:clamp(150px,27vw,400px);margin-top:clamp(40px,6vw,90px)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;padding-block:22px 30px}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#stage canvas{position:absolute;inset:0 0 auto}#story{height:auto}.pin{position:static;height:auto;grid-template-columns:1fr;grid-template-rows:none;padding-block:80px}#target{display:none}#statement span,#steps li{--o:1!important}}
+</style></head><body>
+<a class="skip btn" href="#main">Skip to content</a>
+<nav aria-label="Main"><a class="brand" href="#main">gerirx</a>
+<div class="links"><a href="#checked">What it checks</a><a href="#how">How it works</a><a href="#limits">Limits</a><a href="#questions">Questions</a></div>
+<a class="btn lime" data-app href="index.html">Open the demo</a></nav>
+
+<main id="main">
+<div id="journey">
+<div id="stage" aria-hidden="true"><canvas></canvas></div>
+<section id="hero" class="wrap">
+<div id="slot"></div>
+<h1>Some pills have already done their job</h1>
+<p class="lead">GeriRx reads an older patient's medication list, flags what may no longer help and drafts the way off. A pharmacist makes every call.</p>
+<div class="acts"><a class="btn lime" data-app href="index.html">Open the demo</a><a class="btn" href="#story">See how it works</a></div>
+<p class="small">A research prototype. Not for real patients yet.</p>
+</section>
+<section id="story" aria-label="Why GeriRx"><div class="pin wrap">
+<div><h2 id="statement">Medicines get added for good reasons. The reasons pass, and the pills stay. GeriRx helps a pharmacist find the ones that can go.</h2>
+<ul id="steps">
+<li style="--c:#5b8def"><i></i><p><b>It reads the note as written.</b> Brand names, typos and missing labs included.</p></li>
+<li style="--c:#ea2c67"><i></i><p><b>It shows the rule behind each flag.</b> You can check the reason before you trust it.</p></li>
+<li style="--c:#58b13c"><i></i><p><b>It drafts the way down.</b> Step by step, for drugs that shouldn't be stopped at once.</p></li>
+</ul></div>
+<div id="target" aria-hidden="true"></div>
+</div></section>
+</div>
+
+<section class="b wrap" id="try">
+<div class="top rv"><h2>Pick a pill, see the reason</h2><p class="lead">A made-up case: a 74-year-old man with kidney disease and an irregular heartbeat, now bleeding from the gut.</p></div>
+<div id="case" class="rv"><div id="meds" role="group" aria-label="Medications"></div><div id="one"></div></div>
+</section>
+
+<section class="b wrap" id="checked" style="padding-top:0">
+<div class="top rv"><h2>Four things that are easy to miss at 6 pm</h2><p class="lead">Long lists hide problems between the lines. GeriRx looks for the same ones every time.</p></div>
+<div id="checks">
+<article class="chk w rv"><div class="scene" data-scene="taper"><span class="small"></span><canvas aria-hidden="true"></canvas></div><div><h3>Drugs that need a taper</h3><p>Some medicines cause harm when they stop suddenly. Those get a step-down plan.</p></div></article>
+<article class="chk rv"><div class="scene" data-scene="kidney"><span class="small"></span><canvas aria-hidden="true"></canvas></div><div><h3>Doses the kidneys can't keep up with</h3><p>Kidney function is worked out from the labs, then each dose is checked against it.</p></div></article>
+<article class="chk rv"><div class="scene" data-scene="pair"><span class="small"></span><canvas aria-hidden="true"></canvas></div><div><h3>Pills that clash</h3><p>Two sedatives, or a painkiller on top of a blood thinner.</p></div></article>
+<article class="chk w rv"><div class="scene" data-scene="gaps"><span class="small"></span><canvas aria-hidden="true"></canvas></div><div><h3>What the note doesn't say</h3><p>If a weight or lab value is missing, it asks for it. If the draft assumes a weight, you get a warning.</p></div></article>
+</div></section>
+
+<section class="b wrap" id="how" style="padding-top:0">
+<div class="top rv"><h2>The model never works alone</h2><p class="lead">Fixed rules handle what must be right every time. The model handles the writing.</p></div>
+<ol id="flow">
+<li class="rv"><span class="dot" aria-hidden="true">1</span><h3>Rules read the facts</h3><p>They pull out each drug and dose, work out kidney function and check the list against rules based on the 2023 Beers Criteria, plus extra safety checks.</p></li>
+<li class="rv"><span class="dot" aria-hidden="true">2</span><h3>The model writes a draft</h3><p>It gets the note and those facts, then writes a plan in priority order.</p></li>
+<li class="rv"><span class="dot" aria-hidden="true">3</span><h3>Rules check the draft</h3><p>They correct known slips and warn about the rest. Then you accept, change or reject each line.</p></li>
+</ol></section>
+
+<!--RESULTS-->
+
+<section class="b wrap" id="limits" style="padding-top:0">
+<div class="top rv"><h2>What it can't do</h2></div>
+<ul>
+<li class="rv"><h3>It can't replace the pharmacist</h3><p>The finished note can't be copied until a person has decided on every line.</p></li>
+<li class="rv"><h3>It isn't ready for real patients</h3><p>Every case in the demo is made up, and no pharmacist has reviewed the test answers yet.</p></li>
+<li class="rv"><h3>It can still be wrong</h3><p>In testing, some tapers were too fast and one draft assumed a weight nobody had written down. The rules cover only part of the Beers Criteria and still need checking against the published tables. "No flag found" doesn't mean safe.</p></li>
+</ul></section>
+
+<section class="b wrap" id="questions" style="padding-top:0">
+<div class="top rv"><h2>Questions</h2></div>
+<div class="faq rv">
+<details><summary>Does the case note leave my computer?<span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Not in the demo. The rules run inside your browser. With the full model connected, the note goes to the computer running the model, which can be your own. Leave out names and record numbers either way.</p></details>
+<details><summary>Which model is it?<span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Qwen3.5-4B, a small open model, trained further on about 6,400 examples with Adaption AutoScientist. The extra training is an 83 MB file on top of the base model.</p></details>
+<details><summary>Why use a small model?<span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>So a care home or pharmacy could run it on its own computer instead of sending notes to someone else's. The rules carry the parts a small model gets wrong.</p></details>
+<details><summary>Will it be free?<span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Yes. GeriRx is being built as an open-source project.</p></details>
+</div></section>
+
+<section class="b wrap" id="end" style="padding-top:0">
+<div class="rv"><h2>Bring your messiest list</h2><p class="lead">Typos and brand names are fine. New cases get live flags, and drafts are shown for three sample cases for now. Leave out the patient's name.</p><a class="btn lime" data-app href="index.html">Open the demo</a></div>
+<div id="mark" role="img" aria-label="gerirx"><canvas></canvas></div>
+</section>
+</main>
+<footer class="wrap small"><span>Decision support only. A pharmacist reviews and signs every recommendation.</span><span>Made for Holiday Hacks 2026</span></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>{t=clamp(t);return t*t*(3-2*t)},mix=(a,b,t)=>a+(b-a)*t,frac=x=>x-Math.floor(x);
+const hash=(x,y=0,z=0)=>frac(Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453);
+const RISK=['#ea2c67','#5b8def','#58b13c','#ff8a1f'],INK=['#141414','#3d3d3d','#777','#b4b4b4'],LIME=['#8a9900','#b4c600','#dff500','#f4ff9a'],GHOST='#c6c6c6';
+const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v+.5)/16-.5);
+
+/* a grid of round dots on a canvas. put(col,row,colour,size) */
+class Dots{
+ constructor(cv,cell){this.cv=cv;this.g=cv.getContext('2d');this.cellFor=cell;this.spr=new Map;this.on=false;this.ptr={x:-1e4,y:-1e4,vx:0,vy:0,a:0};
+  new ResizeObserver(()=>{this.fit();if(!this.on||calm)this.draw?.(2)}).observe(cv);this.fit();
+  new IntersectionObserver(e=>{this.on=e[e.length-1].isIntersecting;if(this.on)this.loop()},{rootMargin:'80px'}).observe(cv)}
+ fit(){const r=this.cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);this.w=r.width;this.h=r.height;this.d=d;this.cell=this.cellFor(innerWidth);this.cv.width=Math.round(this.w*d);this.cv.height=Math.round(this.h*d);this.cols=Math.ceil(this.w/this.cell);this.rows=Math.ceil(this.h/this.cell);this.spr.clear()}
+ sprite(c,s){const k=c+s;let o=this.spr.get(k);if(!o){const r=Math.max(.5,this.cell*.41*s/12*this.d),n=Math.ceil(r*2+2);o=document.createElement('canvas');o.width=o.height=n;const g=o.getContext('2d');g.fillStyle=c;g.beginPath();g.arc(n/2,n/2,r,0,7);g.fill();this.spr.set(k,o)}return o}
+ put(x,y,c,s=1,a=1){const q=Math.round(clamp(s,0,1.5)*12);if(q<1||a<=.02)return;const o=this.sprite(c,q),k=this.cell*this.d;this.g.globalAlpha=a;this.g.drawImage(o,Math.round((x+.5)*k-o.width/2),Math.round((y+.5)*k-o.height/2))}
+ clear(){this.g.globalAlpha=1;this.g.clearRect(0,0,this.cv.width,this.cv.height)}
+ loop(){if(this.run)return;if(calm){this.draw?.(2);return}this.run=true;const f=t=>{if(!this.on){this.run=false;return}const p=this.ptr;p.vx*=.9;p.vy*=.9;this.draw?.(t/1000);requestAnimationFrame(f)};requestAnimationFrame(f)}
+ track(el){el.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=this.cv.getBoundingClientRect(),p=this.ptr,x=e.clientX-r.left,y=e.clientY-r.top;if(p.a){p.vx=clamp(p.vx+(x-p.x)*.25,-60,60);p.vy=clamp(p.vy+(y-p.y)*.25,-60,60)}p.x=x;p.y=y;p.a=1});el.addEventListener('pointerleave',()=>{this.ptr.a=0;this.ptr.x=this.ptr.y=-1e4})}
+}
+
+/* the pill: two half capsules, marched per dot. o = how far it is open, k = how much has tapered away */
+const RA=.64,RB=.6,LEN=1,SPAN=2*(LEN+RA);
+function pill(D,{x,y,size,roll,yaw,o,k,grow,t}){
+ const cell=D.cell,u=SPAN/size,cr=Math.cos(roll),sr=Math.sin(roll),cy=Math.cos(yaw),sy=Math.sin(yaw);
+ const a=[cr*cy,sr*cy,sy],b=[-sr,cr,0],c=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],g=o*.62;
+ const R=(SPAN/2+g+.1)/u,x0=Math.max(0,Math.floor((x-R)/cell)),x1=Math.min(D.cols,Math.ceil((x+R)/cell)),y0=Math.max(0,Math.floor((y-R)/cell)),y1=Math.min(D.rows,Math.ceil((y+R)/cell)),P=D.ptr;
+ const sd=(px,py,pz)=>{const T=px*a[0]+py*a[1]+pz*a[2];
+  let q=T-g,s=clamp(q,0,LEN),A=Math.max(Math.hypot(px-a[0]*(s+g),py-a[1]*(s+g),pz-a[2]*(s+g))-RA,-q-.14*(1-o));
+  q=T+g;s=clamp(q,-LEN,0);const B=Math.max(Math.hypot(px-a[0]*(s-g),py-a[1]*(s-g),pz-a[2]*(s-g))-RB,q);return A<B?[A,1,T]:[B,0,T]};
+ for(let j=y0;j<y1;j++)for(let i=x0;i<x1;i++){
+  let sx=(i+.5)*cell,syy=(j+.5)*cell,lift=0;
+  if(P.a){const dx=sx-P.x,dy=syy-P.y,w=Math.exp(-(dx*dx+dy*dy)/5200);sx-=P.vx*w*.9;syy-=P.vy*w*.9;lift=w*.22}
+  const px=(sx-x)*u,py=-(syy-y)*u,T0=px*a[0]+py*a[1];if(Math.abs(px*-sr+py*cr)>RA+.02)continue;
+  let z=2.2,h=null;for(let n=0;n<26;n++){const s=sd(px,py,z);if(s[0]<.012){h=s;break}z-=Math.max(s[0],.02);if(z<-2.2)break}
+  if(!h)continue;
+  const cap=h[1],T=h[2],q=cap?T-g:T+g,s=cap?clamp(q,0,LEN):clamp(q,-LEN,0),off=s+(cap?g:-g),r=cap?RA:RB;
+  let nx=px-a[0]*off,ny=py-a[1]*off,nz=z-a[2]*off;const nl=Math.hypot(nx,ny,nz);nx/=nl;ny/=nl;nz/=nl;
+  const face=nl<r-.05,ang=[nx*b[0]+ny*b[1]+nz*b[2],nx*c[0]+ny*c[1]+nz*c[2]];
+  const cx=Math.floor(q*7),h1=hash(cx,Math.floor(ang[0]*6),Math.floor(ang[1]*6)+cap*9),gone=clamp((k*1.12-(.2*(1-Math.abs(q)/1.7)+.8*h1))*7);
+  const pop=ease(grow*2.2-h1*.6-Math.hypot(px,py)*.35);if(pop<=0)continue;
+  if(gone>=1){D.put(i,j,GHOST,.42*pop);continue}
+  let col,size=.98+lift;
+  if(face){const rr=nl/r;if(rr>.84)col=(cap?LIME:INK)[2];else{const hh=hash(i,j,Math.floor(t*1.5+h1*9));col=hh<.34?RISK[Math.floor(hh*11.7)]:hh<.7?'#fff':(cap?LIME:INK)[0];size=.7}}
+  else{const dif=clamp(-nx*.42+ny*.66+nz*.6),sp=Math.pow(clamp(-nx*.24+ny*.38+nz*.89),34);
+   let v=.1+dif*.78+sp*.7+BAYER[(j&3)*4+(i&3)]*.3;if(nz<.3)v-=.3;if(!cap)v-=.12;
+   col=(cap?LIME:INK)[v<.3?0:v<.56?1:v<(cap?1.02:.92)?2:3];
+   const s2=hash(cx*3.1,Math.floor(ang[0]*9),Math.floor(ang[1]*9));if(s2>.984)col=RISK[Math.floor(hash(s2*999,Math.floor(t*.6+s2*50))*4)]}
+  D.put(i,j,col,mix(size,.42,gone)*pop)}
+}
+
+/* hero and story */
+{const D=new Dots(document.querySelector('#stage canvas'),w=>w<640?6.5:w<1100?8:9.5),J=$('journey');D.track(J);
+ const words=$('statement');if(!calm){const s=words.textContent;words.setAttribute('aria-label',s);words.innerHTML=s.split(' ').map(w=>`<span aria-hidden="true">${w} </span>`).join('')}
+ const W=[...words.children],L=[...$('steps').children],born=performance.now()/1000+.15;let yaw=0,rol=0;
+ const box=(e,top)=>{const r=e.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top-top+r.height/2,w:r.width,h:r.height}};
+ D.draw=t=>{D.clear();const jt=J.getBoundingClientRect().top,vh=innerHeight,s0=box($('slot'),0),narrow=innerWidth<=860;
+  const go=calm?0:ease(-jt/(vh*.95)),sr=$('story').getBoundingClientRect(),s=calm?0:clamp(-sr.top/(sr.height-vh)),tg=box($('target'),0);
+  if(!calm){W.forEach((e,i)=>e.style.setProperty('--o',(.14+.86*clamp((s-.02-i/W.length*.36)*16)).toFixed(2)));L.forEach((e,i)=>e.style.setProperty('--o',ease((s-(.44+i*.15))*11).toFixed(2)))}
+  const open=ease((s-.36)/.12),k=clamp((s-.46)/.44)*.94,grow=calm?2:clamp((performance.now()/1000-born)/1.5)*1.3;
+  const P=D.ptr,px=P.a?clamp((P.x/D.w-.5)*2,-1,1):0,py=P.a?clamp((P.y/D.h-.5)*2,-1,1):0;yaw+=(px*.55-yaw)*.06;rol+=(py*.22-rol)*.06;
+  const size0=Math.min(s0.h*1.16,D.w*.72,620),size1=Math.min(tg.h*(narrow?.8:.92),tg.w*(narrow?.56:1.05));
+  /* s0.y follows the page; hold it in the frame while it travels */
+  const y0=s0.y+(calm?0:-jt*.55),X=mix(s0.x,tg.x,go),Y=mix(y0,narrow?tg.y:vh/2,go)+(calm?0:Math.sin(t*.8)*5);
+  const roll=mix(.62,1.12,go)+rol+Math.sin(t*.5)*.03,size=mix(size0,size1,go)*(1-.16*open);
+  /* quiet field behind */
+  const pt=mix(1,.4,go)*clamp(grow);for(let j=0;j<D.rows;j++)for(let i=0;i<D.cols;i++){const h=hash(i,j);if(h>.34)continue;const n=Math.sin(i*.13+t*.22)*Math.sin(j*.17-t*.17)+Math.sin((i+j)*.07+t*.12)*.5;let v=n*.75+h-.1;if(P.a){const dx=(i+.5)*D.cell-P.x,dy=(j+.5)*D.cell-P.y;v+=1.1*Math.exp(-(dx*dx+dy*dy)/9000)}if(v>.32)D.put(i,j,'#c9c9c9',clamp((v-.2)*.8,.2,.8)*pt)}
+  pill(D,{x:X,y:Y,size,roll,yaw,o:open,k,grow,t});
+  /* grains fall out of the opening; position depends only on scroll, so scrolling back refills the pill */
+  if(k>0){const N=narrow?90:190;for(let n=0;n<N;n++){const age=(k-n/N*.8)*4.2;if(age<=0)continue;const h=hash(n,3),h2=hash(n,7),fx=X+(h-.5)*size*.3+(h2-.5)*age*size*.34,fy=Y+(hash(n,5)-.5)*size*.2+age*age*size*.3-age*size*.1*h2;if(fy>(narrow?tg.y+tg.h*.56:D.h+20)||fy<0)continue;D.put(Math.floor(fx/D.cell),Math.floor(fy/D.cell),h2<.5?RISK[n&3]:h2<.75?'#fff':INK[0],.75)}}
+ };if(!calm)D.on&&D.loop()}
+
+/* small scenes. Each names what it shows in its label. */
+const text=(e,s)=>{if(e.textContent!==s)e.textContent=s};
+const SC={
+ taper(D,t,lab){const n=6,p=(t%7.5)/7.5,now=Math.min(n,Math.floor(p*(n+1.6))),w=Math.max(3,Math.floor((D.cols-8)/n)-1),x0=Math.floor((D.cols-(w+1)*n)/2),b=D.rows-4,H=D.rows-13;
+  for(let i=0;i<n;i++){const h=Math.max(1,Math.round(H*Math.pow(1-i/n,1.05))),up=ease((p*(n+1.6)-i)*2);for(let c=0;c<w;c++)for(let r=0;r<h;r++){const lit=r<h*up;D.put(x0+i*(w+1)+c,b-r,lit?(i===now||(now>=n&&i===n-1)?'#c3d600':INK[r===h-1?0:2]):GHOST,lit?.95:.4)}}
+  text(lab,now>=n?'Stopped':'Step '+(now+1)+' of '+n)},
+ kidney(D,t,lab){const x0=4,n=D.cols-8,m=D.ptr.a?clamp((D.ptr.x/D.cell-x0)/n):.5+.38*Math.sin(t*.7),mid=Math.round(D.rows*.62);for(let i=0;i<n;i++){const u=i/n,d=Math.abs(u-m)*n,h=3+Math.round(7*Math.exp(-d*d/16)+(i%6===0?2:0)),c=u<.3?RISK[0]:u<.6?RISK[3]:RISK[2];for(let r=0;r<h;r++)D.put(x0+i,mid-r,d<1?INK[0]:c,d<1?1:.35+.6*Math.exp(-d*d/60))}
+  text(lab,m<.3?'Low: dose too high':m<.6?'Reduced: check the dose':'Normal: dose is fine')},
+ pair(D,t,lab){const s=.5-.5*Math.cos(t*.9),g=mix(D.cols*.36,D.cols*.13,ease(s)),cy=D.rows*.56,cx=D.cols/2,hit=ease(s)>.86;for(const[e,pal]of[[-1,INK],[1,LIME]])for(let j=-6;j<=6;j++)for(let i=-6;i<=6;i++){const y=j/1,x=i,a=.6*e,ux=x*Math.cos(a)+y*Math.sin(a),uy=-x*Math.sin(a)+y*Math.cos(a),q=clamp(uy,-3.2,3.2),d=Math.hypot(ux,uy-q);if(d>3)continue;const v=1-d/3+(-ux-uy)*.05;D.put(Math.round(cx+e*g)+i,Math.round(cy)+j,pal[v<.25?0:v<.62?1:2],.95)}
+  if(hit)for(let n=0;n<26;n++){const a=n*2.4,r=2+frac(t*1.1+hash(n))*9;D.put(Math.round(cx+Math.cos(a)*r*.8),Math.round(cy+Math.sin(a)*r),RISK[0],1-r/13)}text(lab,hit?'Clash found':'Comparing every pair')},
+ gaps(D,t,lab){const rows=Math.min(5,Math.floor((D.rows-9)/4)),w=D.cols-10,scan=(t*.22%1.25)*rows,miss=Math.min(2,rows-1);for(let r=0;r<rows;r++){const y=8+r*4,k=clamp((scan-r)*3),bad=r===miss;for(let i=0;i<w;i++){const word=hash(r,Math.floor(i/5))<.16||i%9===8,gap=bad&&i>w*.34&&i<w*.62;if(gap){const on=k>.5;if(on)D.put(5+i,y,RISK[0],.55+.35*Math.sin(t*4+i*.4));else D.put(5+i,y,GHOST,.4);continue}if(word||i>w*(.6+.4*hash(r,9)))continue;const near=Math.abs(scan-r-.3)<.5&&Math.abs(i/w-frac(scan))<.06;D.put(5+i,y,near?'#c3d600':k>i/w?INK[1]:INK[3],.9)}}
+  text(lab,scan>miss+.5?'Weight is missing':'Reading the note')}};
+document.querySelectorAll('.scene').forEach(e=>{const D=new Dots(e.querySelector('canvas'),()=>9),lab=e.querySelector('.small'),f=SC[e.dataset.scene];D.track(e);D.draw=t=>{D.clear();f(D,calm?5.2:t,lab)};if(calm)D.draw(5)});
+
+/* the wordmark, sampled from type */
+{const e=$('mark'),D=new Dots(e.querySelector('canvas'),w=>w<640?4.5:w<1100?7:9);D.track(e);let map=null,key='';
+ const sample=()=>{const c=document.createElement('canvas'),w=c.width=D.cols,h=c.height=D.rows,g=c.getContext('2d',{willReadFrequently:true});let f=h*1.1;const set=()=>g.font=`600 ${f}px "Inter Tight",Helvetica,Arial,sans-serif`;set();f*=Math.min(1,(w-2)/g.measureText('gerirx').width);set();g.textAlign='center';g.textBaseline='alphabetic';g.fillText('gerirx',w/2,h*.74);map=g.getImageData(0,0,w,h).data};
+ document.fonts?.ready.then(()=>{key=''});
+ D.draw=t=>{const k=D.cols+'x'+D.rows;if(k!==key||!map){sample();key=k}D.clear();const P=D.ptr;for(let j=0;j<D.rows;j++)for(let i=0;i<D.cols;i++){if(map[(j*D.cols+i)*4+3]<120)continue;const wv=Math.sin(i*.09-t*1.1)+Math.sin(j*.2+t*.7)*.5;let near=0;if(P.a){const dx=(i+.5)*D.cell-P.x,dy=(j+.5)*D.cell-P.y;near=Math.exp(-(dx*dx+dy*dy)/7000)}const h=hash(i,j);D.put(i,j,h<near*.5?RISK[Math.floor(h*97)%4]:near>.35?'#c3d600':INK[wv>.9?2:wv>.2?1:0],.86+near*.3)}}}
+
+/* the case */
+{const M=[
+ {n:'Eliquis',s:'apixaban',d:'5 mg',l:'high',r:'He is bleeding while on a blood thinner. It can\'t simply continue.',w:'Weigh the bleeding against his stroke risk with the prescriber.',a:'Hold it now',b:'Restart only once the bleeding source is under control.'},
+ {n:'Diclofenac',s:'anti-inflammatory',d:'50 mg when needed',l:'high',r:'This painkiller can cause stomach bleeding and harm the kidneys.',w:'He has both problems already, and nothing is protecting his stomach.',a:'Stop it now',b:'It can worsen the bleeding and injure his kidneys.'},
+ {n:'Neurontin',s:'gabapentin',d:'300 mg',l:'low',r:'The kidneys clear this drug, so the dose limit depends on them.',w:'His dose is within the limit for his kidney function.',a:'Keep it, and watch for drowsiness',b:'If it is stopped later, step it down slowly.'},
+ {n:'Stomach protection',s:'not on his list',d:'',l:'new',r:'Something is missing. He is bleeding and has no acid-lowering medicine.',w:'The rules look for gaps as well as extras.',a:'Start pantoprazole',b:'To treat the bleed and help prevent another.'}],
+ T={high:'High risk',low:'Note',new:'Suggested addition'},dec={};let sel=0;
+ $('meds').innerHTML=M.map((m,i)=>`<button class="med o-${m.l}" data-n="${i}"><span class="bar"><span class="pill ${m.l}">${T[m.l]}</span><span class="now"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></span><span class="caps"><span></span></span><span class="nm">${m.n}</span><span class="small">${m.s}</span>${m.d?`<span>${m.d}</span>`:''}</button>`).join('');
+ const show=still=>{const m=M[sel],b=(k,t)=>`<button data-k="${k}" aria-pressed="${dec[sel]===k}">${t}</button>`,left=M.length-Object.keys(dec).length;document.querySelectorAll('.med').forEach((e,i)=>{e.setAttribute('aria-pressed',i===sel);e.classList.toggle('done',!!dec[i])});$('one').className=still?'still':'';
+  $('one').innerHTML=`<div><span class="small">Why it was flagged</span><p class="big">${m.r}</p><p class="soft">${m.w}</p></div><div><span class="small">The draft says</span><p class="big">${m.a}</p><p class="soft">${m.b}</p><div class="acts" role="group" aria-label="Your decision">${b('a','Accept')}${b('r',m.l==='new'?'Leave out':'Decide myself')}</div><p class="small" role="status">${left?left+' of '+M.length+' left to decide':'All decided. In the app, this becomes your note.'}</p></div>`};
+ $('meds').onclick=e=>{const b=e.target.closest('[data-n]');if(b){sel=+b.dataset.n;show()}};
+ $('one').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;dec[sel]=k;show(true);document.querySelector(`#one [data-k=${k}]`).focus()};show()}
+
+/* reveals, tilt and count-ups */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add('in');if(!calm)e.target.querySelectorAll('[data-to]').forEach(n=>{const to=+n.dataset.to,from=+(n.dataset.from||0);let t0;const f=t=>{t0??=t;const q=clamp((t-t0)/1200);n.textContent=Math.round(mix(from,to,1-(1-q)**4));if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const N=$('nums');if(N&&!calm){N.onpointermove=e=>{const g=e.target.closest('.glow');if(!g||e.pointerType==='touch')return;const b=g.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;for(const[k,v]of[['--x',x*100+'%'],['--y',y*100+'%'],['--ry',(x-.5)*7+'deg'],['--rx',(.5-y)*7+'deg'],['--dx',(.5-x)*26+'px'],['--dy',(.5-y)*26+'px']])g.style.setProperty(k,v)};N.onpointerout=e=>{const g=e.target.closest('.glow');if(g&&!g.contains(e.relatedTarget))for(const k of['--rx','--ry','--dx','--dy'])g.style.removeProperty(k)}}
+}
+</script></body></html>
