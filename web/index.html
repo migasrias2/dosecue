@@ -120,48 +120,50 @@ main{padding:24px clamp(16px,2.2vw,32px) 56px}
 <section class="head"><div class="title-row"><h1 id="title"></h1><div id="stats"></div></div>
 <div id="hero"><div id="risk" class="glow"></div><div id="kidney" class="glow"></div><div class="first" id="checks"></div></div></section>
 <style>
-#meds{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));margin:18px 0 10px}
-.med{background:var(--card);border-radius:34px;padding:14px;display:flex;flex-direction:column;text-align:left;min-height:276px;line-height:1.3}
-.med[aria-pressed=true]{background:#fff;box-shadow:0 2px 4px #0000000a,0 14px 26px -14px color-mix(in srgb,var(--o),transparent 74%),0 36px 56px -28px color-mix(in srgb,var(--o),transparent 58%)}
-.med .now{width:12px;height:12px;margin:11px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 5px #dff50040;display:none}.med[aria-pressed=true] .now:only-child{display:block}.med[aria-pressed=true] .bar svg{background:var(--lime);color:var(--ink)}
-.med .bar svg path{stroke-dasharray:24;animation:tick .5s var(--ease) both}@keyframes tick{from{stroke-dashoffset:24}}
-@media(hover:hover){.med:hover:not(:disabled){transform:translateY(-6px);background:#fff;box-shadow:var(--sh2)}.med[aria-pressed=true]:hover:not(:disabled){box-shadow:0 2px 4px #0000000a,0 18px 30px -14px color-mix(in srgb,var(--o),transparent 68%),0 42px 60px -28px color-mix(in srgb,var(--o),transparent 48%)}
-.med:hover .caps span{transform:translateY(-9px) rotate(-16deg) scale(1.08)}.med:hover .caps::before{transform:scale(.8);opacity:.6}.med:hover .caps span::after{transform:translateX(150%)}}
+/* one panel: the list on the left, one decision on the right */
+.panel{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;background:var(--row);border-radius:42px;padding:8px}@media(min-width:861px){.panel{grid-template-columns:minmax(250px,320px) minmax(0,1fr)}}
+.list{padding:16px 0 0}.lh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 18px 12px}.lh h2{font-size:24px}#meds{display:grid;gap:2px}
+.med{width:100%;display:grid;grid-template-columns:50px minmax(0,1fr) 26px;gap:12px;align-items:center;text-align:left;background:transparent;border-radius:30px;padding:10px 14px 10px 12px;min-height:74px;line-height:1.3}
+.med .nm{display:block;font-size:18px;letter-spacing:-.025em;overflow-wrap:anywhere}.med .ds{display:block;font-size:14px;color:var(--soft);margin-top:2px}.med .ds b{font-weight:500}.o-high .ds b,.risk.high{color:#b3103f}.o-moderate .ds b,.risk.moderate{color:#8f4300}
+.med .tick{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px #c4c4c4;transition:background .3s,box-shadow .3s}.med .tick svg{width:15px;height:15px;stroke-width:2.2;display:none}.med.done .tick{background:var(--lime);box-shadow:none}.med.done .tick svg{display:block}.med.done .tick path{stroke-dasharray:24;animation:tick .5s var(--ease)}@keyframes tick{from{stroke-dashoffset:24}}
+.med[aria-pressed=true]{background:#fff;box-shadow:0 1px 2px #00000008,0 8px 20px -12px #00000030}
+@media(hover:hover){button.med:hover:not(:disabled){transform:none;box-shadow:none}.med:not([aria-pressed=true]):hover{background:#ffffff8c}button.med[aria-pressed=true]:hover{box-shadow:0 1px 2px #00000008,0 8px 20px -12px #00000030!important}
+.med:hover .caps span,.pic:hover .caps span{transform:translateY(-6%) rotate(-18deg) scale(1.06)}.pic:hover .caps span::after{transform:translateX(150%)}}
 .enter .title-row{animation:panelIn .46s cubic-bezier(.22,1,.36,1) backwards}
 .enter #hero>*{animation:cardIn .58s cubic-bezier(.22,1,.36,1) backwards}
 .enter #hero>:nth-child(1){animation-delay:.09s}.enter #hero>:nth-child(2){animation-delay:.14s}.enter #hero>:nth-child(3){animation-delay:.19s}
-.enter #medsec>h2,.enter #medsec>.small{animation:panelIn .48s cubic-bezier(.22,1,.36,1) .18s backwards}
+.enter .lh{animation:panelIn .48s cubic-bezier(.22,1,.36,1) .18s backwards}
 .enter .med{animation:cardIn .52s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--n)*40ms + .16s)}
 .enter #one{animation:cardIn .56s cubic-bezier(.22,1,.36,1) .24s backwards}
 .enter #cascade{animation:panelIn .5s cubic-bezier(.22,1,.36,1) .28s backwards}
 #notes.enter>section{animation:cardIn .52s cubic-bezier(.22,1,.36,1) backwards}#notes.enter>section:nth-child(2){animation-delay:.08s}
 @keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.985)}}
 #one>*{animation:swap .45s var(--ease)}#one.still>*{animation:none}
-@keyframes up{from{opacity:0;transform:translateY(22px)}}@keyframes swap{from{opacity:0;transform:translateY(8px)}}.med .bar{display:flex;justify-content:space-between;align-items:center;min-height:34px}.med .bar svg{background:var(--ink);color:#fff;border-radius:50%;padding:7px;width:34px;height:34px}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}@keyframes swap{from{opacity:0;transform:translateY(8px)}}
 .high{background:var(--red);color:#fff}.moderate{background:#ffc07a}.low,.none,.new{background:#e6e6e6}.taper{background:#cfdfff}
 /* a glass capsule tinted by risk. It says nothing about what the real tablet looks like. */
-.caps{position:relative;height:104px;display:grid;place-items:center}
-.caps::before{content:"";position:absolute;width:150px;height:62px;left:calc(50% - 66px);bottom:-8px;background:radial-gradient(closest-side,color-mix(in srgb,var(--o),transparent 40%) 0,color-mix(in srgb,var(--o),transparent 62%) 34%,color-mix(in srgb,var(--o),transparent 88%) 66%,transparent);opacity:.85;transition:transform .6s var(--ease),opacity .6s}
-.caps span{overflow:hidden;transition:transform .6s var(--ease);position:relative;width:88px;height:40px;border-radius:20px;transform:rotate(-34deg);background:linear-gradient(180deg,#ffffffc9 6%,#ffffff1f 34%,transparent 58%,#ffffff57 94%),linear-gradient(90deg,color-mix(in srgb,var(--o),#000 8%) 0,color-mix(in srgb,var(--o),#fff 14%) 49%,color-mix(in srgb,var(--o),#fff 66%) 51%,color-mix(in srgb,var(--o),#fff 84%) 100%);box-shadow:inset 0 0 0 1px #ffffff80,inset 0 -7px 12px -4px color-mix(in srgb,var(--o),transparent 40%)}
+.caps{--w:46px;position:relative;display:grid;place-items:center;height:46px}.pic .caps{--w:124px;height:132px}
+.pic .caps::before{content:"";position:absolute;width:190px;height:74px;left:calc(50% - 82px);bottom:-6px;background:radial-gradient(closest-side,color-mix(in srgb,var(--o),transparent 40%) 0,color-mix(in srgb,var(--o),transparent 62%) 34%,color-mix(in srgb,var(--o),transparent 88%) 66%,transparent);opacity:.85}
+.caps span{overflow:hidden;transition:transform .6s var(--ease);position:relative;width:var(--w);height:calc(var(--w)*.455);border-radius:99px;transform:rotate(-34deg);background:linear-gradient(180deg,#ffffffc9 6%,#ffffff1f 34%,transparent 58%,#ffffff57 94%),linear-gradient(90deg,color-mix(in srgb,var(--o),#000 8%) 0,color-mix(in srgb,var(--o),#fff 14%) 49%,color-mix(in srgb,var(--o),#fff 66%) 51%,color-mix(in srgb,var(--o),#fff 84%) 100%);box-shadow:inset 0 0 0 1px #ffffff80,inset 0 calc(var(--w)*-.08) calc(var(--w)*.14) calc(var(--w)*-.045) color-mix(in srgb,var(--o),transparent 40%)}
 .caps span::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffffa6 50%,transparent 70%);transform:translateX(-150%);transition:transform .8s var(--ease)}
-.med .nm{font-size:20px;letter-spacing:-.03em;margin-top:auto;overflow-wrap:anywhere}.med .ds{font-size:18px;margin-top:6px}
+.wait{display:grid;gap:11px;width:min(100%,460px);margin:20px 0 16px}.wait i{height:12px;border-radius:6px;background:radial-gradient(circle at 6px 6px,#1c1c1c 4px,transparent 4.6px) 0 0/14px 12px;-webkit-mask:linear-gradient(100deg,#0003 38%,#000 50%,#0003 62%) 0 0/260% 100%;mask:linear-gradient(100deg,#0003 38%,#000 50%,#0003 62%) 0 0/260% 100%;animation:scan 1.7s linear infinite}.wait i:nth-child(2){width:86%;animation-delay:.12s}.wait i:nth-child(3){width:58%;animation-delay:.24s}@keyframes scan{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
 /* a photo of the patient's own pill. It replaces the drawn capsule, so the two are never mistaken for each other */
-.caps img{width:100%;height:112px;object-fit:cover;border-radius:22px;transition:transform .6s var(--ease)}.caps.has{height:112px;margin:8px 0 4px;overflow:hidden;border-radius:22px}.caps.has::before{display:none}.caps.has::after{content:"Patient's own pill";position:absolute;left:8px;bottom:8px;font-size:13px;line-height:1.2;padding:4px 9px;border-radius:11px;background:#fffffff0;color:var(--ink)}
-@media(hover:hover){.med:hover .caps img{transform:scale(1.05)}}.med.drop{background:#fff;box-shadow:0 0 0 4px var(--lime),var(--sh2);transform:translateY(-6px)}
-.shot{display:flex;align-items:center;gap:14px;margin-top:20px;padding:8px;border-radius:28px;background:var(--row)}.shot p{flex:1;font-size:14px;line-height:1.4;color:var(--soft)}.shot b{display:block;font-size:16px;font-weight:500;color:var(--ink)}.shot button{flex:none;background:#fff}.shot .add{gap:9px;display:inline-flex;align-items:center}.shot .thumb{width:84px;height:84px;padding:0;border-radius:21px;overflow:hidden}.shot .thumb img{width:100%;height:100%;object-fit:cover;display:block}.shot .acts{display:flex;flex-wrap:wrap;gap:6px}.shot .acts button{padding:8px 15px;font-size:15px}
-@media(max-width:560px){.shot{flex-wrap:wrap}.shot p{flex:1 1 150px}.shot .add{width:100%;justify-content:center}.shot .acts{width:100%}.shot .acts button{flex:1}}
+.caps.has{overflow:hidden;border-radius:15px}.caps img{width:46px;height:46px;object-fit:cover;border-radius:15px}.med.drop{background:#fff;box-shadow:0 0 0 3px var(--lime)}
+.pic{position:absolute;right:clamp(14px,2.4vw,32px);top:clamp(12px,2vw,26px);width:186px;display:grid;justify-items:center;gap:6px;text-align:center}.pic .small{font-size:13px;line-height:1.35}.pic .thumb{width:148px;height:132px;padding:0;border-radius:28px;overflow:hidden}.pic .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.txt{background:none;min-height:36px;padding:4px 10px;font-size:14px;display:inline-flex;align-items:center;gap:7px;border-radius:18px}.txt svg{width:17px;height:17px}@media(hover:hover){button.txt:hover:not(:disabled){background:var(--row);box-shadow:none;transform:none}}
 #zoom{border:0;padding:10px;border-radius:38px;background:#fff;max-width:min(94vw,900px);box-shadow:0 40px 120px -20px #0009}#zoom::backdrop{background:#1c1c1ca6;backdrop-filter:blur(8px)}#zoom[open]{animation:cardIn .4s cubic-bezier(.22,1,.36,1)}#zoom img{display:block;max-width:100%;max-height:74vh;border-radius:29px;margin:auto}#zoom div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 4px 2px 14px}#zoom button{background:var(--row)}
-#one{position:relative;z-index:1;background:var(--card);border-radius:38px;padding:12px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr);scroll-margin-top:12px}
-.what{padding:18px 18px 16px}.what .top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:14px}.what h3{font-size:34px;line-height:1.1;letter-spacing:-.045em}.what h3 span{color:var(--soft)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}.nav{display:flex;gap:4px}.what ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.what li{display:grid;grid-template-columns:9px minmax(0,1fr);gap:12px}.what li::before{content:"";width:9px;height:9px;border-radius:50%;margin-top:8px;background:var(--o)}
-.says{background:var(--row);padding:22px;border-radius:28px;display:flex;flex-direction:column;align-items:flex-start}.says strong{font-size:24px;font-weight:400;line-height:1.2;letter-spacing:-.035em;margin:4px 0 10px}.says .full{margin-bottom:18px}
-.pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}.pick [aria-pressed=true]{background:var(--ink);color:#fff}
-.says textarea{width:100%;margin-top:10px;min-height:110px;padding:12px 14px;border:0;border-radius:18px;background:#fff}#next{margin-top:12px;display:flex;align-items:center;gap:10px}#next svg{transition:transform .4s var(--ease)}@media(hover:hover){#next:hover svg{transform:translateX(5px)}}
-@media(min-width:800px){#one{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:619px){#meds{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px -16px -22px;padding:14px 16px 46px}.med{flex:0 0 178px;scroll-snap-align:center}}
+#one{position:relative;background:#fff;border-radius:34px;padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:26px;min-height:500px;scroll-margin-top:12px}
+#one .top,#one .why{padding-right:200px}#one h3{font-size:clamp(32px,3.4vw,46px);line-height:1.04;letter-spacing:-.05em}#one h3 span{color:var(--soft)}.sub{margin-top:6px;color:var(--soft)}
+.risk{background:none!important;font-weight:500;margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px}.risk::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--o)}.risk em{font-style:normal;font-weight:400;color:var(--ink)}
+.why{display:grid;gap:8px;max-width:calc(70ch + 200px)}.why ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.why summary{cursor:pointer;color:var(--soft);font-size:14px;padding:6px 0;width:fit-content;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#b5b5b5}
+.says{max-width:70ch}.says strong{display:block;font-size:clamp(23px,2.1vw,29px);font-weight:400;line-height:1.18;letter-spacing:-.038em;margin-top:5px;text-wrap:balance}.says .full{margin-top:10px}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:auto;user-select:none;-webkit-user-select:none}.pick button{min-height:52px;border-radius:28px;padding:8px 22px;background:var(--row)}.pick .lime{background:var(--lime);font-weight:500;padding-inline:30px;display:inline-flex;align-items:center;gap:10px}.pick .txt{background:none;min-height:44px;padding:8px 14px;font-size:15px;color:var(--soft)}.pick p{display:inline-flex;align-items:center;gap:9px;margin-right:4px}.pick p svg{width:26px;height:26px;padding:5px;border-radius:50%;background:var(--ink);color:#fff;stroke-width:2.2}
+#next svg{transition:transform .4s var(--ease)}@media(hover:hover){#next:hover svg{transform:translateX(5px)}}#own{width:100%;max-width:70ch;padding:14px 18px;border:0;border-radius:22px;background:var(--row);line-height:1.5;margin-top:-8px}
+@media(max-width:860px){.lh{padding-inline:12px}#meds{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -8px;padding:4px 8px 8px}.med{flex:0 0 218px;scroll-snap-align:center;background:var(--card)}#one{min-height:0}#one .top{padding-right:128px;min-height:168px}#one .why{padding-right:0}.pic{width:124px}.pic .caps{--w:84px;height:92px}.pic .caps::before{width:130px;height:52px;left:calc(50% - 56px)}.pic .thumb{width:112px;height:100px;border-radius:24px}}
+@media(max-width:560px){#one{padding:22px 18px 18px}.pick button{flex:1 1 auto}.pick .lime{flex:1 0 100%;justify-content:center}.pick p{flex:1}}
 #casc p{margin-top:8px;max-width:72ch}
 </style>
-<section id="medsec"><h2>Medications</h2><p class="small">Pick a card to see why it was flagged and what the draft suggests. You decide. Capsule colours show risk, not what the pill looks like.</p><div id="meds"></div><div id="one"></div></section>
+<section id="medsec"><div class="panel"><div class="list"><div class="lh"><h2>Medications</h2><p class="small" id="count" role="status"></p></div><div id="meds" role="group" aria-label="Medications"></div></div><div id="one"></div></div></section>
 <section id="cascade" hidden><h2>Possible prescribing cascade</h2><div id="casc"></div></section>
 </div>
 <style>
@@ -202,7 +204,7 @@ function md(t){let h='',list='',tab=[];const end=()=>{if(list){h+=`</${list}>`;l
 
 // every thing that needs a decision: listed drugs, then rule flags and draft items about no listed drug
 function items(){const s=st.check?.suggestions||{};return[
- ...st.facts.meds.map(m=>({key:m.drug,med:true,name:cap(m.written),sub:m.written.toLowerCase()===m.drug?'':m.drug,dose:m.dose,level:m.level,taper:m.taper,flags:m.flags.map(f=>cap(f.text)),short:s[m.drug]?.short,full:s[m.drug]?.full})),
+ ...st.facts.meds.map(m=>({key:m.drug,med:true,name:cap(m.written),sub:m.written.toLowerCase()===m.drug?'':m.drug,dose:m.dose,level:m.level,taper:m.taper,flags:m.flags.map(f=>cap(f.text)),low:m.flags.map(f=>f.severity==='low'),short:s[m.drug]?.short,full:s[m.drug]?.full})),
  ...st.facts.general.map(g=>({key:'rule:'+g.text,name:cap(g.text.split(':')[0]),level:'new',flags:[cap(g.text)+'. Based on: '+g.evidence+'.'],full:cap(g.text)})),
  ...(st.check?.extra||[]).map(x=>({key:'draft:'+x.title,name:x.title,level:'new',flags:['The draft suggests this. It is not about a drug on the list.'],short:x.text,full:x.text,title:x.title}))]}
 // the text that goes in the note, '' when left out, null while undecided
@@ -213,24 +215,32 @@ function note(){const f=st.facts,p=f.patient,k=f.kidney,it=items(),todo=it.filte
  $('left').textContent=!it.length?'Check a case first.':todo.length?`${it.length-todo.length} of ${it.length} decided. You can copy the note once everything is decided.`:'Everything is decided. Read it through before you copy it.';
  $('out').textContent=['Medication regimen review',[p.age&&`${p.age}-year-old`,p.sex].filter(Boolean).join(' ')+(k.egfr?`, eGFR ${Math.round(k.egfr)} (${k.stage})`:', kidney function not available'),'',...meds.map((m,n)=>`${n+1}. ${m.name}${m.sub?` (${m.sub})`:''}${m.dose?' '+m.dose:''}: ${plan(m)||'not decided yet'}`),...(add.length?['','Also recommended:',...add.map(x=>`- ${x.title?x.title+': ':''}${plan(x)}`)]:[]),...(f.missing.length?['',`Please provide: ${f.missing.join(', ')}.`]:[]),'','Reviewed by:'].join('\n');
  $('copy').disabled=todo.length>0||!it.length;$('undo').disabled=!st.log.length;
- it.forEach((x,n)=>{const b=document.querySelector(`#meds [data-n="${n}"] .bar`);if(b&&!!b.querySelector('svg')!==done(x))b.lastElementChild.innerHTML='<span class="now"></span>'+(done(x)?svg('ok'):'')});
- const nx=$('next');if(nx&&it[st.sel])nx.className=done(it[st.sel])?'lime':''}
+ it.forEach((x,n)=>document.querySelector(`#meds [data-n="${n}"]`)?.classList.toggle('done',done(x)));
+ $('count').textContent=st.wait?'Draft on its way':`${it.length-todo.length} of ${it.length} decided`;
+ const own=$('own'),nx=$('next');if(own&&nx&&it[st.sel])nx.disabled=!done(it[st.sel])}
 
 const photo=x=>x.med&&st.photos?.[x.key];
-function meds(){const it=items();$('meds').innerHTML=it.map((x,n)=>`<button class="med o-${x.level}" data-n="${n}" style="--n:${n}" aria-pressed="${n===st.sel}"><span class="bar"><span class="pill ${x.level}">${LEVEL[x.level]}</span><span><span class="now"></span></span></span>${photo(x)?`<span class="caps has"><img src="${photo(x)}" alt=""></span>`:'<span class="caps"><span></span></span>'}<span class="nm">${esc(x.name)}</span>${x.sub?`<span class="small">${esc(x.sub)}</span>`:''}${x.dose?`<span class="ds">${esc(x.dose)}</span>`:''}</button>`).join('');one()}
+// easier to read, same meaning
+const tidy=t=>esc(t).replace(/&#62;=/g,'≥').replace(/&#60;=/g,'≤').replace(/ - /g,' – ');
+const pill=x=>photo(x)?`<span class="caps has"><img src="${photo(x)}" alt=""></span>`:'<span class="caps" aria-hidden="true"><span></span></span>';
+function meds(){const it=items();$('meds').innerHTML=it.map((x,n)=>`<button class="med o-${x.level}" data-n="${n}" style="--n:${n}" aria-pressed="${n===st.sel}">${pill(x)}<span><span class="nm">${esc(x.name)}</span><span class="ds">${x.dose?esc(x.dose)+' · ':''}<b>${LEVEL[x.level]}</b></span></span><span class="tick">${svg('ok')}</span></button>`).join('');one()}
 
-const shot=x=>!x.med?'':photo(x)?`<div class="shot"><button class="thumb" data-p="zoom" aria-label="Enlarge the photo of ${esc(x.name)}"><img src="${photo(x)}" alt="Photo of the patient's own ${esc(x.name)}"></button><p><b>Patient's own pill</b>For reference only. GeriRx doesn't identify pills, so check the imprint against the label.</p><div class="acts"><button data-p="add">Replace</button><button data-p="remove">Remove</button></div></div>`
- :`<div class="shot"><button class="add" data-p="add">${svg('camera')}Add photo</button><p id="shotmsg" role="status">Show the patient's own pill. The photo stays in this tab. Keep names out of the shot.</p></div>`;
-function one(){const it=items(),x=it[st.sel];if(!x){$('one').innerHTML='';return note()}const d=st.dec[x.key]||{},b=(k,t)=>`<button data-k="${k}" aria-pressed="${d.k===k}">${t}</button>`,rest=x.full&&x.short&&x.full!==x.short?(x.full.startsWith(x.short)?x.full.slice(x.short.length).trim():x.full):'',nx=it[st.sel+1],area=d.k==='change'||(d.k==='reject'&&x.med);
+const shot=x=>photo(x)?`<div class="pic"><button class="thumb" data-p="zoom" aria-label="Enlarge the photo of ${esc(x.name)}"><img src="${photo(x)}" alt="Photo of the patient's own ${esc(x.name)}"></button><p class="small">Patient's own pill. Check the imprint: GeriRx doesn't identify it.</p><div><button class="txt" data-p="add">Replace</button><button class="txt" data-p="remove">Remove</button></div></div>`
+ :`<div class="pic">${pill(x)}${x.med?`<p class="small" id="shotmsg" role="status">Drawing, not the real pill</p><button class="txt" data-p="add" title="Show the patient's own pill. The photo stays in this tab. Keep names out of the shot.">${svg('camera')}Add photo</button>`:''}</div>`;
+const why=x=>{if(!x.flags.length)return'<p>No Beers or kidney rule matched. That is not the same as safe.</p>';const main=x.flags.filter((f,i)=>!x.low?.[i]),rest=main.length?x.flags.filter((f,i)=>x.low?.[i]):[],li=a=>`<ul>${a.map(f=>`<li>${tidy(f)}</li>`).join('')}</ul>`;
+ return li(main.length?main:x.flags)+(rest.length?`<details><summary>${rest.length===1?'One more note':rest.length+' more notes'}</summary>${li(rest)}</details>`:'')};
+// the next thing still to decide, looking forward first
+const following=()=>{const it=items(),a=it.map((x,n)=>n);return[...a.slice(st.sel+1),...a.slice(0,st.sel)].find(n=>!done(it[n]))??-1};
+function one(){const it=items(),x=it[st.sel];if(!x){$('one').innerHTML='';return note()}const d=st.dec[x.key],b=(k,t,c='')=>`<button class="${c}" data-k="${k}">${t}</button>`,rest=x.full&&x.short&&x.full!==x.short?(x.full.startsWith(x.short)?x.full.slice(x.short.length).trim():x.full):'',nx=following(),waiting=st.wait&&!x.short;
  document.querySelectorAll('#meds .med').forEach((e,n)=>e.setAttribute('aria-pressed',n===st.sel));
  $('one').className='o-'+x.level+(just===x.key?' still':'');
- $('one').innerHTML=`<div class="what"><div class="top"><div><h3>${esc(x.name)} <span>${esc(x.dose||'')}</span></h3>${x.sub?`<p class="small">${esc(x.sub)}</p>`:''}</div><div class="nav"><button class="round" data-go="-1" aria-label="Previous" ${st.sel?'':'disabled'}>${svg('left')}</button><button class="round" data-go="1" aria-label="Next" ${nx?'':'disabled'}>${svg('right')}</button></div></div>
- <div class="tags"><span class="pill ${x.level}">${LEVEL[x.level]}</span>${x.taper?'<span class="pill taper">Taper, never stop suddenly</span>':''}</div>
- ${x.flags.length?`<ul>${x.flags.map(f=>`<li><span>${esc(f)}</span></li>`).join('')}</ul>`:'<p>No Beers or kidney rule matched. That is not the same as safe.</p>'}${shot(x)}</div>
- <div class="says"><span class="small">${x.short?'The draft says':x.med?'No draft recommendation':'From the safety rules'}</span><strong>${esc(x.short||(x.med?'Write your own plan':'Add this to your note?'))}</strong>${rest?`<p class="full">${esc(rest)}</p>`:''}
- <div class="pick" role="group" aria-label="Decision for ${esc(x.name)}">${x.full?b('accept',x.med?'Accept':'Add to note'):''}${b('change',x.full?'Change':'Write plan')}${b('reject',x.med?'Keep as is':'Leave out')}</div>
- ${area?`<textarea id="own" aria-label="${d.k==='change'?'Your plan':'Reason'} for ${esc(x.name)}" placeholder="${d.k==='change'?'Your plan':'Reason (optional)'}">${esc(d.t||'')}</textarea>`:''}
- <button id="next" data-go="${nx?1:'note'}">${nx?'Next: '+esc(nx.name):'Open the note'}${svg('right')}</button></div>`;note()}
+ $('one').innerHTML=`<div class="top"><div><h3>${esc(x.name)} <span>${esc(x.dose||'')}</span></h3>${x.sub?`<p class="sub">${esc(x.sub)}</p>`:''}<p class="risk ${x.level}">${LEVEL[x.level]}${x.taper?'<em>Taper, never stop suddenly</em>':''}</p></div>${shot(x)}</div>
+ <div class="why"><span class="small">${x.med?'What the rules found':'Where this comes from'}</span>${why(x)}</div>
+ ${waiting?`<div class="says"><span class="small">GeriRx is writing the draft. <span id="waitsec">${Math.round((Date.now()-st.wait)/1000)} s</span></span><div class="wait" aria-hidden="true"><i></i><i></i><i></i></div><p class="small">Usually about a minute. You can decide once the rules have checked it.</p></div>`
+ :`<div class="says"><span class="small">${x.short?'The draft suggests':x.med?'No draft for this one':'Suggestion'}</span><strong>${tidy(x.short||(x.med?'Write your own plan':'Add this to your note?'))}</strong>${rest?`<p class="full">${tidy(rest)}</p>`:''}</div>
+ ${d&&(d.k==='change'||(d.k==='reject'&&x.med))?`<textarea id="own" rows="${d.k==='change'?3:1}" aria-label="${d.k==='change'?'Your plan':'Reason'} for ${esc(x.name)}" placeholder="${d.k==='change'?'Your plan':'Reason (optional)'}">${esc(d.t||'')}</textarea>`:''}
+ <div class="pick" role="group" aria-label="Decision for ${esc(x.name)}">${d?`<p>${svg('ok')}${{accept:x.med?'Accepted':'Added to note',change:'Your plan',reject:x.med?'Keeping as is':'Left out'}[d.k]}</p><button id="next" class="lime" data-go="${nx<0?'note':nx}">${nx<0?'Open the note':'Next: '+esc(it[nx].name)}${svg('right')}</button>${b('undo','Undo','txt')}`
+  :`${x.full?b('accept',x.med?'Accept':'Add to note','lime'):''}${b('change',x.full?'Change':'Write plan',x.full?'':'lime')}${b('reject',x.med?'Keep as is':'Leave out')}`}</div>`}`;note()}
 
 // numbers count up once when a case opens. The final value is what is in the page; screen readers and reduced motion only get that.
 var calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -280,7 +290,7 @@ function draw(){const f=st.facts,p=f.patient,k=f.kidney,c=st.check,has=f.meds.le
  const look=[...(f.missing.length?['Missing from the note: '+f.missing.join(', ')+'.']:[]),...(f.stopped||[]).map(x=>x.listed?`The note says ${x.drug} was stopped, but it is also on the list. Confirm which is right.`:`The note says ${x.drug} was stopped, so it was not reviewed. Confirm it is off the list.`),...(c?.review||[])],li=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
  $('checks').innerHTML=(look.length?`<div><span class="dot">${look.length}</span><span class="pill lime">Check first</span></div><h2>Before you accept anything</h2>${li(look)}`:`<div><span class="pill">Checked</span></div><h2>${c?'No problems found in this draft':'Nothing missing from the note'}</h2>`)+(c?.corrected.length?`<b>Corrected automatically</b>${li(c.corrected)}`:'')+(f.read_as.length?`<p class="small" style="margin-top:auto">Spelling read as: ${esc(f.read_as.map(r=>`${r.from} → ${r.to}`).join(', '))}</p>`:'');
  $('cascade').hidden=!f.cascades.length;$('casc').innerHTML=f.cascades.map(x=>`<p>${esc(cap(x.text.replace(/->/g,'→')))}. Check which started first: ${esc(x.drugs.join(' or '))}.</p>`).join('');
- $('draft').hidden=!has;$('dnote').textContent=c?(st.saved?'Saved answer from GeriRx Run 5 (Qwen3.5-4B) to this made-up case.':'Written just now by GeriRx Run 5 (Qwen3.5-4B) on your server.'):'The model is not connected here, so there is no draft for this case. The flags are live.';
+ $('draft').hidden=!has;$('dnote').textContent=c?(st.saved?'Saved answer from GeriRx Run 5 (Qwen3.5-4B) to this made-up case.':'Written just now by GeriRx Run 5 (Qwen3.5-4B) on your server.'):st.wait?'The draft is being written.':'The model is not connected here, so there is no draft for this case. The flags are live.';
  $('md').innerHTML=c?md(c.answer):'';meds();note()}
 
 const EMPTY={patient:{},kidney:{},meds:[],general:[],cascades:[],missing:[],stopped:[],read_as:[]};
@@ -290,24 +300,29 @@ async function engine(){if(py)return py;say('Loading the safety rules into this 
  const p=await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/'}),files=await(await fetch('engine.json')).json();
  p.FS.mkdirTree('/app/gerirx/data');for(const n in files)p.FS.writeFile('/app/'+n,files[n]);
  p.runPython('import sys,json;sys.path.insert(0,"/app")\nfrom gerirx import api');return py=p}
+// the draft comes later, so the reviewer can open other patients meanwhile. Nothing can be decided until it has been checked
+async function draftFor(c){c.wait=Date.now();draw();const clock=setInterval(()=>{const e=$('waitsec');if(e&&st===c)e.textContent=Math.round((Date.now()-c.wait)/1000)+' s'},1000);let msg='Draft ready. It was written on your server.';
+ try{c.check=await post('api/review',c.text)}catch(e){msg='The draft could not be written. Press Check to try again.'}
+ clearInterval(clock);c.wait=0;if(st===c){draw();say(msg)}}
 async function run(){const adding=st.id==='new',text=(adding?$('new'):$('note')).value.trim();if(!text||busy)return;const s=S.find(x=>x.id===st.id&&x.text.trim()===text);
  if(s&&!server?.model){st.view='review';draw();return say('This case is already checked.')}
  busy=true;$('run').disabled=true;ready();
  try{let facts;if(server)facts=await post('api/facts',text);else{const p=await engine();say('Checking medications');p.globals.set('case_text',text);facts=JSON.parse(p.runPython('json.dumps(api.facts(case_text))'))}
   if(adding&&!facts.meds.length)throw Error('No medications found. Add them with their names, for example "Meds: Ambien 10 mg".');
   const id=adding?'p'+(mine.length+1):st.id;st={id,text,facts,check:null,saved:false,dec:{},log:[],sel:0,view:'review',photos:adding?{}:st.photos||{}};seen[id]=st;last=id;if(id[0]==='p'){const i=mine.findIndex(m=>m.id===id);i<0?mine.push(st):mine[i]=st}if(adding){$('note').value=text;$('new').value='';look();scrollTo(0,0)}draw();intro();
-  if(server?.model&&facts.meds.length){say('Flags are ready. The model is writing its draft, about a minute.');const c=await post('api/review',text);if(st.text===text){st.check=c;draw()}}
-  say(server?'Checked on your server.':'Checked in this browser. The note was not sent anywhere.')}
+  if(server?.model&&facts.meds.length){draftFor(st);say('Flags are ready. The draft takes about a minute.')}
+  else say(server?'Checked on your server.':'Checked in this browser. The note was not sent anywhere.')}
  catch(e){say(e.message||'Something went wrong. Try again.')}
  busy=false;$('run').disabled=false;ready()}
 function open(id,again){const s=S.find(x=>x.id===id);just=null;
  if(id==='new')st={id:'new',text:'',facts:EMPTY,check:null,saved:false,dec:{},log:[],sel:0,view:'review'};
  else{if(again&&!s)Object.assign(seen[id],{dec:{},log:[],sel:0,view:'review'});st=seen[id]=again&&s?fresh(s):seen[id]||fresh(s);last=id;$('note').value=st.text}
- say(id==='new'?'':st.saved?'Made-up case, saved draft.':'Kept in this tab only. It is gone when you close it.');draw();
+ say(id==='new'?'':st.wait?'The model is writing this draft.':st.saved?'Made-up case, saved draft.':'Kept in this tab only. It is gone when you close it.');draw();
  if(id==='new'){look();scrollTo(0,0);$('new').focus({preventScroll:true});typing()}else intro()}
 const show=v=>{st.view=v;draw();scrollTo({top:innerWidth<1080?document.querySelector('main').offsetTop:0})};
 const pick=n=>{just=null;st.sel=n;one();document.querySelector(`#meds [data-n="${n}"]`)?.scrollIntoView({block:'nearest',inline:'center'})};
-const step=g=>{if(g==='note')return show('note');pick(st.sel+ +g);$('one').scrollIntoView({block:'nearest'})};
+let decided=0; // Accept and Next share a spot, so a double click must not carry on to the next drug
+const step=g=>{if(Date.now()-decided<450)return;if(g==='note')return show('note');pick(+g);$('one').scrollIntoView({block:'nearest'});document.querySelector('#one .pick button')?.focus({preventScroll:true})};
 
 $('cases').onclick=e=>{const b=e.target.closest('[data-id]');if(b&&!busy)open(b.dataset.id,b.classList.contains('round'))};
 $('tabs').onclick=e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v)};
@@ -353,8 +368,9 @@ const fine=()=>$('fine').textContent='Leave out names and record numbers. '+(ser
   for(let y=C/2;y<h;y+=C)for(let x=C/2;x<w;x+=C){const u=(x/w-.5)/.62,v=y/h/.94,e=Math.hypot(u,v)-.8;if(e<-.2)continue;let s=Math.min(1,(e+.2)*1.7)*(.62+.38*Math.sin(x*.021+t*.7)*Math.sin(y*.027-t*(busy?5:.5)));const q=Math.exp(-((x-m.x)**2+(y-m.y)**2)/7000);s=Math.min(1.25,s+q*.8*Math.min(1,(e+.2)*4));if(s<.1)continue;g.globalAlpha=.2+.5*s;g.fillStyle=q>.35?'#fff':(Math.abs(Math.sin(x*12.9898+y*78.233)*43758.5453)%1<.78?'#7f9000':'#fbffd0');g.beginPath();g.arc(x,y,s*3.1,0,7);g.fill()}};
  const go=T=>{if(!on)return;paint(T);requestAnimationFrame(go)};new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v&&calm.matches)return paint(4000);if(v&&!on){on=true;requestAnimationFrame(go)}else if(!v)on=false}).observe(cv)}
 $('meds').onclick=e=>{const b=e.target.closest('[data-n]');if(b)pick(+b.dataset.n)};
+$('meds').onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key],b=d&&e.target.closest('[data-n]'),to=b&&document.querySelector(`#meds [data-n="${+b.dataset.n+d}"]`);if(to){e.preventDefault();pick(+to.dataset.n);to.focus()}};
 $('one').onclick=e=>{const ph=e.target.closest('[data-p]');if(ph)return shoot(ph.dataset.p);const g=e.target.closest('[data-go]');if(g)return step(g.dataset.go);const b=e.target.closest('[data-k]');if(!b)return;const x=items()[st.sel],old=st.dec[x.key],k=b.dataset.k;st.log.push([x.key,old]);just=x.key;$('one').classList.add('still');
- st.dec[x.key]={k,t:k==='change'?(old?.k==='change'?old.t:x.full||''):''};one();($('own')||document.querySelector(`#one [data-k=${k}]`))?.focus()};
+ decided=Date.now();if(k==='undo')delete st.dec[x.key];else st.dec[x.key]={k,t:k==='change'?x.full||'':''};one();(k==='change'?$('own'):$('next')||document.querySelector('#one .pick button'))?.focus({preventScroll:k!=='change'})};
 $('one').oninput=e=>{if(e.target.id==='own'){st.dec[items()[st.sel].key].t=e.target.value;note()}};
 $('undo').onclick=()=>{const[d,o]=st.log.pop();if(o)st.dec[d]=o;else delete st.dec[d];one()};
 $('hero').onpointermove=e=>{const g=e.target.closest('.glow');if(!g||e.pointerType==='touch'||calm.matches)return;const b=g.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
