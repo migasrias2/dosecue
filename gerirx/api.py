@@ -111,6 +111,8 @@ _SCHEDULE = re.compile(r"(?:^|(?<=[.;)\s]))(?=(?:Taper schedule|Schedule):)", re
 
 def _action_first(text: str) -> str:
     """Drafts often explain first and advise under "Action:". Put the advice first; every word is kept."""
+    if _ADVICE.match(text):  # it already leads with the advice
+        return text
     m = _ACTION.search(text) or _SCHEDULE.search(text)
     if not m or not text[:m.start()].strip() or not text[m.end():].strip():
         return _ACTION.sub("", text, count=1) if m and not text[:m.start()].strip() else text

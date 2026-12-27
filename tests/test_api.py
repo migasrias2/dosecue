@@ -51,3 +51,8 @@ def test_bold_numbered_headings_and_advice_bullets_are_read():
     assert s["short"] == "Stop today." and "It raises bleeding risk." in s["full"]
     assert api.check(CASE, "* **Diclofenac:** Stop today.")["suggestions"]["diclofenac"]["short"] == "Stop today."
     assert "diclofenac" not in api.check(CASE, "* **Diclofenac:** High risk of bleeding.")["suggestions"]
+
+
+def test_advice_that_already_leads_is_left_in_place():
+    s = api.check(CASE, "1. **Diclofenac:** Taper and discontinue.\n   * **Schedule:** 25 mg for 7 days, then stop.")["suggestions"]["diclofenac"]
+    assert s["full"] == "Taper and discontinue. Schedule: 25 mg for 7 days, then stop."

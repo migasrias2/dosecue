@@ -442,11 +442,11 @@ window.SAMPLES = [
     },
     "quetiapine": {
      "short": "Taper and discontinue.",
-     "full": "Taper and discontinue. Schedule: Reduce to 100 mg nightly x 7 days, then 50 mg nightly x 7 days, then stop. Rationale: Reduces mortality and stroke risk in dementia; addresses severe sedation and ataxia. Reason: Taper and discontinue."
+     "full": "Taper and discontinue. Schedule: Reduce to 100 mg nightly x 7 days, then 50 mg nightly x 7 days, then stop. Rationale: Reduces mortality and stroke risk in dementia; addresses severe sedation and ataxia."
     },
     "temazepam": {
      "short": "Taper and discontinue after quetiapine.",
-     "full": "Taper and discontinue after quetiapine. Schedule: Reduce to 10 mg nightly x 7 days, then 5 mg nightly x 7 days, then stop. Substitution: Implement non-pharmacologic sleep hygiene measures (fixed wake times, limit daytime napping, reduce evening noise/light). Avoid substituting with other sedatives. Reason: Taper and discontinue only after quetiapine is fully discontinued and the patient is stable."
+     "full": "Taper and discontinue only after quetiapine is fully discontinued and the patient is stable. Schedule: Reduce to 10 mg nightly x 7 days, then 5 mg nightly x 7 days, then stop. Substitution: Implement non-pharmacologic sleep hygiene measures (fixed wake times, limit daytime napping, reduce evening noise/light). Avoid substituting with other sedatives."
     },
     "donepezil": {
      "short": "Continue; monitor heart rate.",
