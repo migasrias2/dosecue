@@ -10,7 +10,7 @@
 1. **Rules read the note.** Code pulls out each drug and dose, resolves brand names and typos, works out kidney function and runs the safety rules.
 2. **A small model writes the draft.** It gets the note plus those checked facts. The model is Qwen3.5-4B with an 83 MB LoRA adapter trained on [Adaption](https://adaptionlabs.ai) AutoScientist.
 3. **Rules check the draft.** They correct known slips and warn about the rest.
-4. **The pharmacist decides.** Accept, change or reject each line, then copy the note.
+4. **The pharmacist decides.** Accept, edit or reject each line, then copy the note.
 
 The model never decides a fact: kidney stages, dose limits and taper requirements all come from code in `gerirx/`.
 
