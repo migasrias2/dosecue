@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>DoseCue: find the pills that can go</title>
-<meta name="description" content="DoseCue reads an older patient's medication list, flags what may no longer help and drafts the taper. A pharmacist makes every call.">
-<meta name="claude:search" content="Landing page for DoseCue, a deprescribing co-pilot for consultant pharmacists. A large pill made of dots follows the pointer, opens and tapers away as you scroll. Explains the safety rules, the small fine-tuned model, test results, limits and questions, and links to the demo.">
+<title>DoseCue: every pill needs a reason</title>
+<meta name="description" content="DoseCue goes through an older patient's medication list, finds the pills that have lost their reason and drafts the next step. The pharmacist decides.">
+<meta name="claude:search" content="Landing page for DoseCue, a deprescribing co-pilot for consultant pharmacists. A large pill made of dots follows the pointer, opens and tapers away as you scroll. Charts show how the small model was trained and how it scores. Also covers the safety rules, limits and questions, and links to the demo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@800&family=Inter+Tight:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght,ROND@800,100&display=swap">
@@ -42,6 +42,7 @@ canvas{display:block;width:100%;height:100%}
 .nav-bar.condensed .nav-links .nav-ind{background:var(--row);box-shadow:none}
 .nav-links li:not(.nav-ind){position:relative;z-index:1}
 .nav-links a{position:relative;display:flex;align-items:center;height:40px;padding:0 15px;border-radius:9999px;font-size:14.5px;font-weight:500;color:var(--soft);text-decoration:none;white-space:nowrap;transition:color .2s var(--ease)}
+@media(min-width:960px) and (max-width:1140px){.nav-links a{padding:0 10px;font-size:14px}}
 .nav-links a:hover,.nav-links a[aria-current=location]{color:var(--ink)}
 .nav-active-label{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font-size:14.5px;font-weight:500;color:var(--ink);opacity:0;transition:opacity .25s var(--ease)}
 .nav-bar.condensed .nav-active-label{opacity:1}
@@ -74,7 +75,7 @@ canvas{display:block;width:100%;height:100%}
 #stage{position:absolute;inset:0;z-index:-1}#stage canvas{position:sticky;top:0;height:100svh}
 #hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:clamp(32px,6svh,64px)}
 #slot{flex:1;width:100%;min-height:260px;margin-top:76px}
-#hero .lead{margin-top:20px}#hero .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}#hero .small{margin-top:20px}
+#hero .lead{margin-top:20px;text-wrap:balance}#hero .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}#hero .small{margin-top:20px}
 #story{height:340svh}
 .pin{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}
 #statement{font-size:clamp(27px,3.1vw,46px);line-height:1.12;letter-spacing:-.042em;max-width:17em}#statement span{opacity:var(--o,.14)}
@@ -119,7 +120,15 @@ section.b{padding-block:clamp(76px,11vw,150px)}
 @media(max-width:860px){#flow{grid-template-columns:1fr}}
 
 /* results */
-#nums{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.charts{display:grid;gap:10px;grid-template-columns:repeat(12,minmax(0,1fr))}.charts>*{grid-column:span var(--s)}.glow.rv{transition:opacity .8s var(--ease),transform .5s var(--ease),box-shadow .5s var(--ease)}.glow.rv.in{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.ch{background:var(--card);border-radius:42px;padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;gap:8px}.ch .soft{max-width:52ch}.ch .rows,.ch .plot{margin-top:18px}.ch>p:last-child{margin-top:auto;padding-top:18px;color:var(--soft)}
+.rows{display:grid;gap:20px}.ur{display:grid;gap:9px}.ur>p{display:flex;justify-content:space-between;align-items:baseline;gap:16px;line-height:1.3}.ur b{font-weight:500;white-space:nowrap}.ur .us>span{background:var(--lime);border-radius:9px;padding:1px 8px;margin-left:-8px}
+.dots{display:flex;flex-wrap:wrap;gap:var(--g,5px);min-height:var(--d)}.dots i{width:var(--d);height:var(--d);border-radius:50%;background:#1c1c1c}.dots.gray i{background:#8a8a8a}.dots i.off{background:none;box-shadow:inset 0 0 0 1.5px #a3a3a3}.dots i.pale{background:#d3d3d3}.dots.bad i:not(.off){background:var(--red)}
+.rv .dots i{transform:scale(0);transition:transform .45s var(--ease);transition-delay:calc(min(var(--i)*var(--w,9ms),1.1s))}.rv.in .dots i{transform:none}
+.plot{position:relative}.plot svg{display:block;width:100%;height:auto;overflow:visible;font:400 13px "Inter Tight",Helvetica,Arial,sans-serif;border-radius:8px}.plot text{fill:#5c5c5c}.plot .ax{stroke:#d6d6d6;stroke-width:1}.plot .on{opacity:.09}.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;margin-top:8px}.key span{display:inline-flex;align-items:center;gap:8px}.key i{width:11px;height:11px;border-radius:50%;background:#1c1c1c}.key .a{background:#9a9a9a}
+.tip{position:absolute;z-index:3;pointer-events:none;background:var(--ink);color:#fff;font-size:14px;line-height:1.4;padding:9px 13px;border-radius:14px;white-space:nowrap;opacity:0;transition:opacity .15s;left:0;top:0}.tip.show{opacity:1}
+.tbl{margin-top:auto;padding-top:14px;font-size:14px;color:var(--soft)}.tbl summary{cursor:pointer;width:fit-content;padding:6px 0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#b5b5b5}.tbl>div{max-height:280px;overflow:auto;margin-top:6px}.tbl table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.tbl th,.tbl td{text-align:right;font-weight:400;padding:6px 0 6px 14px;border-top:1px solid var(--line);color:var(--ink)}.tbl thead th{border:0;color:var(--soft);vertical-align:bottom}.tbl th:first-child{text-align:left;padding-left:0}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(20px,3vw,44px);margin-top:clamp(28px,3.4vw,44px)!important}.facts div{border-top:2px dotted #a9a9a9;padding-top:16px}.facts dt{font-size:14px;color:var(--soft)}.facts dd{font-size:21px;line-height:1.25;letter-spacing:-.03em;margin-top:4px;text-wrap:balance}
 .glow{position:relative;overflow:hidden;isolation:isolate;background:var(--rim);color:#fff;text-align:center;border-radius:42px;min-height:360px;padding:34px 24px 30px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-weight:500;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 .glow::before{content:"";position:absolute;inset:12px;z-index:-1;border-radius:32px;background:var(--fill);filter:blur(18px);transition:transform .9s var(--ease)}
 .glow::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle 190px at var(--x,50%) var(--y,50%),#ffffff4d,#ffffff1a 45%,transparent);opacity:0;transition:opacity .5s}
@@ -128,7 +137,7 @@ section.b{padding-block:clamp(76px,11vw,150px)}
 .g1{--cast:#1c7d2cb3;--rim:#e4c29c;--fill:linear-gradient(180deg,#8d6a34 0,#457d2e 24%,#1c7d2c 48%,#0f5a1c 84%,#2a7534 100%)}
 .g2{--cast:#c24d05b3;--rim:#c3ccd6;--fill:radial-gradient(ellipse 74% 78% at 56% 54%,#b84300 0,#c24a06 52%,#c9603f 100%)}
 .g3{--cast:#4a525d99;--rim:#cfd3d8;--fill:radial-gradient(ellipse 72% 76% at 50% 52%,#30353c 0,#474e57 55%,#666e78 100%)}
-@media(max-width:860px){#nums{grid-template-columns:1fr}.glow{min-height:300px}}
+@media(max-width:1000px){.charts>*{grid-column:1/-1}.glow{min-height:300px}}@media(max-width:860px){.facts{grid-template-columns:1fr 1fr}}@media(max-width:480px){.facts{grid-template-columns:1fr}}
 
 /* limits and questions */
 #limits ul{display:grid}#limits li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:8px 40px;padding:24px 0;border-top:2px dotted #a9a9a9}#limits li p{color:var(--soft)}
@@ -143,7 +152,7 @@ section.b{padding-block:clamp(76px,11vw,150px)}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;padding-block:22px 30px}
 
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#stage canvas{position:absolute;inset:0 0 auto}#story{height:auto}.pin{position:static;height:auto;grid-template-columns:1fr;grid-template-rows:none;padding-block:80px}#target{display:none}#statement span,#steps li{--o:1!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.rv .dots i{transform:none}#stage canvas{position:absolute;inset:0 0 auto}#story{height:auto}.pin{position:static;height:auto;grid-template-columns:1fr;grid-template-rows:none;padding-block:80px}#target{display:none}#statement span,#steps li{--o:1!important}}
 </style></head><body>
 <a class="skip btn" href="#main">Skip to content</a>
 <header class="nav-fixed" id="site-nav">
@@ -153,15 +162,16 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;p
 <ul class="nav-links" id="nav-links">
 <li class="nav-ind" id="nav-ind" aria-hidden="true"></li>
 <li><a href="#hero" data-nav="0" aria-current="location">Overview</a></li>
-<li><a href="#checked" data-nav="1">What it checks</a></li>
+<li><a href="#checked" data-nav="1">Checks</a></li>
 <li><a href="#how" data-nav="2">How it works</a></li>
-<li><a href="#results" data-nav="3">Results</a></li>
-<li><a href="#limits" data-nav="4">Limits</a></li>
-<li><a href="#questions" data-nav="5">Questions</a></li>
+<li><a href="#made" data-nav="3">How we made it</a></li>
+<li><a href="#results" data-nav="4">Scores</a></li>
+<li><a href="#limits" data-nav="5">Limits</a></li>
+<li><a href="#questions" data-nav="6">Questions</a></li>
 </ul>
 <span class="nav-active-label" id="nav-active-label" aria-hidden="true">Overview</span>
 <div class="nav-right">
-<a class="btn lime nav-cta" data-app href="index.html">Open the demo<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="btn lime nav-cta" data-app href="index.html">Try the demo<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
 <svg class="i ic-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
 <svg class="i ic-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -172,13 +182,14 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;p
 <div class="nav-menu" id="nav-menu" hidden>
 <ul>
 <li><a href="#hero" data-nav="0" aria-current="location"><span>Overview</span><span class="here">You are here</span></a></li>
-<li><a href="#checked" data-nav="1"><span>What it checks</span></a></li>
+<li><a href="#checked" data-nav="1"><span>Checks</span></a></li>
 <li><a href="#how" data-nav="2"><span>How it works</span></a></li>
-<li><a href="#results" data-nav="3"><span>Results</span></a></li>
-<li><a href="#limits" data-nav="4"><span>Limits</span></a></li>
-<li><a href="#questions" data-nav="5"><span>Questions</span></a></li>
+<li><a href="#made" data-nav="3"><span>How we made it</span></a></li>
+<li><a href="#results" data-nav="4"><span>Scores</span></a></li>
+<li><a href="#limits" data-nav="5"><span>Limits</span></a></li>
+<li><a href="#questions" data-nav="6"><span>Questions</span></a></li>
 </ul>
-<div class="nav-menu-foot"><a class="btn lime" data-app href="index.html">Open the demo<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="nav-menu-foot"><a class="btn lime" data-app href="index.html">Try the demo<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div>
 </header>
 
@@ -187,77 +198,89 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;p
 <div id="stage" aria-hidden="true"><canvas></canvas></div>
 <section id="hero" class="wrap">
 <div id="slot"></div>
-<h1>Some pills have already done their job</h1>
-<p class="lead">DoseCue reads an older patient's medication list, flags what may no longer help and drafts the way off. A pharmacist makes every call.</p>
-<div class="acts"><a class="btn lime" data-app href="index.html">Open the demo</a><a class="btn" href="#story">See how it works</a></div>
+<h1>Every pill needs a reason to stay</h1>
+<p class="lead">DoseCue goes through an older patient's medication list, finds the pills that have lost their reason and drafts the next step. The pharmacist decides.</p>
+<div class="acts"><a class="btn lime" data-app href="index.html">Try the demo</a><a class="btn" href="#results">See how it scores</a></div>
 <p class="small">A research prototype. Not for real patients yet.</p>
 </section>
 <section id="story" aria-label="Why DoseCue"><div class="pin wrap">
-<div><h2 id="statement">Medicines get added for good reasons. The reasons pass, and the pills stay. DoseCue helps a pharmacist find the ones that can go.</h2>
+<div><h2 id="statement">One pill for the pain. One for the stomach. One for the side effect of the first. DoseCue goes back down the list and asks what each one is still doing there.</h2>
 <ul id="steps">
-<li style="--c:#5b8def"><i></i><p><b>It reads the note as written.</b> Brand names, typos and missing labs included.</p></li>
-<li style="--c:#ea2c67"><i></i><p><b>It shows the rule behind each flag.</b> You can check the reason before you trust it.</p></li>
-<li style="--c:#58b13c"><i></i><p><b>It drafts the way down.</b> Step by step, for drugs that shouldn't be stopped at once.</p></li>
+<li style="--c:#5b8def"><i></i><p><b>Paste the note, mess and all.</b> Brand names and typos are fine.</p></li>
+<li style="--c:#ea2c67"><i></i><p><b>See why each pill was flagged.</b> The rule sits next to it, so you can disagree.</p></li>
+<li style="--c:#58b13c"><i></i><p><b>Start from a draft.</b> With steps down for drugs that can't just stop.</p></li>
 </ul></div>
 <div id="target" aria-hidden="true"></div>
 </div></section>
 </div>
 
 <section class="b wrap" id="try">
-<div class="top rv"><h2>Pick a pill, see the reason</h2><p class="lead">A made-up case: a 74-year-old man with kidney disease and an irregular heartbeat, now bleeding from the gut.</p></div>
+<div class="top rv"><h2>Which one would you question first?</h2><p class="lead">He's 74 and made up. Kidney disease, an irregular heartbeat, and now he's bleeding from the gut. Pick a card.</p></div>
 <div id="case" class="rv"><div id="meds" role="group" aria-label="Medications"></div><div id="one"></div></div>
 </section>
 
 <section class="b wrap" id="checked" style="padding-top:0">
-<div class="top rv"><h2>Four things that are easy to miss at 6 pm</h2><p class="lead">Long lists hide problems between the lines. DoseCue looks for the same ones every time.</p></div>
+<div class="top rv"><h2>Checked on every note, even the last one of the day</h2><p class="lead">These four are easy to miss on a long list, so fixed rules look for them every time.</p></div>
 <div id="checks">
-<article class="chk w rv"><div class="scene" data-scene="taper"><span class="small"></span><canvas aria-hidden="true"></canvas></div><div><h3>Drugs that need a taper</h3><p>Some medicines cause harm when they stop suddenly. Those get a step-down plan.</p></div></article>
-<article class="chk rv"><div class="scene" data-scene="kidney"><span class="small"></span><canvas aria-hidden="true"></canvas></div><div><h3>Doses the kidneys can't keep up with</h3><p>Kidney function is worked out from the labs, then each dose is checked against it.</p></div></article>
-<article class="chk rv"><div class="scene" data-scene="pair"><span class="small"></span><canvas aria-hidden="true"></canvas></div><div><h3>Pills that clash</h3><p>Two sedatives, or a painkiller on top of a blood thinner.</p></div></article>
-<article class="chk w rv"><div class="scene" data-scene="gaps"><span class="small"></span><canvas aria-hidden="true"></canvas></div><div><h3>What the note doesn't say</h3><p>If a weight or lab value is missing, it asks for it. If the draft assumes a weight, you get a warning.</p></div></article>
+<article class="chk w rv"><div class="scene" data-scene="taper"><span class="small"></span><canvas aria-hidden="true"></canvas></div><div><h3>Pills you can't just stop</h3><p>Stopping some medicines overnight does harm. DoseCue marks them and drafts a step-down.</p></div></article>
+<article class="chk rv"><div class="scene" data-scene="kidney"><span class="small"></span><canvas aria-hidden="true"></canvas></div><div><h3>Too much for the kidneys</h3><p>It works out kidney function from the labs, then checks doses against it.</p></div></article>
+<article class="chk rv"><div class="scene" data-scene="pair"><span class="small"></span><canvas aria-hidden="true"></canvas></div><div><h3>Two that shouldn't meet</h3><p>Two sedatives. A painkiller on top of a blood thinner.</p></div></article>
+<article class="chk w rv"><div class="scene" data-scene="gaps"><span class="small"></span><canvas aria-hidden="true"></canvas></div><div><h3>Blanks in the note</h3><p>No weight? No kidney labs? It asks. If the draft fills in a weight or a dose by itself, it tries to catch that and warn you.</p></div></article>
 </div></section>
 
 <section class="b wrap" id="how" style="padding-top:0">
-<div class="top rv"><h2>The model never works alone</h2><p class="lead">Fixed rules handle what must be right every time. The model handles the writing.</p></div>
+<div class="top rv"><h2>Rules first. Rules last. You after that.</h2><p class="lead">The model only writes in between. It never gets the final word.</p></div>
 <ol id="flow">
-<li class="rv"><span class="dot" aria-hidden="true">1</span><h3>Rules read the facts</h3><p>They pull out each drug and dose, work out kidney function and check the list against rules based on the 2023 Beers Criteria, plus extra safety checks.</p></li>
-<li class="rv"><span class="dot" aria-hidden="true">2</span><h3>The model writes a draft</h3><p>It gets the note and those facts, then writes a plan in priority order.</p></li>
-<li class="rv"><span class="dot" aria-hidden="true">3</span><h3>Rules check the draft</h3><p>They correct known slips and warn about the rest. Then you accept, edit or reject each line.</p></li>
+<li class="rv"><span class="dot" aria-hidden="true">1</span><h3>Rules read the note</h3><p>They pick out every drug and dose, work out kidney function, and check the list against rules based on the 2023 Beers Criteria.</p></li>
+<li class="rv"><span class="dot" aria-hidden="true">2</span><h3>The model writes the plan</h3><p>It gets the note plus the checked facts, and drafts what to do, most urgent first.</p></li>
+<li class="rv"><span class="dot" aria-hidden="true">3</span><h3>Rules check the plan</h3><p>They fix slips they know and warn you about others. Then you accept, edit or reject each line.</p></li>
 </ol></section>
 
-<section class="b wrap" id="results" style="padding-top:0">
-<div class="top rv"><h2>What we measured</h2><p class="lead">We gave DoseCue 50 messy, made-up case notes and graded every answer automatically.</p></div>
-<div id="nums" class="rv">
-<div class="glow g1"><p>Errors found</p><span class="dot" data-from="15" data-to="0">0</span><p>The same model without our rules or training made 15</p></div>
-<div class="glow g2"><p>Tapers given</p><span class="dot" data-to="41">41</span><p>of 42 drugs that shouldn't be stopped at once. Some were too fast</p></div>
-<div class="glow g3"><p>Percent shorter notes</p><span class="dot" data-to="52">52</span><p>than the untrained model writes with the same rules</p></div>
+<section class="b wrap" id="made" style="padding-top:0">
+<div class="top rv"><h2>How we taught a small model this job</h2><p class="lead">We took Qwen3.5-4B, a free model that runs on a single graphics card, and gave it thousands of made-up patients with the answers written out.</p></div>
+<div class="charts">
+<article class="ch rv" style="--s:7"><h3>6,389 practice cases</h3><p class="soft">Each dot is about 10 cases. Pale ones failed our checks, so we threw them out.</p><div id="c-data" class="rows"></div><details class="tbl"><summary>See the numbers</summary><div><table><thead><tr><th scope="col">Set</th><th scope="col">Written</th><th scope="col">Kept</th></tr></thead><tbody><tr><th scope="row">Mixed cases</th><td>1,997</td><td>1,533</td></tr><tr><th scope="row">Built from our rules</th><td>3,000</td><td>2,986</td></tr><tr><th scope="row">Hard safety cases, round 1</th><td>1,200</td><td>1,178</td></tr><tr><th scope="row">Hard safety cases, round 2</th><td>700</td><td>692</td></tr><tr><th scope="row">Total</th><td>6,897</td><td>6,389</td></tr></tbody></table></div></details></article>
+<article class="ch rv" style="--s:5"><h3>Fewer surprises as it learns</h3><p class="soft">How far its guesses were from the right answers. Lower is better.</p><div id="c-loss" class="plot"></div><p class="soft" style="margin-top:14px">Both lines stay close. That's a good sign it learned the job and didn't just memorise the cases.</p><details class="tbl"><summary>See the numbers</summary><div><table><thead><tr><th scope="col">Training step</th><th scope="col">Cases held back</th></tr></thead><tbody><tr><th scope="row">44</th><td>0.72</td></tr><tr><th scope="row">87</th><td>0.66</td></tr><tr><th scope="row">130</th><td>0.63</td></tr><tr><th scope="row">173</th><td>0.62</td></tr><tr><th scope="row">216</th><td>0.62</td></tr></tbody></table></div></details></article>
 </div>
-<p class="small" style="margin-top:18px;max-width:86ch">Zero errors found doesn't mean zero errors. The grader uses the same rules as DoseCue, so it can't see mistakes outside them, and no pharmacist has reviewed the answers yet.</p>
+<dl class="facts rv"><div><dt>Training time</dt><dd>86 minutes</dd></div><div><dt>What we added</dt><dd>An 83 MB file</dd></div><div><dt>Attempts</dt><dd>9 training runs. We use the last one</dd></div><div><dt>Trained with</dt><dd>Adaption AutoScientist</dd></div></dl>
+</section>
+
+<section class="b wrap" id="results" style="padding-top:0">
+<div class="top rv"><h2>How it scores</h2><p class="lead">Three setups, the same 50 messy notes. All made up, and none of them used in training.</p></div>
+<div class="charts" id="nums">
+<div class="glow g1 rv" style="--s:4"><p>Mistakes found</p><span class="dot" data-from="15" data-to="0">0</span><p>in 50 notes, with rules and training together</p></div>
+<article class="ch rv" style="--s:8"><h3>The rules did most of the safety work</h3><p class="soft">Each dot is one mistake the grader found.</p><div id="c-err" class="rows"></div><details class="tbl"><summary>See the numbers</summary><div><table><thead><tr><th scope="col">Setup</th><th scope="col">Wrong kidney stage</th><th scope="col">Drug not on the list</th><th scope="col">Sudden stop</th><th scope="col">Off topic</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Small model alone</th><td>7</td><td>5</td><td>2</td><td>1</td><td>15</td></tr><tr><th scope="row">With our rules</th><td>0</td><td>2</td><td>0</td><td>0</td><td>2</td></tr><tr><th scope="row">DoseCue: rules and training</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div></details></article>
+<article class="ch rv" style="--s:8"><h3>Training cut the reading in half</h3><p class="soft">Each pair is one note, before and after training. Both had our rules.</p><p class="key"><span><i class="a"></i>Before training</span><span><i class="b"></i>DoseCue</span></p><div id="c-len" class="plot"></div><details class="tbl"><summary>See the numbers</summary><div><table><thead><tr><th scope="col">Note</th><th scope="col">Before training (tokens)</th><th scope="col">DoseCue (tokens)</th></tr></thead><tbody><tr><th scope="row">1</th><td>849</td><td>534</td></tr><tr><th scope="row">2</th><td>1,011</td><td>487</td></tr><tr><th scope="row">3</th><td>1,022</td><td>419</td></tr><tr><th scope="row">4</th><td>1,082</td><td>521</td></tr><tr><th scope="row">5</th><td>1,097</td><td>504</td></tr><tr><th scope="row">6</th><td>1,227</td><td>610</td></tr><tr><th scope="row">7</th><td>1,248</td><td>692</td></tr><tr><th scope="row">8</th><td>1,274</td><td>557</td></tr><tr><th scope="row">9</th><td>1,292</td><td>777</td></tr><tr><th scope="row">10</th><td>1,294</td><td>734</td></tr><tr><th scope="row">11</th><td>1,312</td><td>519</td></tr><tr><th scope="row">12</th><td>1,317</td><td>757</td></tr><tr><th scope="row">13</th><td>1,336</td><td>803</td></tr><tr><th scope="row">14</th><td>1,338</td><td>535</td></tr><tr><th scope="row">15</th><td>1,339</td><td>529</td></tr><tr><th scope="row">16</th><td>1,344</td><td>674</td></tr><tr><th scope="row">17</th><td>1,350</td><td>648</td></tr><tr><th scope="row">18</th><td>1,394</td><td>750</td></tr><tr><th scope="row">19</th><td>1,450</td><td>538</td></tr><tr><th scope="row">20</th><td>1,471</td><td>527</td></tr><tr><th scope="row">21</th><td>1,490</td><td>632</td></tr><tr><th scope="row">22</th><td>1,523</td><td>653</td></tr><tr><th scope="row">23</th><td>1,546</td><td>907</td></tr><tr><th scope="row">24</th><td>1,592</td><td>860</td></tr><tr><th scope="row">25</th><td>1,595</td><td>701</td></tr><tr><th scope="row">26</th><td>1,634</td><td>601</td></tr><tr><th scope="row">27</th><td>1,644</td><td>529</td></tr><tr><th scope="row">28</th><td>1,647</td><td>818</td></tr><tr><th scope="row">29</th><td>1,650</td><td>721</td></tr><tr><th scope="row">30</th><td>1,666</td><td>719</td></tr><tr><th scope="row">31</th><td>1,670</td><td>715</td></tr><tr><th scope="row">32</th><td>1,670</td><td>939</td></tr><tr><th scope="row">33</th><td>1,680</td><td>674</td></tr><tr><th scope="row">34</th><td>1,711</td><td>998</td></tr><tr><th scope="row">35</th><td>1,724</td><td>907</td></tr><tr><th scope="row">36</th><td>1,765</td><td>829</td></tr><tr><th scope="row">37</th><td>1,795</td><td>748</td></tr><tr><th scope="row">38</th><td>1,830</td><td>811</td></tr><tr><th scope="row">39</th><td>1,840</td><td>879</td></tr><tr><th scope="row">40</th><td>1,841</td><td>906</td></tr><tr><th scope="row">41</th><td>1,849</td><td>1,039</td></tr><tr><th scope="row">42</th><td>1,893</td><td>963</td></tr><tr><th scope="row">43</th><td>1,900</td><td>919</td></tr><tr><th scope="row">44</th><td>1,913</td><td>1,088</td></tr><tr><th scope="row">45</th><td>1,926</td><td>507</td></tr><tr><th scope="row">46</th><td>1,955</td><td>1,199</td></tr><tr><th scope="row">47</th><td>1,992</td><td>893</td></tr><tr><th scope="row">48</th><td>2,000 (cut off)</td><td>871</td></tr><tr><th scope="row">49</th><td>2,000 (cut off)</td><td>1,005</td></tr><tr><th scope="row">50</th><td>2,000 (cut off)</td><td>1,147</td></tr></tbody></table></div></details></article>
+<div class="glow g3 rv" style="--s:4"><p>Percent shorter</p><span class="dot" data-to="52">52</span><p>on average, and shorter on all 50 notes</p></div>
+<article class="ch rv" style="--s:7"><h3>It remembers the step-down</h3><p class="soft">42 drugs needed one. A full dot got it, an empty one didn't.</p><div id="c-tap" class="rows"></div><details class="tbl"><summary>See the numbers</summary><div><table><thead><tr><th scope="col">Setup</th><th scope="col">Got a step-down</th><th scope="col">Needed one</th></tr></thead><tbody><tr><th scope="row">Small model alone</th><td>22</td><td>42</td></tr><tr><th scope="row">With our rules</th><td>38</td><td>42</td></tr><tr><th scope="row">DoseCue: rules and training</th><td>41</td><td>42</td></tr></tbody></table></div></details></article>
+<article class="ch rv" style="--s:5"><h3>But it steps down too fast</h3><p class="soft">17 sedative tapers we could check against the 2025 guideline.</p><div id="c-fast" class="rows"></div><p>DoseCue now warns you when this happens. The model still does it, and it's the next thing to fix.</p></article>
+</div>
+<p class="small" style="margin-top:20px;max-width:88ch"><b>How far to trust this.</b> The grader uses the same rules as DoseCue, so it can't see mistakes outside them. With 50 notes, the small gaps between the last two setups in mistakes and step-downs could be luck. The shorter notes are not. No pharmacist has reviewed the answers yet.</p>
 </section>
 
 <section class="b wrap" id="limits" style="padding-top:0">
-<div class="top rv"><h2>What it can't do</h2></div>
+<div class="top rv"><h2>Where it stops</h2></div>
 <ul>
-<li class="rv"><h3>It can't replace the pharmacist</h3><p>The finished note can't be copied until a person has decided on every line.</p></li>
-<li class="rv"><h3>It isn't ready for real patients</h3><p>Every case in the demo is made up, and no pharmacist has reviewed the test answers yet.</p></li>
-<li class="rv"><h3>It can still be wrong</h3><p>In testing, 16 of the 17 benzodiazepine tapers we could check were faster than the 2025 guideline allows. DoseCue now warns about these, but the model still writes them. The rules cover only part of the Beers Criteria and still need checking against the published tables. "No flag found" doesn't mean safe.</p></li>
+<li class="rv"><h3>It doesn't decide</h3><p>You can't copy the finished note until a person has decided on every line.</p></li>
+<li class="rv"><h3>It isn't for real patients yet</h3><p>Every case here is made up. A pharmacist needs to review its answers before that changes.</p></li>
+<li class="rv"><h3>It misses things</h3><p>The rules cover part of the Beers Criteria and still need checking against the published tables. "No flag found" doesn't mean safe.</p></li>
 </ul></section>
 
 <section class="b wrap" id="questions" style="padding-top:0">
 <div class="top rv"><h2>Questions</h2></div>
 <div class="faq rv">
-<details><summary>Does the case note leave my computer?<span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Not in the demo. The rules run inside your browser. With the full model connected, the note goes to the computer running the model, which can be your own. Leave out names and record numbers either way.</p></details>
-<details><summary>Which model is it?<span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Qwen3.5-4B, a small open model, trained further on about 6,400 examples with Adaption AutoScientist. The extra training is an 83 MB file on top of the base model.</p></details>
-<details><summary>Why use a small model?<span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>So a care home or pharmacy could run it on its own computer instead of sending notes to someone else's. The rules carry the parts a small model gets wrong.</p></details>
-<details><summary>Will it be free?<span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Yes. DoseCue is being built as an open-source project.</p></details>
+<details><summary>Where does the patient note go?<span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>In the demo, nowhere. The rules run inside your browser. With the model connected, the note goes to the computer running it, and that can be your own. Leave out names and record numbers either way.</p></details>
+<details><summary>Which model is it?<span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Qwen3.5-4B, a small open model, plus our own training on 6,389 made-up cases, done with Adaption AutoScientist.</p></details>
+<details><summary>Why not use a bigger model?<span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>A bigger one may well write better. But a small one can run on a pharmacy's own machine, so patient notes don't have to go to another company. The rules cover many of the parts a small model gets wrong.</p></details>
+<details><summary>What will it cost?<span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Nothing. DoseCue is being built as an open-source project.</p></details>
 </div></section>
 
 <section class="b wrap" id="end" style="padding-top:0">
-<div class="rv"><h2>Bring your messiest list</h2><p class="lead">Typos and brand names are fine. New cases get live flags, and drafts are shown for three sample cases for now. Leave out the patient's name.</p><a class="btn lime" data-app href="index.html">Open the demo</a></div>
+<div class="rv"><h2>Give it a messy one</h2><p class="lead">Paste any made-up note and the flags appear at once. The three sample patients also come with a full written draft.</p><a class="btn lime" data-app href="index.html">Try the demo</a></div>
 <div id="mark" role="img" aria-label="dosecue"><canvas></canvas></div>
 </section>
 </main>
-<footer class="wrap small"><span>Decision support only. A pharmacist reviews and signs every recommendation.</span><span>Made for Holiday Hacks 2026</span></footer>
+<footer class="wrap small"><span>Decision support only. A pharmacist decides on every line.</span><span>Made for Holiday Hacks 2026</span></footer>
 
 <script>
 {
@@ -366,7 +389,7 @@ document.querySelectorAll('.scene').forEach(e=>{const D=new Dots(e.querySelector
 
 /* navigation 17: condense into centered pill with sliding scroll-spy */
 {const bar=$('nav-bar'),ul=$('nav-links'),ind=$('nav-ind'),lab=$('nav-active-label'),tgl=$('nav-toggle'),menu=$('nav-menu'),root=$('site-nav');
- const SECS=[{id:'hero',label:'Overview'},{id:'checked',label:'What it checks'},{id:'how',label:'How it works'},{id:'results',label:'Results'},{id:'limits',label:'Limits'},{id:'questions',label:'Questions'}];
+ const SECS=[{id:'hero',label:'Overview'},{id:'checked',label:'Checks'},{id:'how',label:'How it works'},{id:'made',label:'How we made it'},{id:'results',label:'Scores'},{id:'limits',label:'Limits'},{id:'questions',label:'Questions'}];
  const deskLinks=[...ul.querySelectorAll('a[data-nav]')],mobLinks=[...menu.querySelectorAll('a[data-nav]')];
  const isDesk=()=>innerWidth>=960;
  let active=0,condensed=false,menuOpen=false,locked=false,raf=0,settle=0,closeT=0,wTimer=0;
@@ -417,6 +440,33 @@ document.querySelectorAll('.scene').forEach(e=>{const D=new Dots(e.querySelector
  addEventListener('touchstart',release,{passive:true});
  setActive(0,true);update();
  document.fonts?.ready.then(()=>placeInd(true))}
+
+/* charts. Every number comes from benchmark/results and the Run 5 training record */
+{const dots=(n,c,from=0)=>Array.from({length:n},(_,i)=>`<i class="${c}" style="--i:${from+i}"></i>`).join('');
+ const row=(name,val,inner,{us,cls='',d=12,g=6,w=9,note=''}={})=>`<div class="ur"><p class="${us?'us':''}"><span>${name}</span><b>${val}</b></p>${inner?`<div class="dots ${cls}" style="--d:${d}px;--g:${g}px;--w:${w}ms" aria-hidden="true">${inner}</div>`:''}${note?`<p class="small">${note}</p>`:''}</div>`;
+ let at=0;$('c-data').innerHTML=[['Mixed cases',1997,1533],['Built from our own rules',3000,2986],['Hard safety cases, round 1',1200,1178],['Hard safety cases, round 2',700,692]].map(([n,all,k])=>{const a=Math.round(k/10),b=Math.round((all-k)/10),h=row(n,k.toLocaleString('en')+' kept',dots(a,'',at)+dots(b,'pale',at+a),{d:8,g:4,w:2});at+=a+b;return h}).join('');
+ $('c-err').innerHTML=row('Small model alone','15',dots(15,''),{cls:'bad',d:18,g:8,w:40,note:'7 wrong kidney stages, 5 drugs not on the list, 2 sudden stops, 1 off topic'})+row('With our rules','2',dots(2,''),{cls:'bad',d:18,g:8,w:40,note:'2 drugs not on the list'})+row('DoseCue: rules and training','0','',{us:1,d:18,note:'None found'});
+ $('c-tap').innerHTML=[['Small model alone',22],['With our rules',38],['DoseCue: rules and training',41]].map(([n,k],i)=>row(n,k+' of 42',dots(k,'')+dots(42-k,'off',k),{us:i===2,cls:i===2?'':'gray',d:14,g:6,w:16})).join('');
+ $('c-fast').innerHTML=row('Cut faster than the guideline','16 of 17',dots(16,'')+dots(1,'off',16),{cls:'bad',d:26,g:10,w:40});
+ const DATA={"tr":[[1,1.031],[6,0.971],[11,0.903],[16,0.848],[21,0.817],[26,0.778],[31,0.756],[36,0.743],[41,0.73],[46,0.703],[51,0.699],[56,0.692],[61,0.69],[66,0.68],[71,0.672],[76,0.658],[81,0.661],[86,0.647],[91,0.649],[96,0.632],[101,0.624],[106,0.624],[111,0.625],[116,0.614],[121,0.606],[126,0.608],[131,0.616],[136,0.608],[141,0.613],[146,0.604],[151,0.608],[156,0.605],[161,0.599],[166,0.597],[171,0.583],[176,0.586],[181,0.591],[186,0.591],[191,0.585],[196,0.586],[201,0.593],[206,0.591],[211,0.594],[216,0.591],[216,0.591]],"ev":[[44,0.72],[87,0.655],[130,0.631],[173,0.62],[216,0.616]],"len":[[849,534,0],[1011,487,0],[1022,419,0],[1082,521,0],[1097,504,0],[1227,610,0],[1248,692,0],[1274,557,0],[1292,777,0],[1294,734,0],[1312,519,0],[1317,757,0],[1336,803,0],[1338,535,0],[1339,529,0],[1344,674,0],[1350,648,0],[1394,750,0],[1450,538,0],[1471,527,0],[1490,632,0],[1523,653,0],[1546,907,0],[1592,860,0],[1595,701,0],[1634,601,0],[1644,529,0],[1647,818,0],[1650,721,0],[1666,719,0],[1670,715,0],[1670,939,0],[1680,674,0],[1711,998,0],[1724,907,0],[1765,829,0],[1795,748,0],[1830,811,0],[1840,879,0],[1841,906,0],[1849,1039,0],[1893,963,0],[1900,919,0],[1913,1088,0],[1926,507,0],[1955,1199,0],[1992,893,0],[2000,871,1],[2000,1005,1],[2000,1147,1]]};
+ /* one tooltip per plot, by pointer or arrow keys */
+ const plot=(id,label,draw,at,say,n)=>{const e=$(id);e.innerHTML='<svg tabindex="0" role="img"></svg><div class="tip" role="status"></div>';const v=e.firstChild,tip=e.lastChild;v.setAttribute('aria-label',label);let k=-1,S;
+  const paint=()=>{const W=Math.max(280,e.clientWidth);S=draw(W);v.setAttribute('viewBox',`0 0 ${W} ${S.H}`);v.innerHTML=S.svg+'<rect class="on" width="0" fill="#1c1c1c" rx="5"/>';hide()};
+  const hide=()=>{k=-1;tip.classList.remove('show');v.lastChild.setAttribute('width',0)};
+  const go=i=>{k=clamp(i,0,n-1);const[x,y,w]=at(k,S);const b=v.lastChild;b.setAttribute('x',x-w/2);b.setAttribute('y',S.t);b.setAttribute('width',w);b.setAttribute('height',S.b-S.t);tip.innerHTML=say(k);tip.classList.add('show');const q=v.clientWidth/S.W,tw=tip.offsetWidth;tip.style.transform=`translate(${clamp(x*q-tw/2,0,Math.max(0,v.clientWidth-tw))}px,${Math.max(-10,y*q-tip.offsetHeight-14)}px)`};
+  v.onpointermove=ev=>{const r=v.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*S.W;let m=0,d=1e9;for(let i=0;i<n;i++){const q=Math.abs(at(i,S)[0]-x);if(q<d){d=q;m=i}}go(m)};v.onpointerleave=hide;v.onblur=hide;v.onfocus=()=>{if(v.matches(':focus-visible'))go(0)};
+  v.onkeydown=ev=>{const s={ArrowRight:1,ArrowLeft:-1}[ev.key];if(s){ev.preventDefault();go(k+s)}else if(ev.key==='Escape')hide()};new ResizeObserver(paint).observe(e);paint()};
+ const grid=(W,l,ys,y,f)=>ys.map(q=>`<line class="ax" x1="${l}" x2="${W}" y1="${y(q)}" y2="${y(q)}"/><text x="${l-8}" y="${y(q)+4}" text-anchor="end">${f(q)}</text>`).join('');
+ const EV=DATA.ev,TR=DATA.tr;
+ plot('c-loss','Line chart. The error on cases held back from training falls from 0.72 at step 44 to 0.62 at step 216. The error on training cases falls from 1.03 to about 0.58.',W=>{const l=34,t=8,b=300,H=334,x=q=>l+(q/216)*(W-l-8),y=q=>b-(q/1.1)*(b-t);
+  const P=a=>a.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join('');
+  return{W,H,t,b,x,y,svg:grid(W,l,[0,.5,1],y,q=>q)+`<path d="${P(TR)}" fill="none" stroke="#a3a3a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="${P(EV)}" fill="none" stroke="#1c1c1c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`+EV.map(p=>`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="6" fill="#dff500" stroke="#1c1c1c" stroke-width="2"/>`).join('')+`<text x="${x(24)+10}" y="${y(.93)}">Cases it studied</text><text x="${x(EV[2][0])}" y="${y(EV[2][1])-20}" text-anchor="middle" style="fill:#1c1c1c;font-weight:500">Cases held back</text><text x="${l}" y="${b+28}">Start</text><text x="${W-8}" y="${b+28}" text-anchor="end">End, 86 minutes</text>`}},
+  (i,S)=>[S.x(EV[i][0]),S.y(EV[i][1]),10],i=>`Step ${EV[i][0]} of 216<br>Held-back cases: ${EV[i][1].toFixed(2)}`,EV.length);
+ const LN=DATA.len;
+ plot('c-len','Fifty pairs of dots, one pair per note. DoseCue is shorter on every note: 746 tokens on average against 1,560 before training.',W=>{const l=46,t=8,b=300,H=330,st=(W-l)/50,x=i=>l+st*(i+.5),y=q=>b-(q/2000)*(b-t),r=Math.min(5,st*.36);
+  return{W,H,t,b,x,y,st,svg:grid(W,l,[0,500,1000,1500,2000],y,q=>q.toLocaleString('en'))+LN.map((p,i)=>`<line x1="${x(i)}" x2="${x(i)}" y1="${y(p[0])}" y2="${y(p[1])}" stroke="#cfcfcf" stroke-width="1.5"/><circle cx="${x(i)}" cy="${y(p[0])}" r="${r}" fill="#9a9a9a"/><circle cx="${x(i)}" cy="${y(p[1])}" r="${r}" fill="#1c1c1c"/>`).join('')+`<text x="${l}" y="${b+24}">${W<460?'50 notes. Length in tokens (word pieces)':'50 notes, shortest first. Length in tokens (word pieces)'}</text>`}},
+  (i,S)=>[S.x(i),S.y(LN[i][0]),S.st],i=>`Before training: ${LN[i][0].toLocaleString('en')}${LN[i][2]?' (cut off)':''}<br>DoseCue: ${LN[i][1].toLocaleString('en')}`,50);
+}
 
 /* reveals, tilt and count-ups */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add('in');if(!calm)e.target.querySelectorAll('[data-to]').forEach(n=>{const to=+n.dataset.to,from=+(n.dataset.from||0);let t0;const f=t=>{t0??=t;const q=clamp((t-t0)/1200);n.textContent=Math.round(mix(from,to,1-(1-q)**4));if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}),{threshold:.15});

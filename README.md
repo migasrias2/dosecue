@@ -1,6 +1,6 @@
 # DoseCue
 
-**Find the pills that can go.** DoseCue helps a consultant pharmacist review an older patient's medication list. It flags what may no longer help, shows the rule behind each flag and drafts the taper. The pharmacist decides on every line.
+**Every pill needs a reason to stay.** DoseCue helps a consultant pharmacist review an older patient's medication list. It flags what may no longer help, shows the rule behind each flag and drafts the taper. The pharmacist decides on every line.
 
 > [!WARNING]
 > **Research prototype. Not for real patients.** Every case here is made up, and no pharmacist has reviewed the model's answers yet. The rules cover part of the 2023 AGS Beers Criteria, were written from memory and still need checking against the published tables.
