@@ -1,6 +1,6 @@
-from gerirx.extract import extract_patient
-from gerirx import engine
-from gerirx.kb import default_kb
+from dosecue.extract import extract_patient
+from dosecue import engine
+from dosecue.kb import default_kb
 
 kb = default_kb()
 
@@ -50,7 +50,7 @@ def test_alpha_blocker_duplication():
 
 
 def test_apixaban_dose_two_of_three():
-    from gerirx.pipeline import prepare
+    from dosecue.pipeline import prepare
     p, _ = prepare("A 82-year-old female (58 kg) with atrial fibrillation. Medications: apixaban 5 mg BID. Labs: serum creatinine 1.1 mg/dL.")
     assert "correct dose 2.5 mg BID" in p and "IS WRONG" in p
     p, _ = prepare("A 74-year-old male (80 kg) with atrial fibrillation. Medications: apixaban 5 mg BID. Labs: serum creatinine 1.6 mg/dL.")
@@ -58,14 +58,14 @@ def test_apixaban_dose_two_of_three():
 
 
 def test_misspelled_creatinine_and_af_read():
-    from gerirx.pipeline import prepare
+    from dosecue.pipeline import prepare
     p, _ = prepare("A 85-year-old male (54 kg) with atrila fibrillation. Meds: apixaban 5 mg BID. Labs: serum creatinien 1.7 mg/dL.")
     assert "correct dose 2.5 mg BID" in p
 
 
 def test_new_answer_checks():
-    from gerirx.pipeline import prepare
-    from gerirx.targeted_check import check_answer
+    from dosecue.pipeline import prepare
+    from dosecue.targeted_check import check_answer
     p, _ = prepare("A 74-year-old male (80 kg) with atrial fibrillation. Meds: apixaban 5mg BID. Labs: creatinine 1.4 mg/dL.")
     assert check_answer(p, "Restart apixaban at 2.5 mg BID if age >= 80 years, weight <= 60 kg, or creatinine >= 1.5.")
     p, _ = prepare("A 75yo F with Parkinson disease. Meds: carbidopa/levodopa 25/100 TID, quetiapine 100 mg nightly.")

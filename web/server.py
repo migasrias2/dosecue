@@ -1,7 +1,7 @@
-"""GeriRx web server. The page, the rules engine and the model all run on this one machine.
+"""DoseCue web server. The page, the rules engine and the model all run on this one machine.
 
     python web/server.py                      # rules engine only (no GPU needed)
-    GERIRX_ADAPTER=path/to/run5 python web/server.py   # with the model
+    DOSECUE_ADAPTER=path/to/run5 python web/server.py   # with the model
 
 From a notebook that already has a model loaded: create_app(generate) where generate(prompt) -> str.
 """
@@ -11,7 +11,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from gerirx import api
+from dosecue import api
 
 class Case(BaseModel):
     text: str = Field(min_length=1, max_length=12000)
@@ -33,10 +33,10 @@ def load_model(adapter: str, base="Qwen/Qwen3.5-4B"):
     return generate
 
 def create_app(generate=None) -> FastAPI:
-    app, lock = FastAPI(title="GeriRx"), threading.Lock()
+    app, lock = FastAPI(title="DoseCue"), threading.Lock()
 
     @app.get("/api/health")
-    def health(): return {"gerirx": True, "model": generate is not None}
+    def health(): return {"dosecue": True, "model": generate is not None}
 
     @app.post("/api/facts")
     def facts(c: Case): return api.facts(c.text)
@@ -53,5 +53,5 @@ def create_app(generate=None) -> FastAPI:
 
 if __name__ == "__main__":
     import uvicorn
-    a = os.environ.get("GERIRX_ADAPTER")
+    a = os.environ.get("DOSECUE_ADAPTER")
     uvicorn.run(create_app(load_model(a) if a else None), host="127.0.0.1", port=int(os.environ.get("PORT", 7860)))

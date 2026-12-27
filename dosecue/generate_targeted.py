@@ -4,7 +4,7 @@ Each scenario plants one safety problem (or a look-alike that is fine, so the mo
 renders a clean case, roughens it into a real-world-style note, and adds the verified facts block.
 Answers are then written by a large model (Adaption) and checked with `targeted_check`.
 
-    python -m gerirx.generate_targeted --n 1200 --seed 31 --out targeted.jsonl
+    python -m dosecue.generate_targeted --n 1200 --seed 31 --out targeted.jsonl
 """
 from __future__ import annotations
 

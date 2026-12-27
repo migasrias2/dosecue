@@ -1,7 +1,7 @@
-"""GeriRx dev server: python3 web/dev.py [port]. Standard library only.
+"""DoseCue dev server: python3 web/dev.py [port]. Standard library only.
 
 Serves the page on this computer only, opens the browser, and reloads the page when a file in web/ changes.
-Changing the rules in gerirx/ rebuilds engine.json first (that step needs: pip install pyyaml).
+Changing the rules in dosecue/ rebuilds engine.json first (that step needs: pip install pyyaml).
 For real model drafts use web/server.py instead.
 """
 import http.server, subprocess, sys, threading, time, webbrowser
@@ -30,7 +30,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 
 def watch_rules():
-    rules = WEB.parent / "gerirx"; last = newest(rules, ["*.py", "*.yaml"])
+    rules = WEB.parent / "dosecue"; last = newest(rules, ["*.py", "*.yaml"])
     while True:
         time.sleep(1); now = newest(rules, ["*.py", "*.yaml"])
         if now != last:
@@ -45,7 +45,7 @@ if __name__ == "__main__":
         except OSError: continue
     else: sys.exit("No free port found")
     url = f"http://localhost:{port}"
-    print(f"GeriRx is running at {url}\nPress Ctrl+C to stop", flush=True)
+    print(f"DoseCue is running at {url}\nPress Ctrl+C to stop", flush=True)
     threading.Thread(target=watch_rules, daemon=True).start()
     threading.Timer(0.5, webbrowser.open, [url]).start()
     try: srv.serve_forever()

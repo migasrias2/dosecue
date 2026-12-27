@@ -17,7 +17,7 @@ def main(generate=None, argv=None):
     ap.add_argument("--adapter"); ap.add_argument("--name", default="model"); ap.add_argument("--out", default="out")
     ap.add_argument("--no-rules", action="store_true", help="give the model the raw note, without the verified facts")
     a = ap.parse_args(argv)
-    from gerirx.pipeline import postcheck, prepare
+    from dosecue.pipeline import postcheck, prepare
     if generate is None:
         from server import load_model
         generate = load_model(a.adapter)

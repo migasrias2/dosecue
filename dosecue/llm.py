@@ -2,7 +2,7 @@
 
 Works with Ollama (http://localhost:11434/v1), vLLM (http://host:8000/v1),
 LM Studio, llama.cpp server, or any hosted OpenAI-compatible endpoint.
-Set GERIRX_API_KEY if the endpoint needs a key.
+Set DOSECUE_API_KEY if the endpoint needs a key.
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ class ChatClient:
     def __init__(self, base_url: str, model: str, temperature: float = 0.2, max_tokens: int = 4000, timeout: int = 600):
         self.url = base_url.rstrip("/") + "/chat/completions"
         self.model, self.temperature, self.max_tokens, self.timeout = model, temperature, max_tokens, timeout
-        self.key = os.environ.get("GERIRX_API_KEY")
+        self.key = os.environ.get("DOSECUE_API_KEY")
 
     def __call__(self, messages: list[dict], temperature: float | None = None) -> str:
         body = json.dumps({

@@ -10,7 +10,7 @@ from __future__ import annotations
 from .extract import Patient
 from .kb import KB
 
-SRC = "GeriRx safety check (clinical consensus; verify locally)"
+SRC = "DoseCue safety check (clinical consensus; verify locally)"
 
 # max total daily dose by CrCl band: [(crcl_min, max_mg_per_day), ...] highest band first
 RENAL_MAX = {

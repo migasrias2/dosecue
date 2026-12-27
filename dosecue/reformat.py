@@ -11,7 +11,7 @@ Modes
   import    read responses (jsonl with "idx" and "content") and check them.
 
 Usage:
-  python -m gerirx.reformat out/validate/clean.jsonl --mode llm \
+  python -m dosecue.reformat out/validate/clean.jsonl --mode llm \
       --base-url http://localhost:11434/v1 --model qwen3.5:122b-a10b --workers 4
 """
 from __future__ import annotations

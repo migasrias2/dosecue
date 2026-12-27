@@ -1,6 +1,6 @@
-# GeriRx
+# DoseCue
 
-**Find the pills that can go.** GeriRx helps a consultant pharmacist review an older patient's medication list. It flags what may no longer help, shows the rule behind each flag and drafts the taper. The pharmacist decides on every line.
+**Find the pills that can go.** DoseCue helps a consultant pharmacist review an older patient's medication list. It flags what may no longer help, shows the rule behind each flag and drafts the taper. The pharmacist decides on every line.
 
 > [!WARNING]
 > **Research prototype. Not for real patients.** Every case here is made up, and no pharmacist has reviewed the model's answers yet. The rules cover part of the 2023 AGS Beers Criteria, were written from memory and still need checking against the published tables.
@@ -12,7 +12,7 @@
 3. **Rules check the draft.** They correct known slips and warn about the rest.
 4. **The pharmacist decides.** Accept, edit or reject each line, then copy the note.
 
-The model never decides a fact: kidney stages, dose limits and taper requirements all come from code in `gerirx/`.
+The model never decides a fact: kidney stages, dose limits and taper requirements all come from code in `dosecue/`.
 
 ## Try it
 
@@ -28,13 +28,13 @@ To get live drafts, you need a GPU and the adapter. It isn't in this repo yet:
 
 ```bash
 pip install -e ".[model]"
-GERIRX_ADAPTER=path/to/adapter python web/server.py     # localhost:7860
+DOSECUE_ADAPTER=path/to/adapter python web/server.py     # localhost:7860
 ```
 
 Or use the rules from Python:
 
 ```python
-from gerirx import api
+from dosecue import api
 api.facts("82 yo woman, 54 kg, falls. Meds: Ambien 10 mg qhs, glipizide 5 mg. Creatinine 1.6")
 ```
 
@@ -46,13 +46,13 @@ api.facts("82 yo woman, 54 kg, falls. Meds: Ambien 10 mg qhs, glipizide 5 mg. Cr
 |---|---|---|---|---|
 | Untrained Qwen3.5-4B, no rules | 15 | 22 of 42 | 10 | 1,686 tokens |
 | Untrained Qwen3.5-4B + rules | 2 | 38 of 42 | 3 | 1,560 tokens |
-| **GeriRx: Run 5 + rules** | **0** | **41 of 42** | **0** | **746 tokens** |
+| **DoseCue: Run 5 + rules** | **0** | **41 of 42** | **0** | **746 tokens** |
 
 "Errors" are a wrong kidney stage, a sudden stop of a drug that needs a taper, an invented drug, or an answer about the wrong patient.
 
 **Read these with care.** The grader uses the same rules that feed the model its facts, so it can't see mistakes outside those rules. It also counts a taper as given without judging how good the schedule is.
 
-**Taper quality.** A later check (`gerirx/tapers.py`) read 17 benzodiazepine tapers in Run 5's 50 answers. 16 made cuts bigger than 25% in 2 weeks, the limit in the [2025 joint guideline](https://pmc.ncbi.nlm.nih.gov/articles/PMC12463801/) for people who take them regularly. The 17th stopped from a high last step, on a dose the note never gave. The app now shows these warnings beside the drug. The check can't read every way of writing a schedule, so no warning doesn't mean the taper is right.
+**Taper quality.** A later check (`dosecue/tapers.py`) read 17 benzodiazepine tapers in Run 5's 50 answers. 16 made cuts bigger than 25% in 2 weeks, the limit in the [2025 joint guideline](https://pmc.ncbi.nlm.nih.gov/articles/PMC12463801/) for people who take them regularly. The 17th stopped from a high last step, on a dose the note never gave. The app now shows these warnings beside the drug. The check can't read every way of writing a schedule, so no warning doesn't mean the taper is right.
 
 **What the numbers support.** Most of the safety gain comes from the rules. Training's clear effect is notes less than half as long, in all 50 cases. The gaps between the last two rows in tapers (95% interval: -4 to +19 points), errors and cut-off answers are too small to be sure of with 50 cases.
 
@@ -62,7 +62,7 @@ The first row was run on 7 December with the raw notes. The other two were run o
 
 | Folder | What it holds |
 |---|---|
-| `gerirx/` | Rules engine, note reader, draft checker and dataset tools |
+| `dosecue/` | Rules engine, note reader, draft checker and dataset tools |
 | `web/` | Review app, landing page and servers |
 | `benchmark/` | The 50 cases, answer key, grader and earlier results |
 | `training/` | Settings and writing guideline used for Run 5 |

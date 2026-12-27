@@ -7,8 +7,8 @@ against the gold with the same checker as step 2; without a model the rows
 are written with `enhanced_completion: null` plus ready-to-run requests.
 
 Usage:
-  python -m gerirx.generate --n 3000 --seed 7 --out out/generated            # cases + requests
-  python -m gerirx.generate --n 3000 --mode llm --base-url http://localhost:11434/v1 --model <name>
+  python -m dosecue.generate --n 3000 --seed 7 --out out/generated            # cases + requests
+  python -m dosecue.generate --n 3000 --mode llm --base-url http://localhost:11434/v1 --model <name>
 """
 from __future__ import annotations
 

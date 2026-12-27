@@ -1,4 +1,4 @@
-# GeriRx rules — DEMO SUBSET of the 2023 AGS Beers Criteria plus common
+# DoseCue rules — DEMO SUBSET of the 2023 AGS Beers Criteria plus common
 # prescribing cascades and taper requirements, written for the hackathon.
 # Every rule carries a `source`. Verify each entry against the published
 # tables before clinical use. "AGS Beers Criteria" is a registered trademark

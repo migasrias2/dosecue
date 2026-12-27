@@ -1,5 +1,5 @@
-from gerirx import api
-from gerirx.pipeline import postcheck, prepare
+from dosecue import api
+from dosecue.pipeline import postcheck, prepare
 
 CASE = "A 74-year-old male with atrial fibrillation and GI bleeding. Meds: Eliquis 5mg BID, diclofenac 50mg PRN. Labs: creatinine 1.4 mg/dL."
 
@@ -26,7 +26,7 @@ def test_accepted_text_keeps_taper_steps_and_new_drugs():
 
 
 def test_sex_read_from_short_forms():
-    from gerirx.extract import extract_sex
+    from dosecue.extract import extract_sex
     for t, want in [("88yo M with dementia", "male"), ("75 y/o F with PD", "female"), ("82 yr-old F", "female"), ("74M", "male"), ("a 70-year-old with MI", None)]:
         assert extract_sex(t) == want, t
 

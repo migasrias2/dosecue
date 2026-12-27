@@ -5,8 +5,8 @@ usage: python benchmark/grade.py answers.jsonl benchmark/gold.jsonl out_dir
 import csv, json, os, re, sys, collections
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from gerirx.kb import default_kb
-from gerirx.validate import validate_row, drug_windows, segments, action_objects, ACTION_VERB, TAPER_WORD, NEG_BEFORE
+from dosecue.kb import default_kb
+from dosecue.validate import validate_row, drug_windows, segments, action_objects, ACTION_VERB, TAPER_WORD, NEG_BEFORE
 
 kb = default_kb()
 ACT = re.compile(rf"\b(?:{ACTION_VERB[3:-1]}|switch|switching|replace|replacing|substitute|substituting|change to|convert|"

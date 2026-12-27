@@ -9,7 +9,7 @@ Checks per row, using the rules engine as ground truth:
   egfr_misquoted / crcl_off  numbers restated differently from the prompt      -> warning only
 
 Usage:
-  python -m gerirx.validate data.jsonl --out out/ \
+  python -m dosecue.validate data.jsonl --out out/ \
       --prompt-col enhanced_prompt --completion-col enhanced_completion
 """
 from __future__ import annotations

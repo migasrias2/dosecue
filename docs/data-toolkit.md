@@ -6,7 +6,7 @@ Deterministic tooling for the polypharmacy fine-tuning dataset. It covers three 
 2. **Reformat**: rewrite every completion into one format: a JSON audit block plus three fixed markdown sections, with no tables.
 3. **Generate**: create new synthetic cases whose correct answers ("gold labels") are computed by the engine. Use them to grow the dataset (Adaption needs 12k+ rows for DPO) and to build the benchmark.
 
-The model never decides a fact. Kidney function, Beers flags, cascades and taper requirements all come from code in `gerirx/`.
+The model never decides a fact. Kidney function, Beers flags, cascades and taper requirements all come from code in `dosecue/`.
 
 ```
 pip install pyyaml jsonschema        # pytest for the tests
@@ -17,7 +17,7 @@ PYTHONPATH=. python tests/inject_eval.py --n 1000   # validator detection test
 ## 1. Validate
 
 ```
-python -m gerirx.validate data.jsonl --out out/validate \
+python -m dosecue.validate data.jsonl --out out/validate \
     --prompt-col enhanced_prompt --completion-col enhanced_completion
 ```
 Input can be `.jsonl`, `.json`, `.csv` or `.parquet`. Outputs:
@@ -46,15 +46,15 @@ General statements such as "avoid NSAIDs in CKD stage 4 or higher" or "CrCl <30"
 
 ```
 # instant, no model: JSON from the engine + the original text as the summary
-python -m gerirx.reformat out/validate/clean.jsonl --mode skeleton
+python -m dosecue.reformat out/validate/clean.jsonl --mode skeleton
 
 # real rewrite with any OpenAI-compatible endpoint (Ollama, vLLM, LM Studio, hosted API)
-python -m gerirx.reformat out/validate/clean.jsonl --mode llm \
+python -m dosecue.reformat out/validate/clean.jsonl --mode llm \
     --base-url http://localhost:11434/v1 --model <model-name> --workers 4
 
 # or export requests, run them anywhere, and import the answers ({"idx", "content"} per line)
-python -m gerirx.reformat out/validate/clean.jsonl --mode requests
-python -m gerirx.reformat out/validate/clean.jsonl --mode import --responses answers.jsonl
+python -m dosecue.reformat out/validate/clean.jsonl --mode requests
+python -m dosecue.reformat out/validate/clean.jsonl --mode import --responses answers.jsonl
 ```
 Every rewritten row is checked again before it's kept. The checks are:
 - the schema and the three required sections;
@@ -68,7 +68,7 @@ When a check fails, the model gets the list of errors and tries again (`--retrie
 
 Use a big **open-weights** model for the rewrite, such as a large Qwen 3.5 or gpt-oss-120b. Many closed APIs' terms forbid using their output to train competing models.
 
-Output format (`gerirx/schema.py`):
+Output format (`dosecue/schema.py`):
 ````
 ```json
 {"renal": {"egfr": 30.0, "ckd_stage": "G3b", "crcl": 29.5, "crcl_method": "..."},
@@ -84,8 +84,8 @@ Output format (`gerirx/schema.py`):
 ## 3. Generate
 
 ```
-python -m gerirx.generate --n 3000 --seed 7 --out out/generated          # cases + gold + requests
-python -m gerirx.generate --n 3000 --mode llm --base-url ... --model ...  # + completions, checked
+python -m dosecue.generate --n 3000 --seed 7 --out out/generated          # cases + gold + requests
+python -m dosecue.generate --n 3000 --mode llm --base-url ... --model ...  # + completions, checked
 ```
 The default mix is 50% mixed, 15% boundary labs (eGFR exactly 15/29/30/44/45/59/60), 10% clean, 10% decoys and 15% cascades. Change it with `--mix`.
 - **Clean** cases have no flags at all, which tests over-flagging.
@@ -95,7 +95,7 @@ Every case keeps `gold` (the engine's audit) and `tags`, so the same files can s
 
 ## Adapting to your real data
 
-`gerirx/extract.py` was written without seeing your `enhanced_prompt` text. After the first validate run, check `summary.md`:
+`dosecue/extract.py` was written without seeing your `enhanced_prompt` text. After the first validate run, check `summary.md`:
 - **`unparsed` > 0:** the medication list wasn't found. Add your header wording to `MED_HEADER`.
 - **Many `missed_high` on rows that look right:** a drug brand or alias is missing from `data/drugs.yaml`, or a rule is stricter than your data's convention. Read `details` in `report.csv`.
 
@@ -113,16 +113,16 @@ Edit `data/drugs.yaml` to add drugs, brands and combination products. Edit `data
 - **Recall** in step 1 is a drug-mention proxy (was the drug discussed at all), not proof the finding was explained correctly.
 - **Validator test:** on 1,000 synthetic rows with injected errors, it caught 100% of each injected error type, with no false positives on the clean rows. Real model-written text is messier, so spot-check `report.csv` on your data.
 
-## Facts-in-prompt pipeline (`gerirx/pipeline.py`)
+## Facts-in-prompt pipeline (`dosecue/pipeline.py`)
 
 The rules engine reads the case before the model does:
 
 ```python
-from gerirx.pipeline import prepare, postcheck
+from dosecue.pipeline import prepare, postcheck
 prompt, info = prepare(case_text)      # adds a verified facts block: brand names -> generics, fixed typos,
                                        # eGFR / CKD stage / CrCl, Beers and renal findings, cascades, taper list
 answer = your_model(prompt)
 answer, issues = postcheck(case_text, answer)   # fixes "Zestril (losartan)" and wrong CKD stages, lists the rest
 ```
 
-Command line: `echo "case text" | python -m gerirx.pipeline`
+Command line: `echo "case text" | python -m dosecue.pipeline`

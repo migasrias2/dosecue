@@ -1,5 +1,5 @@
-from gerirx.pipeline import prepare, postcheck, DELIM, brand_map, fix_typos
-from gerirx.kb import default_kb
+from dosecue.pipeline import prepare, postcheck, DELIM, brand_map, fix_typos
+from dosecue.kb import default_kb
 
 kb = default_kb()
 CASE = ("78yo F, LTC. Meds: Zestril 20 mg qd, HCTZ 25mg, Restoril 15 mg qhs, Ultram 50 mg q6h prn. "

@@ -1,4 +1,4 @@
-from gerirx import api, tapers
+from dosecue import api, tapers
 
 NOTE = "87yo F with insomnia and anxiety, falls. Meds: temazepam 20 mg, Xanax, calcium. eGFR 30 mL/min."
 

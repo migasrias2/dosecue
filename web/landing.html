@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>GeriRx: find the pills that can go</title>
-<meta name="description" content="GeriRx reads an older patient's medication list, flags what may no longer help and drafts the taper. A pharmacist makes every call.">
-<meta name="claude:search" content="Landing page for GeriRx, a deprescribing co-pilot for consultant pharmacists. A large pill made of dots follows the pointer, opens and tapers away as you scroll. Explains the safety rules, the small fine-tuned model, test results, limits and questions, and links to the demo.">
+<title>DoseCue: find the pills that can go</title>
+<meta name="description" content="DoseCue reads an older patient's medication list, flags what may no longer help and drafts the taper. A pharmacist makes every call.">
+<meta name="claude:search" content="Landing page for DoseCue, a deprescribing co-pilot for consultant pharmacists. A large pill made of dots follows the pointer, opens and tapers away as you scroll. Explains the safety rules, the small fine-tuned model, test results, limits and questions, and links to the demo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@800&family=Inter+Tight:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght,ROND@800,100&display=swap">
@@ -149,7 +149,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;p
 <header class="nav-fixed" id="site-nav">
 <div class="nav-outer">
 <nav class="nav-bar" id="nav-bar" aria-label="Primary">
-<a class="brand" href="#hero" data-nav="0">gerirx</a>
+<a class="brand" href="#hero" data-nav="0">dosecue</a>
 <ul class="nav-links" id="nav-links">
 <li class="nav-ind" id="nav-ind" aria-hidden="true"></li>
 <li><a href="#hero" data-nav="0" aria-current="location">Overview</a></li>
@@ -188,12 +188,12 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;p
 <section id="hero" class="wrap">
 <div id="slot"></div>
 <h1>Some pills have already done their job</h1>
-<p class="lead">GeriRx reads an older patient's medication list, flags what may no longer help and drafts the way off. A pharmacist makes every call.</p>
+<p class="lead">DoseCue reads an older patient's medication list, flags what may no longer help and drafts the way off. A pharmacist makes every call.</p>
 <div class="acts"><a class="btn lime" data-app href="index.html">Open the demo</a><a class="btn" href="#story">See how it works</a></div>
 <p class="small">A research prototype. Not for real patients yet.</p>
 </section>
-<section id="story" aria-label="Why GeriRx"><div class="pin wrap">
-<div><h2 id="statement">Medicines get added for good reasons. The reasons pass, and the pills stay. GeriRx helps a pharmacist find the ones that can go.</h2>
+<section id="story" aria-label="Why DoseCue"><div class="pin wrap">
+<div><h2 id="statement">Medicines get added for good reasons. The reasons pass, and the pills stay. DoseCue helps a pharmacist find the ones that can go.</h2>
 <ul id="steps">
 <li style="--c:#5b8def"><i></i><p><b>It reads the note as written.</b> Brand names, typos and missing labs included.</p></li>
 <li style="--c:#ea2c67"><i></i><p><b>It shows the rule behind each flag.</b> You can check the reason before you trust it.</p></li>
@@ -209,7 +209,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;p
 </section>
 
 <section class="b wrap" id="checked" style="padding-top:0">
-<div class="top rv"><h2>Four things that are easy to miss at 6 pm</h2><p class="lead">Long lists hide problems between the lines. GeriRx looks for the same ones every time.</p></div>
+<div class="top rv"><h2>Four things that are easy to miss at 6 pm</h2><p class="lead">Long lists hide problems between the lines. DoseCue looks for the same ones every time.</p></div>
 <div id="checks">
 <article class="chk w rv"><div class="scene" data-scene="taper"><span class="small"></span><canvas aria-hidden="true"></canvas></div><div><h3>Drugs that need a taper</h3><p>Some medicines cause harm when they stop suddenly. Those get a step-down plan.</p></div></article>
 <article class="chk rv"><div class="scene" data-scene="kidney"><span class="small"></span><canvas aria-hidden="true"></canvas></div><div><h3>Doses the kidneys can't keep up with</h3><p>Kidney function is worked out from the labs, then each dose is checked against it.</p></div></article>
@@ -226,13 +226,13 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;p
 </ol></section>
 
 <section class="b wrap" id="results" style="padding-top:0">
-<div class="top rv"><h2>What we measured</h2><p class="lead">We gave GeriRx 50 messy, made-up case notes and graded every answer automatically.</p></div>
+<div class="top rv"><h2>What we measured</h2><p class="lead">We gave DoseCue 50 messy, made-up case notes and graded every answer automatically.</p></div>
 <div id="nums" class="rv">
 <div class="glow g1"><p>Errors found</p><span class="dot" data-from="15" data-to="0">0</span><p>The same model without our rules or training made 15</p></div>
 <div class="glow g2"><p>Tapers given</p><span class="dot" data-to="41">41</span><p>of 42 drugs that shouldn't be stopped at once. Some were too fast</p></div>
 <div class="glow g3"><p>Percent shorter notes</p><span class="dot" data-to="52">52</span><p>than the untrained model writes with the same rules</p></div>
 </div>
-<p class="small" style="margin-top:18px;max-width:86ch">Zero errors found doesn't mean zero errors. The grader uses the same rules as GeriRx, so it can't see mistakes outside them, and no pharmacist has reviewed the answers yet.</p>
+<p class="small" style="margin-top:18px;max-width:86ch">Zero errors found doesn't mean zero errors. The grader uses the same rules as DoseCue, so it can't see mistakes outside them, and no pharmacist has reviewed the answers yet.</p>
 </section>
 
 <section class="b wrap" id="limits" style="padding-top:0">
@@ -240,7 +240,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;p
 <ul>
 <li class="rv"><h3>It can't replace the pharmacist</h3><p>The finished note can't be copied until a person has decided on every line.</p></li>
 <li class="rv"><h3>It isn't ready for real patients</h3><p>Every case in the demo is made up, and no pharmacist has reviewed the test answers yet.</p></li>
-<li class="rv"><h3>It can still be wrong</h3><p>In testing, 16 of the 17 benzodiazepine tapers we could check were faster than the 2025 guideline allows. GeriRx now warns about these, but the model still writes them. The rules cover only part of the Beers Criteria and still need checking against the published tables. "No flag found" doesn't mean safe.</p></li>
+<li class="rv"><h3>It can still be wrong</h3><p>In testing, 16 of the 17 benzodiazepine tapers we could check were faster than the 2025 guideline allows. DoseCue now warns about these, but the model still writes them. The rules cover only part of the Beers Criteria and still need checking against the published tables. "No flag found" doesn't mean safe.</p></li>
 </ul></section>
 
 <section class="b wrap" id="questions" style="padding-top:0">
@@ -249,12 +249,12 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;p
 <details><summary>Does the case note leave my computer?<span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Not in the demo. The rules run inside your browser. With the full model connected, the note goes to the computer running the model, which can be your own. Leave out names and record numbers either way.</p></details>
 <details><summary>Which model is it?<span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Qwen3.5-4B, a small open model, trained further on about 6,400 examples with Adaption AutoScientist. The extra training is an 83 MB file on top of the base model.</p></details>
 <details><summary>Why use a small model?<span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>So a care home or pharmacy could run it on its own computer instead of sending notes to someone else's. The rules carry the parts a small model gets wrong.</p></details>
-<details><summary>Will it be free?<span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Yes. GeriRx is being built as an open-source project.</p></details>
+<details><summary>Will it be free?<span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Yes. DoseCue is being built as an open-source project.</p></details>
 </div></section>
 
 <section class="b wrap" id="end" style="padding-top:0">
 <div class="rv"><h2>Bring your messiest list</h2><p class="lead">Typos and brand names are fine. New cases get live flags, and drafts are shown for three sample cases for now. Leave out the patient's name.</p><a class="btn lime" data-app href="index.html">Open the demo</a></div>
-<div id="mark" role="img" aria-label="gerirx"><canvas></canvas></div>
+<div id="mark" role="img" aria-label="dosecue"><canvas></canvas></div>
 </section>
 </main>
 <footer class="wrap small"><span>Decision support only. A pharmacist reviews and signs every recommendation.</span><span>Made for Holiday Hacks 2026</span></footer>
@@ -347,7 +347,7 @@ document.querySelectorAll('.scene').forEach(e=>{const D=new Dots(e.querySelector
 
 /* the wordmark, sampled from type */
 {const e=$('mark'),D=new Dots(e.querySelector('canvas'),w=>w<640?4.5:w<1100?7:9);D.track(e);let map=null,key='';
- const sample=()=>{const c=document.createElement('canvas'),w=c.width=D.cols,h=c.height=D.rows,g=c.getContext('2d',{willReadFrequently:true});let f=h*1.1;const set=()=>g.font=`600 ${f}px "Inter Tight",Helvetica,Arial,sans-serif`;set();f*=Math.min(1,(w-2)/g.measureText('gerirx').width);set();g.textAlign='center';g.textBaseline='alphabetic';g.fillText('gerirx',w/2,h*.74);map=g.getImageData(0,0,w,h).data};
+ const sample=()=>{const c=document.createElement('canvas'),w=c.width=D.cols,h=c.height=D.rows,g=c.getContext('2d',{willReadFrequently:true});let f=h*1.1;const set=()=>g.font=`600 ${f}px "Inter Tight",Helvetica,Arial,sans-serif`;set();f*=Math.min(1,(w-2)/g.measureText('dosecue').width);set();g.textAlign='center';g.textBaseline='alphabetic';g.fillText('dosecue',w/2,h*.74);map=g.getImageData(0,0,w,h).data};
  document.fonts?.ready.then(()=>{key=''});
  D.draw=t=>{const k=D.cols+'x'+D.rows;if(k!==key||!map){sample();key=k}D.clear();const P=D.ptr;for(let j=0;j<D.rows;j++)for(let i=0;i<D.cols;i++){if(map[(j*D.cols+i)*4+3]<120)continue;const wv=Math.sin(i*.09-t*1.1)+Math.sin(j*.2+t*.7)*.5;let near=0;if(P.a){const dx=(i+.5)*D.cell-P.x,dy=(j+.5)*D.cell-P.y;near=Math.exp(-(dx*dx+dy*dy)/7000)}const h=hash(i,j);D.put(i,j,h<near*.5?RISK[Math.floor(h*97)%4]:near>.35?'#c3d600':INK[wv>.9?2:wv>.2?1:0],.86+near*.3)}}}
 

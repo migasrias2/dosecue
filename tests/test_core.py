@@ -2,12 +2,12 @@ import json
 
 import pytest
 
-from gerirx import engine, renal
-from gerirx.extract import extract_patient
-from gerirx.generate import build
-from gerirx.schema import render
-from gerirx.structured import audit_to_json, check
-from gerirx.validate import find_stage_claims, validate_row
+from dosecue import engine, renal
+from dosecue.extract import extract_patient
+from dosecue.generate import build
+from dosecue.schema import render
+from dosecue.structured import audit_to_json, check
+from dosecue.validate import find_stage_claims, validate_row
 
 CASE = """Patient: 84-year-old female, weight 58 kg, long-term care resident.
 Diagnoses: Alzheimer's dementia, hypertension, prior MI with stent.
@@ -143,8 +143,8 @@ def test_generator_deterministic_and_clean():
 
 
 # ------------------------------------------------------------------ tricky phrasing
-from gerirx.kb import default_kb
-from gerirx.validate import abrupt_stops, hallucinated_actions
+from dosecue.kb import default_kb
+from dosecue.validate import abrupt_stops, hallucinated_actions
 
 MEDS = {"lorazepam", "gabapentin", "metoprolol", "oxybutynin", "diphenhydramine", "haloperidol"}
 
@@ -167,8 +167,8 @@ def test_tricky_phrasing(text, hall, abrupt):
 
 
 def test_reformat_import_roundtrip(tmp_path):
-    from gerirx import reformat
-    from gerirx.dataio import save_jsonl, load_rows
+    from dosecue import reformat
+    from dosecue.dataio import save_jsonl, load_rows
 
     a = engine.run(extract_patient(CASE))
     _, good = _good_completion(a)

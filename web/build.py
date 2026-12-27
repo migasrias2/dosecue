@@ -2,9 +2,9 @@
 import json, sys
 from pathlib import Path
 import yaml
-HERE = Path(__file__).parent; PKG = HERE.parent / "gerirx"
+HERE = Path(__file__).parent; PKG = HERE.parent / "dosecue"
 sys.path.insert(0, str(HERE.parent))
-from gerirx import api
+from dosecue import api
 
 TITLES = {"messy-044": "GI bleed on a blood thinner", "messy-013": "Hallucinations with Parkinson's", "messy-014": "Sedation and unsteady gait"}
 cases = {c["id"]: c["prompt"] for c in json.load(open(HERE / "samples/cases.json"))}
@@ -16,9 +16,9 @@ for cid, title in TITLES.items():
 
 files = {}
 for m in ["__init__", "api", "pipeline", "engine", "safety", "extract", "kb", "renal", "validate", "dataio", "targeted_check", "tapers"]:
-    files[f"gerirx/{m}.py"] = (PKG / f"{m}.py").read_text()
+    files[f"dosecue/{m}.py"] = (PKG / f"{m}.py").read_text()
 for y in ["drugs", "rules"]:  # JSON is valid YAML; the browser uses the small shim below instead of PyYAML
-    files[f"gerirx/data/{y}.yaml"] = json.dumps(yaml.safe_load(open(PKG / f"data/{y}.yaml")), ensure_ascii=False)
+    files[f"dosecue/data/{y}.yaml"] = json.dumps(yaml.safe_load(open(PKG / f"data/{y}.yaml")), ensure_ascii=False)
 files["yaml.py"] = "import json\ndef safe_load(s):\n    return json.loads(s if isinstance(s, str) else s.read())\n"
 (HERE / "engine.json").write_text(json.dumps(files, ensure_ascii=False, indent=0))
 for o in out:

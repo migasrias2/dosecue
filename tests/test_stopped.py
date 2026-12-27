@@ -1,8 +1,8 @@
 """Drugs the note says were stopped, and doses split by time of day."""
 import pytest
 
-from gerirx import api
-from gerirx.extract import extract_patient
+from dosecue import api
+from dosecue.extract import extract_patient
 
 NOTE = "74-year-old male, 70 kg, eGFR 65.\nMeds: metoprolol 25 mg AM, metoprolol 50 mg PM. Stopped diclofenac last month."
 

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>GeriRx medication review</title>
+<title>DoseCue medication review</title>
 <meta name="claude:search" content="A medication review workspace for consultant pharmacists. Paste a case note, see each drug as a card flagged by a rules engine, compare it with an AI draft, accept, edit or reject each recommendation, and copy a finished consult note. Soft grey page with white rounded cards, glass capsules, dot-matrix numbers, glowing gradient cards and lime accents. Also known as a deprescribing co-pilot or clinical decision support tool.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@800&family=Inter+Tight:wght@300;400;500;600&display=swap">
@@ -46,7 +46,7 @@ main{padding:24px clamp(16px,2.2vw,32px) 56px}
 </style>
 <div class="app">
 <aside>
-<a class="brand" href="landing.html" aria-label="GeriRx home">gerirx</a>
+<a class="brand" href="landing.html" aria-label="DoseCue home">dosecue</a>
 <div id="tabs" role="group" aria-label="View"><button data-v="review">Review</button><button data-v="note">Note</button></div>
 <div id="cases" role="group" aria-label="Cases"></div>
 <div class="pad"><label for="note">Case note</label>
@@ -237,9 +237,9 @@ const following=()=>{const it=items(),a=it.map((x,n)=>n);return[...a.slice(st.se
 function one(){const it=items(),x=it[st.sel];if(!x){$('one').innerHTML='';return note()}const d=st.dec[x.key],rb=(k,ic,t,tip,c='')=>`<button class="rb ${c}" data-k="${k}" title="${tip}"><i>${svg(ic)}</i>${t}</button>`,rest=x.full&&x.short&&x.full!==x.short?(x.full.startsWith(x.short)?x.full.slice(x.short.length).trim():x.full):'',nx=following(),waiting=st.wait&&!x.short;
  document.querySelectorAll('#meds .med').forEach((e,n)=>e.setAttribute('aria-pressed',n===st.sel));
  $('one').className='o-'+x.level+(just===x.key?' still':'');
- $('one').innerHTML=`<div class="top"><div class="nmr"><h3>${esc(x.name)} <span>${esc(x.dose||'')}</span></h3>${shot(x)}</div>${x.sub?`<p class="sub">${esc(x.sub)}</p>`:''}<p class="risk ${x.level}">${LEVEL[x.level]}${x.taper?'<em>Taper, never stop suddenly</em>':''}</p>${x.med?`<p class="small" id="shotmsg" role="status">${photo(x)?"Patient's own pill. Check the imprint: GeriRx doesn't identify it.":''}</p>`:''}</div>
+ $('one').innerHTML=`<div class="top"><div class="nmr"><h3>${esc(x.name)} <span>${esc(x.dose||'')}</span></h3>${shot(x)}</div>${x.sub?`<p class="sub">${esc(x.sub)}</p>`:''}<p class="risk ${x.level}">${LEVEL[x.level]}${x.taper?'<em>Taper, never stop suddenly</em>':''}</p>${x.med?`<p class="small" id="shotmsg" role="status">${photo(x)?"Patient's own pill. Check the imprint: DoseCue doesn't identify it.":''}</p>`:''}</div>
  <div class="why"><span class="small">${x.med?'What the rules found':'Where this comes from'}</span>${why(x)}</div>
- ${waiting?`<div class="says"><span class="small">GeriRx is writing the draft. <span id="waitsec">${Math.round((Date.now()-st.wait)/1000)} s</span></span><div class="wait" aria-hidden="true"><i></i><i></i><i></i></div><p class="small">Usually about a minute. You can decide once the rules have checked it.</p></div>`
+ ${waiting?`<div class="says"><span class="small">DoseCue is writing the draft. <span id="waitsec">${Math.round((Date.now()-st.wait)/1000)} s</span></span><div class="wait" aria-hidden="true"><i></i><i></i><i></i></div><p class="small">Usually about a minute. You can decide once the rules have checked it.</p></div>`
  :`<div class="says"><span class="small">${x.short?'The draft suggests':x.med?(st.check?'No separate line in the draft':'No draft for this one'):'Suggestion'}</span><strong>${tidy(x.short||(x.med?(st.check?'Read the full draft below, then write your plan':'Write your own plan'):'Add this to your note?'))}</strong>${rest?`<p class="full">${tidy(rest)}</p>`:''}${warned(x).length?`<ul class="warn" aria-label="Check this schedule">${warned(x).map(w=>`<li>${svg('alert')}<span>${esc(w)}</span></li>`).join('')}</ul>`:''}</div>
  ${d&&(d.k==='change'||(d.k==='reject'&&x.med))?`<textarea id="own" rows="${d.k==='change'?3:1}" aria-label="${d.k==='change'?'Your plan':'Reason'} for ${esc(x.name)}" placeholder="${d.k==='change'?'Your plan':'Reason (optional)'}">${esc(d.t||'')}</textarea>`:''}
  <div class="pick" role="group" aria-label="Decision for ${esc(x.name)}">${d?`<p>${svg('ok')}${{accept:x.med?'Accepted':'Added to note',change:'Edited, your plan',reject:x.med?'Rejected, kept as is':'Rejected, left out'}[d.k]}</p><button class="txt" data-k="undo">Undo</button><button id="next" class="lime" data-go="${nx<0?'note':nx}">${nx<0?'Open the note':'Next: '+esc(it[nx].name)}${svg('right')}</button>`
@@ -293,7 +293,7 @@ function draw(){const f=st.facts,p=f.patient,k=f.kidney,c=st.check,has=f.meds.le
  const look=[...(f.missing.length?['Missing from the note: '+f.missing.join(', ')+'.']:[]),...(f.stopped||[]).map(x=>x.listed?`The note says ${x.drug} was stopped, but it is also on the list. Confirm which is right.`:`The note says ${x.drug} was stopped, so it was not reviewed. Confirm it is off the list.`),...(c?.review||[]).map(cap),...Object.keys(c?.tapers||{}).map(d=>`Check the taper schedule for ${d}.`)],li=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
  $('checks').innerHTML=(look.length?`<div><span class="dot">${look.length}</span><span class="pill lime">Check first</span></div><h2>Before you accept anything</h2>${li(look)}`:`<div><span class="pill">Checked</span></div><h2>${c?'No problems found in this draft':'Nothing missing from the note'}</h2>`)+(c?.corrected.length?`<b>Corrected automatically</b>${li(c.corrected)}`:'')+(f.read_as.length?`<p class="small" style="margin-top:auto">Spelling read as: ${esc(f.read_as.map(r=>`${r.from} → ${r.to}`).join(', '))}</p>`:'');
  $('cascade').hidden=!f.cascades.length;$('casc').innerHTML=f.cascades.map(x=>`<p>${esc(cap(x.text.replace(/->/g,'→')))}. Check which started first: ${esc(x.drugs.join(' or '))}.</p>`).join('');
- $('draft').hidden=!has;$('dnote').textContent=c?(st.saved?'Saved answer from GeriRx Run 5 (Qwen3.5-4B) to this made-up case.':'Written just now by GeriRx Run 5 (Qwen3.5-4B) on your server.'):st.wait?'The draft is being written.':'The model is not connected here, so there is no draft for this case. The flags are live.';
+ $('draft').hidden=!has;$('dnote').textContent=c?(st.saved?'Saved answer from DoseCue Run 5 (Qwen3.5-4B) to this made-up case.':'Written just now by DoseCue Run 5 (Qwen3.5-4B) on your server.'):st.wait?'The draft is being written.':'The model is not connected here, so there is no draft for this case. The flags are live.';
  $('md').innerHTML=c?md(c.answer):'';meds();note()}
 
 const EMPTY={patient:{},kidney:{},meds:[],general:[],cascades:[],missing:[],stopped:[],read_as:[]};
@@ -301,8 +301,8 @@ async function post(u,text){const r=await fetch(u,{method:'POST',headers:{'conte
 async function engine(){if(py)return py;say('Loading the safety rules into this browser. First time takes a few seconds.');
  await new Promise((y,n)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js';s.onload=y;s.onerror=()=>n(Error('Could not load the rules. Check your connection.'));document.head.append(s)});
  const p=await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/'}),files=await(await fetch('engine.json')).json();
- p.FS.mkdirTree('/app/gerirx/data');for(const n in files)p.FS.writeFile('/app/'+n,files[n]);
- p.runPython('import sys,json;sys.path.insert(0,"/app")\nfrom gerirx import api');return py=p}
+ p.FS.mkdirTree('/app/dosecue/data');for(const n in files)p.FS.writeFile('/app/'+n,files[n]);
+ p.runPython('import sys,json;sys.path.insert(0,"/app")\nfrom dosecue import api');return py=p}
 // the draft comes later, so the reviewer can open other patients meanwhile. Nothing can be decided until it has been checked
 async function draftFor(c){c.wait=Date.now();draw();const clock=setInterval(()=>{const e=$('waitsec');if(e&&st===c)e.textContent=Math.round((Date.now()-c.wait)/1000)+' s'},1000);let msg='Draft ready. It was written on your server.';
  try{c.check=await post('api/review',c.text)}catch(e){msg='The draft could not be written. Press Check to try again.'}
@@ -383,6 +383,6 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').tex
 const start=d=>{if(d?.mine)mine.push(...d.mine);if(d?.st)st=d.st;mine.forEach(m=>seen[m.id]=m);if(st.id!=='new')seen[st.id]=st;look();if(st.id==='new')typing();$('note').value=d?.note??st.text;draw();if(!d?.st)intro();if(!d?.st)say('Made-up case, saved draft.')};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({st,mine,note:$('note').value}));
 if(hot?.ready)hot.ready(start);else start(hot?.data);
-fetch('api/health').then(r=>r.ok?r.json():null).then(j=>{if(j?.gerirx){server=j;fine()}}).catch(()=>{});
+fetch('api/health').then(r=>r.ok?r.json():null).then(j=>{if(j?.dosecue){server=j;fine()}}).catch(()=>{});
 }
 </script></body></html>

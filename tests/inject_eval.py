@@ -8,10 +8,10 @@ import json
 import random
 from collections import Counter, defaultdict
 
-from gerirx.generate import build
-from gerirx.kb import default_kb
-from gerirx.extract import extract_patient
-from gerirx.validate import validate_row
+from dosecue.generate import build
+from dosecue.kb import default_kb
+from dosecue.extract import extract_patient
+from dosecue.validate import validate_row
 
 KB = default_kb()
 FAKE_TAPER = ["zolpidem", "clonazepam", "pregabalin", "tramadol", "quetiapine", "paroxetine"]
@@ -80,7 +80,7 @@ def main():
     args = ap.parse_args()
     rng = random.Random(args.seed)
     rows = build(args.n, args.seed, {"mixed": 0.6, "boundary": 0.15, "clean": 0.1, "cascade": 0.15})
-    from gerirx.extract import extract_patient
+    from dosecue.extract import extract_patient
 
     tp, fn, fp, clean_n = Counter(), Counter(), Counter(), 0
     misses = defaultdict(list)
