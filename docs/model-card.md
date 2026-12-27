@@ -17,4 +17,4 @@
 
 **Evaluation.** On 50 made-up notes graded automatically, with the same rules for both, Run 5 gave 41 of 42 needed tapers against 38 for the untrained model, with 0 errors against 2 and 0 cut-off answers against 3. Those gaps are too small to be sure of. Its notes were 52% shorter, in every case. A blind three-way review of 10 hard cases gave Run 5 an average of 4.15 out of 5, Run 4 4.05 and run 3c 3.45. An AI did the scoring, and the gap between Run 5 and Run 4 is within noise. No pharmacist has reviewed the answers.
 
-**Known problems.** Contradictory gabapentin instructions above the kidney limit, some tapers that are too fast, and a stated weight that wasn't in the note.
+**Known problems.** Benzodiazepine tapers are usually too fast: of 17 that could be checked in the 50 test answers, 16 made cuts bigger than 25% in 2 weeks, the 2025 joint guideline's limit for regular users. The model can also assume a dose the note doesn't give. GeriRx warns about both, but the model alone doesn't. Other problems seen: contradictory gabapentin instructions above the kidney limit and a stated weight that wasn't in the note.

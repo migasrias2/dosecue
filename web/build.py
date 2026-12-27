@@ -15,7 +15,7 @@ for cid, title in TITLES.items():
 (HERE / "samples.js").write_text("window.SAMPLES = " + json.dumps(out, ensure_ascii=False, indent=1) + ";\n")
 
 files = {}
-for m in ["__init__", "api", "pipeline", "engine", "safety", "extract", "kb", "renal", "validate", "dataio", "targeted_check"]:
+for m in ["__init__", "api", "pipeline", "engine", "safety", "extract", "kb", "renal", "validate", "dataio", "targeted_check", "tapers"]:
     files[f"gerirx/{m}.py"] = (PKG / f"{m}.py").read_text()
 for y in ["drugs", "rules"]:  # JSON is valid YAML; the browser uses the small shim below instead of PyYAML
     files[f"gerirx/data/{y}.yaml"] = json.dumps(yaml.safe_load(open(PKG / f"data/{y}.yaml")), ensure_ascii=False)

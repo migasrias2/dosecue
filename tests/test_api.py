@@ -29,3 +29,25 @@ def test_sex_read_from_short_forms():
     from gerirx.extract import extract_sex
     for t, want in [("88yo M with dementia", "male"), ("75 y/o F with PD", "female"), ("82 yr-old F", "female"), ("74M", "male"), ("a 70-year-old with MI", None)]:
         assert extract_sex(t) == want, t
+
+
+def test_advice_leads_when_the_draft_explains_first():
+    c = api.check(CASE, "1. **Diclofenac 50 mg:** NSAIDs raise bleeding risk.\n   * **Action:** Stop today. Use acetaminophen.\n   * **Schedule:** None needed.")
+    s = c["suggestions"]["diclofenac"]
+    assert s["short"] == "Stop today."
+    assert s["full"] == "Stop today. Use acetaminophen. Schedule: None needed. Reason: NSAIDs raise bleeding risk."
+
+
+def test_table_suggestion_comes_from_the_advice_column_only():
+    t = "| Medication | Recommendation | Rationale |\n|---|---|---|\n| Diclofenac | **Stop now** | Raises bleeding risk |\n"
+    assert api.check(CASE, t)["suggestions"]["diclofenac"]["short"] == "Stop now"
+    t = "| Medication | Dose | Risk |\n|---|---|---|\n| Diclofenac | 50 mg | Raises bleeding risk |\n"
+    assert "diclofenac" not in api.check(CASE, t)["suggestions"]
+
+
+def test_bold_numbered_headings_and_advice_bullets_are_read():
+    a = "**1. Diclofenac (High Risk)**\nIt raises bleeding risk.\n* **Recommendation:** Stop today.\n\n**Monitoring Plan**\n* **Labs:** Repeat in 1 week.\n"
+    s = api.check(CASE, a)["suggestions"]["diclofenac"]
+    assert s["short"] == "Stop today." and "It raises bleeding risk." in s["full"]
+    assert api.check(CASE, "* **Diclofenac:** Stop today.")["suggestions"]["diclofenac"]["short"] == "Stop today."
+    assert "diclofenac" not in api.check(CASE, "* **Diclofenac:** High risk of bleeding.")["suggestions"]

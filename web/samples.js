@@ -42,7 +42,8 @@ window.SAMPLES = [
       }
      ],
      "level": "high",
-     "taper": false
+     "taper": false,
+     "daily": 5.0
     },
     {
      "drug": "diclofenac",
@@ -69,7 +70,8 @@ window.SAMPLES = [
       }
      ],
      "level": "high",
-     "taper": false
+     "taper": false,
+     "daily": 50.0
     },
     {
      "drug": "gabapentin",
@@ -84,7 +86,8 @@ window.SAMPLES = [
       }
      ],
      "level": "low",
-     "taper": true
+     "taper": true,
+     "daily": 300.0
     },
     {
      "drug": "metoprolol",
@@ -92,7 +95,8 @@ window.SAMPLES = [
      "dose": "25 mg",
      "flags": [],
      "level": "none",
-     "taper": true
+     "taper": true,
+     "daily": 25.0
     }
    ],
    "general": [],
@@ -116,6 +120,7 @@ window.SAMPLES = [
      "text": "Start pantoprazole 40 mg PO daily now to treat the active bleed and prevent recurrence."
     }
    ],
+   "tapers": {},
    "corrected": [],
    "review": [
     "The draft states the patient's weight, but no weight is in the note. Confirm it before using the dose."
@@ -177,7 +182,8 @@ window.SAMPLES = [
       }
      ],
      "level": "high",
-     "taper": false
+     "taper": false,
+     "daily": 10.0
     },
     {
      "drug": "quetiapine",
@@ -204,7 +210,8 @@ window.SAMPLES = [
       }
      ],
      "level": "high",
-     "taper": true
+     "taper": true,
+     "daily": 100.0
     },
     {
      "drug": "carbidopa-levodopa",
@@ -212,7 +219,8 @@ window.SAMPLES = [
      "dose": "25/100 TID",
      "flags": [],
      "level": "none",
-     "taper": false
+     "taper": false,
+     "daily": null
     },
     {
      "drug": "donepezil",
@@ -220,7 +228,8 @@ window.SAMPLES = [
      "dose": "5 mg",
      "flags": [],
      "level": "none",
-     "taper": false
+     "taper": false,
+     "daily": 5.0
     },
     {
      "drug": "loperamide",
@@ -228,7 +237,8 @@ window.SAMPLES = [
      "dose": "PRN",
      "flags": [],
      "level": "none",
-     "taper": false
+     "taper": false,
+     "daily": null
     }
    ],
    "general": [],
@@ -255,6 +265,7 @@ window.SAMPLES = [
      "text": "Following oxybutynin cessation, monitor urinary frequency and urgency. If symptoms persist, evaluate for overflow incontinence secondary to Parkinson's neurogenic bladder before considering alternative agents."
     }
    ],
+   "tapers": {},
    "corrected": [],
    "review": [],
    "suggestions": {
@@ -264,7 +275,7 @@ window.SAMPLES = [
     },
     "quetiapine": {
      "short": "Reduce to lowest effective dose; do not discontinue unless psychosis resolves.",
-     "full": "Reduce to lowest effective dose; do not discontinue unless psychosis resolves. While quetiapine is an acceptable antipsychotic for Parkinson’s disease psychosis, it contributes to fall risk and cognitive impairment. Do not stop abruptly. Reduce to the lowest effective dose that controls hallucinations. Taper Schedule: Reduce from 100 mg nightly to 50 mg nightly for 7 days. If hallucinations remain controlled, maintain at 50 mg nightly. Do not discontinue unless psychosis has fully resolved after removing anticholinergic triggers."
+     "full": "Reduce to lowest effective dose; do not discontinue unless psychosis resolves. Taper Schedule: Reduce from 100 mg nightly to 50 mg nightly for 7 days. If hallucinations remain controlled, maintain at 50 mg nightly. Do not discontinue unless psychosis has fully resolved after removing anticholinergic triggers. Reason: While quetiapine is an acceptable antipsychotic for Parkinson’s disease psychosis, it contributes to fall risk and cognitive impairment. Do not stop abruptly. Reduce to the lowest effective dose that controls hallucinations."
     },
     "donepezil": {
      "short": "Continue; monitor sodium and urinary symptoms.",
@@ -324,7 +335,8 @@ window.SAMPLES = [
       }
      ],
      "level": "high",
-     "taper": false
+     "taper": false,
+     "daily": 25.0
     },
     {
      "drug": "quetiapine",
@@ -357,7 +369,8 @@ window.SAMPLES = [
       }
      ],
      "level": "high",
-     "taper": true
+     "taper": true,
+     "daily": 200.0
     },
     {
      "drug": "temazepam",
@@ -390,7 +403,8 @@ window.SAMPLES = [
       }
      ],
      "level": "high",
-     "taper": true
+     "taper": true,
+     "daily": 20.0
     },
     {
      "drug": "donepezil",
@@ -398,7 +412,8 @@ window.SAMPLES = [
      "dose": "10 mg",
      "flags": [],
      "level": "none",
-     "taper": false
+     "taper": false,
+     "daily": 10.0
     }
    ],
    "general": [],
@@ -413,6 +428,11 @@ window.SAMPLES = [
   "check": {
    "answer": "**Patient Summary**\n88-year-old male with Alzheimer's disease presenting with severe sedation and gait ataxia. Current regimen includes quetiapine 200 mg, temazepam 20 mg, diphenhydramine 25 mg, and donepezil 10 mg. The clinical picture suggests significant CNS depression and anticholinergic burden contributing to falls and cognitive decline.\n\n**Problems Found**\n\n| Medication | Problem | Recommendation |\n| :--- | :--- | :--- |\n| Diphenhydramine | High anticholinergic burden; worsens cognition; increases fall risk. | Discontinue immediately. |\n| Quetiapine | Antipsychotic without psychotic disorder indication; increases mortality/stroke risk in dementia; worsens cognition; increases fall risk. | Taper and discontinue. |\n| Temazepam | Benzodiazepine; increases risk of cognitive impairment, delirium, falls, and fractures. | Taper and discontinue after quetiapine. |\n| Donepezil | Cholinesterase inhibitor; potential bradycardia/syncope risk. | Continue; monitor heart rate. |\n\n**Prioritized Plan**\nThe patient is on two CNS-active medications requiring tapering (quetiapine and temazepam). To minimize withdrawal and instability, taper ONE agent at a time. Quetiapine is prioritized first due to its strong association with increased mortality and stroke risk in dementia patients.\n\n1. **Diphenhydramine:** Stop immediately. No taper required. This first-generation antihistamine is highly anticholinergic and directly opposes the mechanism of donepezil while worsening cognition and increasing fall risk.\n2. **Quetiapine:** Taper and discontinue.\n   * Schedule: Reduce to 100 mg nightly x 7 days, then 50 mg nightly x 7 days, then stop.\n   * Rationale: Reduces mortality and stroke risk in dementia; addresses severe sedation and ataxia.\n3. **Temazepam:** Taper and discontinue only after quetiapine is fully discontinued and the patient is stable.\n   * Schedule: Reduce to 10 mg nightly x 7 days, then 5 mg nightly x 7 days, then stop.\n   * Substitution: Implement non-pharmacologic sleep hygiene measures (fixed wake times, limit daytime napping, reduce evening noise/light). Avoid substituting with other sedatives.\n4. **Donepezil:** Continue 10 mg daily. Monitor for bradycardia or syncope, especially during the tapering period when sedation may fluctuate.\n\n**Monitoring**\n* **Renal Function:** No creatinine, eGFR, or CrCl provided. Recommend checking renal function to ensure appropriate dosing of all medications.\n* **Cognition & Behavior:** Monitor for improvement in alertness and reduction in agitation following the removal of anticholinergic and sedative burdens.\n* **Falls:** Track fall incidence weekly during the tapering process.\n* **Vitals:** Monitor heart rate regularly due to donepezil use and potential orthostasis from sedative withdrawal.\n* **Withdrawal:** Watch for rebound insomnia, anxiety, or tremors during the temazepam taper. If severe, hold at the current dose until stable before further reduction.",
    "extra": [],
+   "tapers": {
+    "temazepam": [
+     "Some cuts are bigger than 25% in 2 weeks, the 2025 joint guideline's limit for people who take a benzodiazepine regularly. Consider a slower taper."
+    ]
+   },
    "corrected": [],
    "review": [],
    "suggestions": {
@@ -422,11 +442,11 @@ window.SAMPLES = [
     },
     "quetiapine": {
      "short": "Taper and discontinue.",
-     "full": "Taper and discontinue. Schedule: Reduce to 100 mg nightly x 7 days, then 50 mg nightly x 7 days, then stop. Rationale: Reduces mortality and stroke risk in dementia; addresses severe sedation and ataxia."
+     "full": "Taper and discontinue. Schedule: Reduce to 100 mg nightly x 7 days, then 50 mg nightly x 7 days, then stop. Rationale: Reduces mortality and stroke risk in dementia; addresses severe sedation and ataxia. Reason: Taper and discontinue."
     },
     "temazepam": {
      "short": "Taper and discontinue after quetiapine.",
-     "full": "Taper and discontinue only after quetiapine is fully discontinued and the patient is stable. Schedule: Reduce to 10 mg nightly x 7 days, then 5 mg nightly x 7 days, then stop. Substitution: Implement non-pharmacologic sleep hygiene measures (fixed wake times, limit daytime napping, reduce evening noise/light). Avoid substituting with other sedatives."
+     "full": "Taper and discontinue after quetiapine. Schedule: Reduce to 10 mg nightly x 7 days, then 5 mg nightly x 7 days, then stop. Substitution: Implement non-pharmacologic sleep hygiene measures (fixed wake times, limit daytime napping, reduce evening noise/light). Avoid substituting with other sedatives. Reason: Taper and discontinue only after quetiapine is fully discontinued and the patient is stable."
     },
     "donepezil": {
      "short": "Continue; monitor heart rate.",

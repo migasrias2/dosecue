@@ -23,8 +23,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <style>
 .app{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
 aside{padding:24px clamp(16px,2.2vw,28px) 6px;display:flex;flex-direction:column;gap:20px}
-.brand{font-size:21px;font-weight:600;letter-spacing:-.045em}
-#tabs{display:flex;gap:22px}#tabs button{background:none;box-shadow:none;padding:0;border-radius:6px;font-size:32px;line-height:1.1;letter-spacing:-.045em;color:#6b6b6b}#tabs [aria-pressed=true]{color:var(--ink)}
+.brand{align-self:flex-start;font-size:21px;font-weight:600;letter-spacing:-.045em;color:inherit;text-decoration:none;border-radius:6px;transition:opacity .2s var(--ease)}.brand:hover{opacity:.65}
+#tabs{display:flex;gap:22px}#tabs button{position:relative;background:none;box-shadow:none;padding:0 0 6px;border-radius:6px;font-size:32px;line-height:1.1;letter-spacing:-.045em;color:#6b6b6b;transition:color .22s var(--ease)}#tabs button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.5px;border-radius:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.22,1,.36,1)}#tabs [aria-pressed=true]{color:var(--ink)}#tabs [aria-pressed=true]::after{transform:scaleX(1)}
 #cases{position:relative;isolation:isolate;display:grid;gap:2px;background:var(--row);border-radius:34px;padding:6px}.case{display:flex}
 .case-ind{position:absolute;top:0;left:0;z-index:0;border-radius:28px;background:#fff;box-shadow:0 1px 2px #00000008,0 6px 16px -10px #00000024;pointer-events:none;opacity:0;transition:transform .38s cubic-bezier(.22,1,.36,1),width .38s cubic-bezier(.22,1,.36,1),height .38s cubic-bezier(.22,1,.36,1),opacity .25s var(--ease)}
 .case-ind.show{opacity:1}
@@ -36,7 +36,7 @@ aside{padding:24px clamp(16px,2.2vw,28px) 6px;display:flex;flex-direction:column
 .aside-in #tabs,.aside-in .pad{animation:panelIn .4s cubic-bezier(.22,1,.36,1) both}.aside-in .pad{animation-delay:.06s}
 @keyframes resetIn{from{opacity:0;transform:scale(.82) rotate(-25deg)}}
 @keyframes panelIn{from{opacity:0;transform:translateY(10px)}}
-@media(hover:hover){.case:not(.on)>button:hover{background:#ffffff8c;box-shadow:none;transform:none}.case.on>button:hover{box-shadow:none;transform:none}.case>button:hover>svg{transform:scale(1.14)}#tabs button:hover{color:var(--ink)}}
+@media(hover:hover){.case:not(.on)>button:hover{background:#ffffff8c;box-shadow:none;transform:none}.case.on>button:hover{box-shadow:none;transform:none}.case>button:hover>svg{transform:scale(1.14)}#tabs button:hover{color:var(--ink)}#tabs button:hover::after{transform:scaleX(1)}}
 .pad{background:var(--row);border-radius:34px;padding:20px;display:flex;flex-direction:column;gap:12px}.pad label{font-size:20px;letter-spacing:-.03em}
 .pad textarea{width:100%;height:190px;resize:vertical;border:0;border-radius:20px;padding:14px 16px;background:var(--card);line-height:1.5}
 .foot{display:flex;align-items:center;justify-content:space-between;gap:14px}#run{flex:none;font-weight:500;white-space:nowrap;padding:8px 22px}
@@ -46,7 +46,7 @@ main{padding:24px clamp(16px,2.2vw,32px) 56px}
 </style>
 <div class="app">
 <aside>
-<div class="brand">gerirx</div>
+<a class="brand" href="landing.html" aria-label="GeriRx home">gerirx</a>
 <div id="tabs" role="group" aria-label="View"><button data-v="review">Review</button><button data-v="note">Note</button></div>
 <div id="cases" role="group" aria-label="Cases"></div>
 <div class="pad"><label for="note">Case note</label>
@@ -156,7 +156,7 @@ main{padding:24px clamp(16px,2.2vw,32px) 56px}
 #one .top,#one .why{padding-right:200px}#one h3{font-size:clamp(32px,3.4vw,46px);line-height:1.04;letter-spacing:-.05em}#one h3 span{color:var(--soft)}.sub{margin-top:6px;color:var(--soft)}
 .risk{background:none!important;font-weight:500;margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px}.risk::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--o)}.risk em{font-style:normal;font-weight:400;color:var(--ink)}
 .why{display:grid;gap:8px;max-width:calc(70ch + 200px)}.why ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.why summary{cursor:pointer;color:var(--soft);font-size:14px;padding:6px 0;width:fit-content;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#b5b5b5}
-.says{max-width:70ch}.says strong{display:block;font-size:clamp(23px,2.1vw,29px);font-weight:400;line-height:1.18;letter-spacing:-.038em;margin-top:5px;text-wrap:balance}.says .full{margin-top:10px}
+.says{max-width:70ch}.says strong{display:block;font-size:clamp(23px,2.1vw,29px);font-weight:400;line-height:1.18;letter-spacing:-.038em;margin-top:5px;text-wrap:balance}.says .full{margin-top:10px}.warn{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}.warn li{display:grid;grid-template-columns:20px 1fr;gap:10px}.warn svg{width:20px;height:20px;margin-top:2px;color:#8f4300}
 .pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:auto;user-select:none;-webkit-user-select:none}.pick button{min-height:52px;border-radius:28px;padding:8px 22px;background:var(--row)}.pick .lime{background:var(--lime);font-weight:500;padding-inline:30px;display:inline-flex;align-items:center;gap:10px}.pick .txt{background:none;min-height:44px;padding:8px 14px;font-size:15px;color:var(--soft)}.pick p{display:inline-flex;align-items:center;gap:9px;margin-right:4px}.pick p svg{width:26px;height:26px;padding:5px;border-radius:50%;background:var(--ink);color:#fff;stroke-width:2.2}
 #next svg{transition:transform .4s var(--ease)}@media(hover:hover){#next:hover svg{transform:translateX(5px)}}#own{width:100%;max-width:70ch;padding:14px 18px;border:0;border-radius:22px;background:var(--row);line-height:1.5;margin-top:-8px}
 @media(max-width:860px){.lh{padding-inline:12px}#meds{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -8px;padding:4px 8px 8px}.med{flex:0 0 218px;scroll-snap-align:center;background:var(--card)}#one{min-height:0}#one .top{padding-right:128px;min-height:168px}#one .why{padding-right:0}.pic{width:124px}.pic .caps{--w:84px;height:92px}.pic .caps::before{width:130px;height:52px;left:calc(50% - 56px)}.pic .thumb{width:112px;height:100px;border-radius:24px}}
@@ -230,6 +230,7 @@ const shot=x=>photo(x)?`<div class="pic"><button class="thumb" data-p="zoom" ari
 const why=x=>{if(!x.flags.length)return'<p>No Beers or kidney rule matched. That is not the same as safe.</p>';const main=x.flags.filter((f,i)=>!x.low?.[i]),rest=main.length?x.flags.filter((f,i)=>x.low?.[i]):[],li=a=>`<ul>${a.map(f=>`<li>${tidy(f)}</li>`).join('')}</ul>`;
  return li(main.length?main:x.flags)+(rest.length?`<details><summary>${rest.length===1?'One more note':rest.length+' more notes'}</summary>${li(rest)}</details>`:'')};
 // the next thing still to decide, looking forward first
+const warned=x=>x.med&&st.check?.tapers?.[x.key]||[];
 const following=()=>{const it=items(),a=it.map((x,n)=>n);return[...a.slice(st.sel+1),...a.slice(0,st.sel)].find(n=>!done(it[n]))??-1};
 function one(){const it=items(),x=it[st.sel];if(!x){$('one').innerHTML='';return note()}const d=st.dec[x.key],b=(k,t,c='')=>`<button class="${c}" data-k="${k}">${t}</button>`,rest=x.full&&x.short&&x.full!==x.short?(x.full.startsWith(x.short)?x.full.slice(x.short.length).trim():x.full):'',nx=following(),waiting=st.wait&&!x.short;
  document.querySelectorAll('#meds .med').forEach((e,n)=>e.setAttribute('aria-pressed',n===st.sel));
@@ -237,10 +238,10 @@ function one(){const it=items(),x=it[st.sel];if(!x){$('one').innerHTML='';return
  $('one').innerHTML=`<div class="top"><div><h3>${esc(x.name)} <span>${esc(x.dose||'')}</span></h3>${x.sub?`<p class="sub">${esc(x.sub)}</p>`:''}<p class="risk ${x.level}">${LEVEL[x.level]}${x.taper?'<em>Taper, never stop suddenly</em>':''}</p></div>${shot(x)}</div>
  <div class="why"><span class="small">${x.med?'What the rules found':'Where this comes from'}</span>${why(x)}</div>
  ${waiting?`<div class="says"><span class="small">GeriRx is writing the draft. <span id="waitsec">${Math.round((Date.now()-st.wait)/1000)} s</span></span><div class="wait" aria-hidden="true"><i></i><i></i><i></i></div><p class="small">Usually about a minute. You can decide once the rules have checked it.</p></div>`
- :`<div class="says"><span class="small">${x.short?'The draft suggests':x.med?'No draft for this one':'Suggestion'}</span><strong>${tidy(x.short||(x.med?'Write your own plan':'Add this to your note?'))}</strong>${rest?`<p class="full">${tidy(rest)}</p>`:''}</div>
+ :`<div class="says"><span class="small">${x.short?'The draft suggests':x.med?(st.check?'No separate line in the draft':'No draft for this one'):'Suggestion'}</span><strong>${tidy(x.short||(x.med?(st.check?'Read the full draft below, then write your plan':'Write your own plan'):'Add this to your note?'))}</strong>${rest?`<p class="full">${tidy(rest)}</p>`:''}${warned(x).length?`<ul class="warn" aria-label="Check this schedule">${warned(x).map(w=>`<li>${svg('alert')}<span>${esc(w)}</span></li>`).join('')}</ul>`:''}</div>
  ${d&&(d.k==='change'||(d.k==='reject'&&x.med))?`<textarea id="own" rows="${d.k==='change'?3:1}" aria-label="${d.k==='change'?'Your plan':'Reason'} for ${esc(x.name)}" placeholder="${d.k==='change'?'Your plan':'Reason (optional)'}">${esc(d.t||'')}</textarea>`:''}
  <div class="pick" role="group" aria-label="Decision for ${esc(x.name)}">${d?`<p>${svg('ok')}${{accept:x.med?'Accepted':'Added to note',change:'Your plan',reject:x.med?'Keeping as is':'Left out'}[d.k]}</p><button id="next" class="lime" data-go="${nx<0?'note':nx}">${nx<0?'Open the note':'Next: '+esc(it[nx].name)}${svg('right')}</button>${b('undo','Undo','txt')}`
-  :`${x.full?b('accept',x.med?'Accept':'Add to note','lime'):''}${b('change',x.full?'Change':'Write plan',x.full?'':'lime')}${b('reject',x.med?'Keep as is':'Leave out')}`}</div>`}`;note()}
+  :`${x.full?b('accept',x.med?'Accept':'Add to note',warned(x).length?'':'lime'):''}${b('change',x.full?'Change':'Write plan',x.full&&!warned(x).length?'':'lime')}${b('reject',x.med?'Keep as is':'Leave out')}`}</div>`}`;note()}
 
 // numbers count up once when a case opens. The final value is what is in the page; screen readers and reduced motion only get that.
 var calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -287,7 +288,7 @@ function draw(){const f=st.facts,p=f.patient,k=f.kidney,c=st.check,has=f.meds.le
  const kv=k.egfr??k.crcl,at=Math.min(24,Math.round((kv||0)/5));
  $('kidney').className='glow '+(kv==null?'g-none':kv>=60?'g-good':kv>=30?'g-mid':'g-risk');
  $('kidney').innerHTML=`<p>Kidney function</p><div><span class="dot">${kv==null?'--':Math.round(kv)}</span><p>${kv==null?'Not in the note':k.egfr!=null?`eGFR, stage ${esc(k.stage)}${k.calculated?', calculated':''}`:'CrCl, mL/min'}</p></div><div class="ticks" aria-hidden="true">${Array.from({length:25},(_,i)=>`<i style="--n:${i}" class="${kv!=null&&i===at?'on':''}"></i>`).join('')}</div>`;
- const look=[...(f.missing.length?['Missing from the note: '+f.missing.join(', ')+'.']:[]),...(f.stopped||[]).map(x=>x.listed?`The note says ${x.drug} was stopped, but it is also on the list. Confirm which is right.`:`The note says ${x.drug} was stopped, so it was not reviewed. Confirm it is off the list.`),...(c?.review||[])],li=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ const look=[...(f.missing.length?['Missing from the note: '+f.missing.join(', ')+'.']:[]),...(f.stopped||[]).map(x=>x.listed?`The note says ${x.drug} was stopped, but it is also on the list. Confirm which is right.`:`The note says ${x.drug} was stopped, so it was not reviewed. Confirm it is off the list.`),...(c?.review||[]).map(cap),...Object.keys(c?.tapers||{}).map(d=>`Check the taper schedule for ${d}.`)],li=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
  $('checks').innerHTML=(look.length?`<div><span class="dot">${look.length}</span><span class="pill lime">Check first</span></div><h2>Before you accept anything</h2>${li(look)}`:`<div><span class="pill">Checked</span></div><h2>${c?'No problems found in this draft':'Nothing missing from the note'}</h2>`)+(c?.corrected.length?`<b>Corrected automatically</b>${li(c.corrected)}`:'')+(f.read_as.length?`<p class="small" style="margin-top:auto">Spelling read as: ${esc(f.read_as.map(r=>`${r.from} → ${r.to}`).join(', '))}</p>`:'');
  $('cascade').hidden=!f.cascades.length;$('casc').innerHTML=f.cascades.map(x=>`<p>${esc(cap(x.text.replace(/->/g,'→')))}. Check which started first: ${esc(x.drugs.join(' or '))}.</p>`).join('');
  $('draft').hidden=!has;$('dnote').textContent=c?(st.saved?'Saved answer from GeriRx Run 5 (Qwen3.5-4B) to this made-up case.':'Written just now by GeriRx Run 5 (Qwen3.5-4B) on your server.'):st.wait?'The draft is being written.':'The model is not connected here, so there is no draft for this case. The flags are live.';

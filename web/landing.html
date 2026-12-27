@@ -229,7 +229,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;p
 <div class="top rv"><h2>What we measured</h2><p class="lead">We gave GeriRx 50 messy, made-up case notes and graded every answer automatically.</p></div>
 <div id="nums" class="rv">
 <div class="glow g1"><p>Errors found</p><span class="dot" data-from="15" data-to="0">0</span><p>The same model without our rules or training made 15</p></div>
-<div class="glow g2"><p>Tapers given</p><span class="dot" data-to="41">41</span><p>of 42 drugs that shouldn't be stopped at once</p></div>
+<div class="glow g2"><p>Tapers given</p><span class="dot" data-to="41">41</span><p>of 42 drugs that shouldn't be stopped at once. Some were too fast</p></div>
 <div class="glow g3"><p>Percent shorter notes</p><span class="dot" data-to="52">52</span><p>than the untrained model writes with the same rules</p></div>
 </div>
 <p class="small" style="margin-top:18px;max-width:86ch">Zero errors found doesn't mean zero errors. The grader uses the same rules as GeriRx, so it can't see mistakes outside them, and no pharmacist has reviewed the answers yet.</p>
@@ -240,7 +240,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;p
 <ul>
 <li class="rv"><h3>It can't replace the pharmacist</h3><p>The finished note can't be copied until a person has decided on every line.</p></li>
 <li class="rv"><h3>It isn't ready for real patients</h3><p>Every case in the demo is made up, and no pharmacist has reviewed the test answers yet.</p></li>
-<li class="rv"><h3>It can still be wrong</h3><p>In testing, some tapers were too fast and one draft assumed a weight nobody had written down. The rules cover only part of the Beers Criteria and still need checking against the published tables. "No flag found" doesn't mean safe.</p></li>
+<li class="rv"><h3>It can still be wrong</h3><p>In testing, 16 of the 17 benzodiazepine tapers we could check were faster than the 2025 guideline allows. GeriRx now warns about these, but the model still writes them. The rules cover only part of the Beers Criteria and still need checking against the published tables. "No flag found" doesn't mean safe.</p></li>
 </ul></section>
 
 <section class="b wrap" id="questions" style="padding-top:0">
