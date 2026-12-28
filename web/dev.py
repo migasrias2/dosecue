@@ -17,7 +17,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?")[0]
-        if path == "/__version": return self.send(str(newest(WEB, ["*.html", "*.js", "*.json"])).encode(), "text/plain")
+        if path == "/__version": return self.send(str(newest(WEB, ["*.html", "*.css", "*.js", "*.json"])).encode(), "text/plain")
         if path == "/": path = "/index.html"
         if path in ("/index.html", "/app.html", "/login.html"): return self.send((WEB / path[1:]).read_bytes() + RELOAD, "text/html; charset=utf-8")
         super().do_GET()

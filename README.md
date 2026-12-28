@@ -16,7 +16,7 @@ Reviewing a long medication list is hard to practise. Real charts are messy, and
 1. **First priority.** Read the note and say what you would deal with first.
 2. **Reflection.** A few questions to make you look again. Nothing is marked right or wrong.
 3. **Medications.** One drug at a time: how risky is it, what would you do, and why?
-4. **Compare.** Your answers appear beside the rules and the drafted plan. Keep yours or change it, then copy a practice note.
+4. **Compare.** Your answers appear beside the rules, and the drafted plan if the case has one. Keep yours or change it, then copy a practice note.
 
 There is no score. Neither the rules nor the draft is a verified answer, and finding the draft's mistakes is part of the practice.
 
@@ -31,7 +31,9 @@ python3 web/dev.py
 
 This opens the landing page at `localhost:5173`. The app is at `/app.html`.
 
-The three built-in cases come with saved drafts. You can also paste a case you made up under **New patient**. The rules check it in your browser, so the note isn't sent anywhere, but it won't get a draft. That step needs an internet connection the first time, to download the software that runs the rules.
+There are 100 made-up cases, sorted by topic. All of them have the safety rules, and three also have a saved model draft. The other 97 were written with an AI assistant and checked by the rules engine, not by a clinician. They live in `web/samples/library.txt`.
+
+You can also paste a case you made up under **New patient**. The rules check it in your browser, so the note isn't sent anywhere, but it won't get a draft. That step needs an internet connection the first time, to download the software that runs the rules.
 
 <details>
 <summary>Live drafts from the model</summary>
@@ -91,14 +93,15 @@ The first row was run on 7 December on the raw notes. The other two were run on 
 - "No flag found" doesn't mean safe.
 - Some tapers are too fast. The app warns about the ones it can read, which isn't all of them.
 - The model can state something the note never said, such as a weight. The app tries to catch this.
-- Progress stays in the browser tab and is lost when you reload.
+- Without an account, progress stays in the browser tab and is gone when you close it. Signed in, answers on the practice cases are saved to your account. Patients you add always stay in the tab.
 - Never paste anything from a real chart.
 
 ## What's here
 
 | Folder | What it holds |
 |---|---|
-| `web/` | Landing page (`index.html`), app (`app.html`), start page (`login.html`) and local servers |
+| `web/` | Landing page (`index.html`), app (`app.html`), its frame and pages (`shell.css`, `sidebar.js`, `home.js`), saving to an account (`sync.js`), guided tutorial (`tutorial.js`), account page (`login.html`, `login.js`, `auth.js`), profile and settings (`profile.js`) and local servers |
+| `supabase/migrations/` | The two database tables, `profiles` and `case_progress`, with rules that limit each person to their own rows |
 | `dosecue/` | Rules engine, note reader, draft checker and dataset tools |
 | `benchmark/` | The 50 cases, answer key, grader and results |
 | `training/` | Settings and writing guideline used for Run 5 |
@@ -107,9 +110,9 @@ The first row was run on 7 December on the raw notes. The other two were run on 
 
 ## Deploy
 
-The site is plain files in `web/`, with no build step and no keys. On Vercel, import the repo and press Deploy: `vercel.json` has the settings. Any other static host works too if you point it at `web/`.
+The site is plain files in `web/`, with no build step and no secret keys. Accounts use Supabase Auth: the project address and its public key are in `web/auth.js`, and the demo works without an account. On Vercel, import the repo and press Deploy: `vercel.json` has the settings. Any other static host works too if you point it at `web/`.
 
-If you change the rules, run `python web/build.py` first (it needs `pyyaml`) so the browser gets the new version.
+If you change the rules or the cases, run `python web/build.py` first (it needs `pyyaml`) so the browser gets the new version.
 
 ## Licence
 

@@ -20,46 +20,32 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .round{flex:none;width:48px;height:48px;padding:0;border-radius:50%;display:grid;place-items:center}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-<style>
-.app{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
-aside{padding:24px clamp(16px,2.2vw,28px) 6px;display:flex;flex-direction:column;gap:20px}
-.brand{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;line-height:1.5;font-size:21px;font-weight:600;letter-spacing:-.045em;color:inherit;text-decoration:none;border-radius:6px;transition:opacity .2s var(--ease)}.brand:hover{opacity:.65}.brand svg.logo{width:22px;height:22px;fill:currentColor;stroke:none;flex:none}
-#tabs{display:flex;gap:16px;flex-wrap:wrap}#tabs button{position:relative;background:none;box-shadow:none;padding:0 0 6px;border-radius:6px;font-size:clamp(22px,2vw,26px);line-height:1.1;letter-spacing:-.042em;color:#6b6b6b;transition:color .22s var(--ease)}#tabs button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.5px;border-radius:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.22,1,.36,1)}#tabs [aria-pressed=true]{color:var(--ink)}#tabs [aria-pressed=true]::after{transform:scaleX(1)}
-#cases{position:relative;isolation:isolate;display:grid;gap:2px;background:var(--row);border-radius:34px;padding:6px}.case{display:flex}
-.case-ind{position:absolute;top:0;left:0;z-index:0;border-radius:28px;background:#fff;box-shadow:0 1px 2px #00000008,0 6px 16px -10px #00000024;pointer-events:none;opacity:0;transition:transform .38s cubic-bezier(.22,1,.36,1),width .38s cubic-bezier(.22,1,.36,1),height .38s cubic-bezier(.22,1,.36,1),opacity .25s var(--ease)}
-.case-ind.show{opacity:1}
-.case>button{position:relative;z-index:1;flex:1;display:flex;align-items:center;gap:10px;background:transparent;min-height:58px;border-radius:28px;padding:7px 8px 7px 16px;text-align:left;line-height:1.25;box-shadow:none;text-shadow:none;transition:background-color .22s var(--ease),color .22s var(--ease)}
-.case i{flex:none;font-style:normal;margin-left:auto;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;background:var(--card);border-radius:21px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;transition:background-color .3s var(--ease),color .3s var(--ease)}
-.case i svg{width:15px;height:15px;color:var(--red);transition:none}
-.case i.drill-b{color:var(--soft);font-size:13px;padding:0 11px;background:var(--card)}.case i.drill-b::before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid #8f8f8f;flex:none}
-.case.on i{background:var(--lime);color:var(--ink)}.case.on i svg{color:var(--ink)}.case.on i.drill-b{background:var(--lime);color:var(--ink)}.case.on i.drill-b::before{border-color:var(--ink);background:var(--ink)}
-.case>button>svg{transition:transform .5s var(--ease)}.case>button:active{transform:none;box-shadow:none}#tabs button{box-shadow:none!important;transform:none!important;background:none!important;text-shadow:none!important}
-.aside-in #tabs,.aside-in .pad{animation:panelIn .4s cubic-bezier(.22,1,.36,1) both}.aside-in .pad{animation-delay:.06s}
-@keyframes resetIn{from{opacity:0;transform:scale(.82) rotate(-25deg)}}
-@keyframes panelIn{from{opacity:0;transform:translateY(10px)}}
-@media(hover:hover){.case:not(.on)>button:hover{background:#ffffff8c;box-shadow:none;transform:none}.case.on>button:hover{background:transparent;box-shadow:none;transform:none}.case>button:hover>svg{transform:scale(1.14)}#tabs button:hover{color:var(--ink)}#tabs button:hover::after{transform:scaleX(1)}}
-.pad{background:var(--row);border-radius:34px;padding:20px;display:flex;flex-direction:column;gap:12px}.pad label{font-size:20px;letter-spacing:-.03em}
-.pad textarea{width:100%;height:190px;resize:vertical;border:0;border-radius:20px;padding:14px 16px;background:var(--card);line-height:1.5}
-.foot{display:flex;align-items:center;justify-content:space-between;gap:14px}#run{flex:none;font-weight:500;white-space:nowrap;padding:8px 22px}
-main{padding:24px clamp(16px,2.2vw,32px) 56px}
-@media(min-width:640px) and (max-width:1079px){#cases{grid-template-columns:repeat(2,minmax(0,1fr))}.pad textarea{height:150px}}
-@media(min-width:1080px){.app{grid-template-columns:350px minmax(0,1fr)}aside{position:sticky;top:0;height:100vh;min-height:680px;padding-bottom:24px;padding-right:8px}.pad{flex:1}.pad textarea{flex:1;resize:none}main{padding-top:58px}}
-</style>
+</style><link rel="stylesheet" href="shell.css">
+</head><body>
+<button type="button" class="skip" id="skip">Skip to content</button>
 <div class="app">
 <aside>
-<a class="brand" href="index.html" aria-label="DoseCue home"><svg class="logo" width="22" height="22" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><g transform="rotate(-28 32 32)"><path d="M28 8C14 9 3 16 3 25s11 16 25 17ZM36 8c14 1 25 8 25 17S50 41 36 42ZM3 38c13 14 45 14 58 0v3c0 10-13 17-29 17S3 51 3 41Z"/></g></svg><span>dosecue</span></a>
-<div id="tabs" role="group" aria-label="View"><button data-v="practice">Practice</button><button data-v="review">Dashboard</button><button data-v="note">Note</button></div>
-<div id="cases" role="group" aria-label="Cases"></div>
-<div class="pad"><label for="note">Case note</label>
-<textarea id="note" spellcheck="false" placeholder="Paste the note as written: age, conditions, medications, labs. Remove names and record numbers."></textarea>
-<div class="foot"><p id="status" class="small" role="status"></p><button id="run" class="lime">Check</button></div></div>
+<div class="side-top"><a class="brand" href="index.html" aria-label="DoseCue website"><svg class="logo" width="22" height="22" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><g transform="rotate(-28 32 32)"><path d="M28 8C14 9 3 16 3 25s11 16 25 17ZM36 8c14 1 25 8 25 17S50 41 36 42ZM3 38c13 14 45 14 58 0v3c0 10-13 17-29 17S3 51 3 41Z"/></g></svg><span>dosecue</span></a><button type="button" id="side-toggle" aria-controls="nav" aria-expanded="true" aria-label="Collapse sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a2.500 2.500 0 0 1 2.500 2.500v11A2.500 2.500 0 0 1 18 20H6a2.500 2.500 0 0 1-2.500-2.500v-11A2.500 2.500 0 0 1 6 4zM9.500 4v16"/></svg></button></div>
+<nav id="nav" aria-label="Main">
+<a href="#home" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a>
+<a href="#cases" data-nav="cases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Cases</span></a>
+<a href="#new" data-nav="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New patient</span></a>
+<div id="here" hidden></div>
+<button type="button" id="tour-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.500 9.500a2.500 2.500 0 1 1 3.600 2.200c-.8.400-1.100.900-1.100 1.800M12 16.500h.01"/></svg><span>Tutorial</span></button>
+</nav>
+<span id="who"></span>
 </aside>
-<main>
+<script src="sidebar.js"></script>
+<main id="main" tabindex="-1">
+<section id="home" hidden aria-label="Home"></section>
+<section id="catalog" hidden aria-label="Cases"></section>
+<section id="profile" hidden aria-label="Profile and settings"></section>
+<div id="casebar" hidden><div class="crumb"><a href="#cases">Cases</a><span aria-hidden="true">/</span><span id="crumb"></span></div>
+<div id="tabs" role="group" aria-label="View of this case"><button data-v="practice">Practice</button><button data-v="review">Dashboard</button><button data-v="note">Note</button></div></div>
 <style>
 /* New patient: one box on a lime arch. Lime is the action colour, so no risk colour appears here. */
 #add{display:none;position:relative;isolation:isolate;overflow:hidden;border-radius:46px;min-height:calc(100vh - 36px);padding:72px clamp(16px,4vw,48px) 40px;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#ececea}
-.adding #add{display:flex;animation:archIn .48s cubic-bezier(.22,1,.36,1) both}.adding main{padding:18px 18px 18px 8px}.adding main>:not(#add):not(style),.adding #tabs,.adding .pad{display:none!important}
+.adding #add{display:flex;animation:archIn .48s cubic-bezier(.22,1,.36,1) both}.adding main{padding:18px 18px 18px 8px}
 @keyframes archIn{from{opacity:0;transform:translateY(16px) scale(.988)}}
 #add::before{content:"";position:absolute;inset:-12% -14% -6%;z-index:-2;background:radial-gradient(ellipse 62% 88% at 50% 0,#f4f4f1 42%,#f1f4cd 57%,#ebfa5c 70%,#dff500 82%,#c6dd00 97%,#a3b800 114%);filter:blur(22px);animation:breathe 14s ease-in-out infinite alternate}@keyframes breathe{to{transform:scale(1.07) translateY(-2.5%)}}
 #add canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
@@ -76,7 +62,7 @@ main{padding:24px clamp(16px,2.2vw,32px) 56px}
 #add .fine{margin-top:26px;font-size:14px;color:#33400a;background:#ffffffa6;border-radius:18px;padding:7px 16px}
 .adding #add>*{animation:up .62s cubic-bezier(.22,1,.36,1) backwards}.adding #add>h2{animation-delay:.07s}.adding #add>p{animation-delay:.12s}.adding #add>.ask{animation:askIn .66s cubic-bezier(.22,1,.36,1) .16s backwards}.adding #add>#tries{animation-delay:.25s}.adding #add>.fine{animation-delay:.31s}.adding #add>canvas{animation:none}.adding #add>#close{animation:resetIn .4s cubic-bezier(.22,1,.36,1) .12s backwards}
 @keyframes askIn{from{opacity:0;transform:translateY(20px) scale(.97)}}
-@media(max-width:1079px){.adding aside{padding-bottom:12px}.adding #cases{display:none}.adding main{padding:0 12px 12px}#add{min-height:calc(100svh - 84px);border-radius:38px;padding-inline:12px}}
+@media(max-width:1079px){.adding aside{padding-bottom:12px}.adding main{padding:0 12px 96px}#add{min-height:calc(100svh - 170px);border-radius:38px;padding-inline:12px}}
 @media(max-width:560px){.askfoot{flex-wrap:wrap}#found{order:-1;flex:1 0 100%;padding:4px 20px 8px}#send{margin-left:auto}}
 </style>
 <section id="add" aria-labelledby="addh">
@@ -94,21 +80,24 @@ main{padding:24px clamp(16px,2.2vw,32px) 56px}
 </section>
 <style>
 /* practice drill: calm, minimalist sequential experience (no Duolingo gimmicks, no scores) */
-body.drilling .pad{display:none!important}
-#practice{display:grid;gap:20px;width:100%;max-width:860px;align-content:start}
-#practice.enter>*{animation:cardIn .42s cubic-bezier(.22,1,.36,1) backwards}
-#practice.enter>:nth-child(2){animation-delay:.04s}#practice.enter>:nth-child(3){animation-delay:.08s}#practice.enter>:nth-child(4){animation-delay:.12s}
-.p-head{display:grid;gap:12px}
+/* the drill is a wizard: joined steps on top, one centred card, Back and Continue always in its foot */
+#practice{display:grid;gap:24px;width:100%;max-width:760px;margin-inline:auto;align-content:start}#practice[data-stage="3"]{max-width:980px}
+#practice.enter>:not(.p-steps){animation:cardIn .42s cubic-bezier(.22,1,.36,1) backwards}
+#practice button:has(>svg){display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.p-steps{display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:620px;margin:0 auto;padding:0;list-style:none;font-size:14px;color:var(--soft)}
+.p-step{position:relative;text-align:center}.p-step>*{display:grid;justify-items:center;gap:8px;width:100%;min-height:0;padding:0;font-size:inherit;font-weight:400;color:inherit}.p-step button,.p-step button:hover{border-radius:12px;background:none;box-shadow:none;text-shadow:none;transform:none}.p-step button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.p-step b{position:relative;z-index:1;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;font-size:15px;font-weight:500}.p-step b svg{width:17px;height:17px;stroke-width:2.2}
+.p-step+.p-step::before,.p-step+.p-step::after{content:"";position:absolute;top:17px;right:calc(50% + 24px);width:calc(100% - 48px);height:2px;border-radius:2px;background:#c9c9c9}.p-step+.p-step::after{background:var(--ink);transform:scaleX(0);transform-origin:0 50%}
+.p-step.done::after,.p-step.on::after{transform:none!important}.enter .p-step.on::after{animation:stepLine .5s cubic-bezier(.22,1,.36,1) backwards}@keyframes stepLine{from{transform:scaleX(0)}}
+.p-step.on{color:var(--ink)}.p-step.on>*{font-weight:500}.p-step.on b{background:var(--ink);color:#fff}.p-step.done b{background:var(--lime);color:var(--ink)}
+.p-title{display:grid;gap:8px}.p-title h1{font-size:clamp(28px,3.2vw,38px);font-weight:500;line-height:1.1;letter-spacing:-.04em;text-wrap:balance}.p-title p{color:var(--soft)}
+.p-note{padding:20px 22px;border-radius:22px;background:var(--card)}
+.p-under{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 14px;font-size:14px;color:var(--soft)}.p-under button,.p-under button:hover{padding:0 4px;border-radius:8px;background:none;box-shadow:none;text-shadow:none;transform:none;font-size:14px;text-decoration:underline;text-underline-offset:4px}.p-under button:hover{color:var(--ink)}
 .p-top{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 24px}
 .p-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
 .p-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:9999px;font-size:13px;font-weight:500;background:#fff;color:var(--ink)}
 .p-pill.soft{background:var(--row);color:var(--soft);font-weight:400}
 .p-pill.lime{background:var(--lime);color:var(--ink)}
-.p-steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;color:var(--soft)}
-.p-step{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:9999px;background:var(--row);color:var(--soft)}
-.p-step b{font-weight:500;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;background:#fff;color:var(--soft)}.p-step b svg{width:11px;height:11px;stroke-width:2.5}
-.p-step.on{background:#fff;color:var(--ink);font-weight:500;box-shadow:0 1px 2px #0000000a}.p-step.on b{background:var(--ink);color:#fff}
-.p-step.done b{background:var(--lime);color:var(--ink)}
 .p-card{background:#fff;border-radius:36px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:16px}
 .p-card.soft{background:var(--card)}
 .p-card h2{font-size:clamp(22px,2.4vw,28px);font-weight:500;letter-spacing:-.035em;line-height:1.18}
@@ -136,7 +125,7 @@ body.drilling .pad{display:none!important}
 .p-dot:hover:not(:disabled){transform:none;box-shadow:0 0 0 1.5px #999}
 .p-dot[aria-current=step]:hover{box-shadow:0 0 0 2px var(--ink)}
 .p-grp{display:grid;gap:8px}.p-grp label,.p-grp .lbl{font-size:14.5px;font-weight:500;color:var(--ink)}
-.p-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:6px}
+.p-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;padding-top:20px;border-top:1px solid var(--row)}.p-foot .lime{min-height:50px;padding-inline:24px;font-weight:500}
 .p-bar{background:var(--card);border-radius:30px;padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .p-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 /* compare / feedback step */
@@ -161,7 +150,7 @@ body.drilling .pad{display:none!important}
 .dashbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-radius:24px;padding:10px 12px 10px 18px;font-size:14.5px;color:var(--soft)}
 .dashbar strong{color:var(--ink);font-weight:500}
 .dashbar button{min-height:38px;padding:6px 15px;font-size:14px}
-@media(max-width:560px){.p-card{border-radius:30px;padding:20px 18px}.p-foot .p-acts{width:100%;justify-content:space-between}}
+@media(max-width:560px){.p-card{border-radius:30px;padding:20px 18px}.p-steps{font-size:12.5px}.p-note{padding:16px 18px}.p-foot{gap:10px}.p-foot button{padding-inline:16px}}
 </style>
 <section id="practice" hidden aria-label="Practice drill"></section>
 <div id="review">
@@ -192,7 +181,10 @@ body.drilling .pad{display:none!important}
 @media(min-width:1280px){#hero{grid-template-columns:repeat(3,minmax(0,1fr))}.first{grid-column:auto;min-height:300px}}
 </style>
 <section class="head"><div class="dashbar" id="dashbar" hidden></div><div class="title-row"><h1 id="title"></h1><div id="stats"></div></div>
-<div id="hero"><div id="risk" class="glow"></div><div id="kidney" class="glow"></div><div class="first" id="checks"></div></div></section>
+<div id="hero"><div id="risk" class="glow"></div><div id="kidney" class="glow"></div><div class="first" id="checks"></div></div>
+<details class="pad" id="pad"><summary>Case note<span>Read or edit</span></summary><label class="small" for="note">Change the note, then check it again. Made-up patients only.</label>
+<textarea id="note" spellcheck="false" placeholder="Write a made-up note: age, conditions, medications, labs."></textarea>
+<div class="foot"><p id="status" class="small" role="status"></p><button id="run" class="lime">Check</button></div></details></section>
 <style>
 /* one panel: the list on the left, one decision on the right */
 .panel{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;background:var(--row);border-radius:42px;padding:8px}@media(min-width:861px){.panel{grid-template-columns:minmax(250px,320px) minmax(0,1fr)}}
@@ -277,18 +269,18 @@ body.drilling .pad{display:none!important}
 .n-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 </style>
 <div id="notes" hidden>
-<section class="n-head"><div><div class="p-meta"><span class="p-pill lime">Practice note</span><span class="p-pill soft">Fictional case · Not clinically verified</span></div><h1>Your review &amp; note</h1><p class="n-meta" id="nmeta"></p></div><div class="p-acts"><button id="n-back">Back to dashboard</button><button id="n-drill">Back to practice</button></div></section>
+<section class="n-head"><div><div class="p-meta"><span class="p-pill lime">Practice note</span><span class="p-pill soft">Fictional case · Not clinically verified</span></div><h1>Your review &amp; note</h1><p class="n-meta" id="nmeta"></p></div></section>
 <div id="n-empty" class="n-card soft" hidden><p>Open or check a case first to see your review and practice note.</p></div>
 <section id="n-review" class="n-card"><div class="p-top"><div><h2>Your decisions &amp; review</h2><p class="small" id="n-sub">Compare what you wrote against the automatic rules and unreviewed draft. No score is assigned.</p></div><span class="small" id="left"></span></div><div class="n-rows" id="n-rows"></div><div class="n-todo" id="n-todo" hidden></div></section>
 <section id="n-checks" class="n-card soft"></section>
 <section id="n-copy" class="n-card"><h2>Copyable practice note</h2><p class="small">Formatted for practice documentation. Fictional case only — never paste into a real chart.</p><div id="out"></div><div class="n-acts"><button class="lime" id="copy" style="font-weight:500">Copy note</button><button id="undo">Undo last decision</button></div></section>
 <section id="draft"><details open><summary><div><h2>Full unreviewed model draft</h2><p class="small" id="dnote"></p></div><span class="pill">Show / hide</span></summary><div class="md" id="md"></div></details></section>
 </div>
-<p class="small" style="margin-top:34px">Practice prototype · Fictional cases only · Not for real patients. No pharmacist has reviewed the model's answers, and automatic rules are not clinically verified.</p>
+<p class="small" id="disclaimer" style="margin-top:34px">Practice prototype · Fictional cases only · Not for real patients. No pharmacist has reviewed the model's answers, and automatic rules are not clinically verified.</p>
 </main></div>
 <input type="file" id="pillfile" accept="image/*" hidden aria-hidden="true" tabindex="-1">
 <dialog id="zoom" aria-labelledby="zoomname"><img alt=""><div><p id="zoomname"></p><span><button data-p="add">Replace</button> <button data-p="remove">Remove</button> <button>Close</button></span></div></dialog>
-<script src="samples.js"></script>
+<script src="auth.js"></script><script src="samples.js"></script><script src="home.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),cap=s=>s&&s[0].toUpperCase()+s.slice(1);
@@ -301,11 +293,12 @@ const PR_RISKS=[['high','Urgent / high risk'],['moderate','Monitor / moderate'],
 const PR_ACTS=[['hold','Hold / stop'],['taper','Taper slowly'],['change','Adjust / substitute'],['keep','Keep & monitor'],['defer','Defer pending info']];
 const PR_RISK_L=Object.fromEntries(PR_RISKS),PR_ACT_L=Object.fromEntries(PR_ACTS);
 const isDrill=()=>S.some(x=>x.id===st.id);
-// the name and role chosen on login.html, if any. Kept in this tab only
-const learner=(()=>{try{const l=JSON.parse(sessionStorage.getItem('dosecue_learner'))||{};return[l.name,l.role].filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().slice(0,60)).join(', ')}catch{return''}})();
+// the signed-in person's name and role, if any. Shown on the note
+const readLearner=()=>{try{const l=JSON.parse(sessionStorage.getItem('dosecue_learner'))||{};return[l.name,l.role].filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().slice(0,60)).join(', ')}catch{return''}};
+let learner=readLearner();
 const seen={},mine=[]; // open cases by id, and the patients added in this tab (never stored)
 const first=S.find(x=>x.id===location.hash.slice(1))||S[0]; // landing page links open a case with app.html#messy-013
-let st=fresh(first),last=first.id,server=null,py=null,busy=false;
+let route='home',screen='',st=fresh(first),last=first.id,server=null,py=null,busy=false;
 let just=null;
 const say=t=>{$('status').textContent=t;$('addmsg').textContent=st.id==='new'?t:''};
 
@@ -355,7 +348,7 @@ function note(){const f=st.facts,p=f.patient,k=f.kidney,c=st.check,it=items(),to
  $('copy').disabled=todo.length>0||!it.length;$('undo').disabled=!st.log.length;
  it.forEach((x,n)=>document.querySelector(`#meds [data-n="${n}"]`)?.classList.toggle('done',done(x)));
  $('count').textContent=st.wait?'Draft on its way':`${it.length-todo.length} of ${it.length} decided`;
- const own=$('own'),nx=$('next');if(own&&nx&&it[st.sel])nx.disabled=!done(it[st.sel])}
+ const own=$('own'),nx=$('next');if(own&&nx&&it[st.sel])nx.disabled=!done(it[st.sel]);frame()}
 
 const photo=x=>x.med&&st.photos?.[x.key];
 // easier to read, same meaning
@@ -377,20 +370,13 @@ function one(){const it=items(),x=it[st.sel];if(!x){$('one').innerHTML='';return
  <div class="why"><span class="small">${x.med?'What the rules found':'Where this comes from'}</span>${why(x)}</div>
  ${waiting?`<div class="says"><span class="small">DoseCue is writing the draft. <span id="waitsec">${Math.round((Date.now()-st.wait)/1000)} s</span></span><div class="wait" aria-hidden="true"><i></i><i></i><i></i></div><p class="small">Usually about a minute. You can decide once the rules have checked it.</p></div>`
  :`<div class="says"><span class="small">${x.short?'The draft suggests':x.med?(st.check?'No separate line in the draft':'No draft for this one'):'Suggestion'}</span><strong>${tidy(x.short||(x.med?(st.check?'Read the full draft below, then write your plan':'Write your own plan'):'Add this to your note?'))}</strong>${rest?`<p class="full">${tidy(rest)}</p>`:''}${warned(x).length?`<ul class="warn" aria-label="Check this schedule">${warned(x).map(w=>`<li>${svg('alert')}<span>${esc(w)}</span></li>`).join('')}</ul>`:''}</div>
- ${d&&(d.k==='change'||(d.k==='reject'&&x.med))?`<textarea id="own" rows="${d.k==='change'?3:1}" aria-label="${d.k==='change'?'Your plan':'Reason'} for ${esc(x.name)}" placeholder="${d.k==='change'?'Your plan':'Reason (optional)'}">${esc(d.t||'')}</textarea>`:''}
+ ${d&&(d.k==='change'||(d.k==='reject'&&x.med))?`<textarea id="own" maxlength="2000" rows="${d.k==='change'?3:1}" aria-label="${d.k==='change'?'Your plan':'Reason'} for ${esc(x.name)}" placeholder="${d.k==='change'?'Your plan':'Reason (optional)'}">${esc(d.t||'')}</textarea>`:''}
  <div class="pick" role="group" aria-label="Decision for ${esc(x.name)}">${d?`<p>${svg('ok')}${{accept:x.med?'Accepted':'Added to note',change:'Edited, your plan',reject:x.med?'Rejected, kept as is':'Rejected, left out'}[d.k]}</p><button class="txt" data-k="undo">Undo</button><button id="next" class="lime" data-go="${nx<0?'note':nx}">${nx<0?'Open the note':'Next: '+esc(it[nx].name)}${svg('right')}</button>`
   :`${x.full?rb('accept','ok','Accept','Put this suggestion in the note',warned(x).length?'':'lime'):''}${rb('change','edit',x.full?'Edit':'Write','Write the plan in your own words',x.full&&!warned(x).length?'':'lime')}${rb('reject','x','Reject',x.med?'Reject the suggestion and keep the drug as it is':'Leave this out of the note')}`}</div>`}`;note()}
 
 // numbers count up once when a case opens. The final value is what is in the page; screen readers and reduced motion only get that.
 var calm=matchMedia('(prefers-reduced-motion:reduce)');
-let introRaf=0,introTimer=0,asideTimer=0,casesKey='',wasAdding=false;
-function placeCaseInd(instant){const box=$('cases'),ind=box.querySelector('.case-ind'),btn=box.querySelector('.case.on>button:first-child');
- if(!ind||!btn||!btn.offsetParent){ind?.classList.remove('show');return}
- const cb=box.getBoundingClientRect(),bb=btn.getBoundingClientRect();
- if(instant||calm.matches)ind.style.transition='none';
- ind.style.transform=`translate3d(${bb.left-cb.left}px,${bb.top-cb.top}px,0)`;ind.style.width=`${bb.width}px`;ind.style.height=`${bb.height}px`;ind.classList.add('show');
- if(instant||calm.matches){ind.getBoundingClientRect();ind.style.transition=''}}
-addEventListener('resize',()=>placeCaseInd(true));
+let introRaf=0,introTimer=0;
 function intro(){cancelAnimationFrame(introRaf);clearTimeout(introTimer);
  const R=$('review'),N=$('notes'),PR=$('practice');R.classList.remove('enter');N.classList.remove('enter');PR.classList.remove('enter');
  if(calm.matches)return;
@@ -407,8 +393,8 @@ function intro(){cancelAnimationFrame(introRaf);clearTimeout(introTimer);
 const seedLearnerDecisions=()=>{const pr=prOf();st.facts.meds.forEach(m=>{if(st.dec[m.drug])return;const a=pr.actions[m.drug],n=pr.notes[m.drug]?.trim();if(!a&&!n)return;
  if(a==='keep')st.dec[m.drug]={k:'reject',t:n||''};
  else st.dec[m.drug]={k:'change',t:[PR_ACT_L[a],n].filter(Boolean).join(' — ')}})};
-const revealPractice=()=>{const pr=prOf();pr.revealed=true;pr.stage=3;seedLearnerDecisions();draw();intro();scrollTo({top:innerWidth<1080?document.querySelector('main').offsetTop:0})};
-const restartPractice=()=>{st.practice=blankPractice();st.dec={};st.log=[];st.sel=0;st.view='practice';draw();intro();scrollTo({top:innerWidth<1080?document.querySelector('main').offsetTop:0})};
+const revealPractice=()=>{const pr=prOf();pr.revealed=true;pr.stage=3;seedLearnerDecisions();draw();intro();scrollTo({top:0})};
+const restartPractice=()=>{st.practice=blankPractice();st.dec={};st.log=[];st.sel=0;st.view='practice';draw();intro();scrollTo({top:0})};
 const reflectPrompts=()=>{const f=st.facts,p=f.patient,pts=['Is there an immediate safety concern that cannot wait for a routine review?'];
  if(f.missing?.length)pts.push('Are all patient details and labs present to verify doses safely?');
  if((f.stopped||[]).length)pts.push('Does the note clearly separate active drugs from stopped ones?');
@@ -416,94 +402,105 @@ const reflectPrompts=()=>{const f=st.facts,p=f.patient,pts=['Is there an immedia
  if((f.read_as||[]).length)pts.push('Are any drug names, brand names, or conditions ambiguous or misspelled?');
  if(p.conditions?.length&&pts.length<4)pts.push('Could any listed drug worsen an existing condition or symptom described in the note?');
  return pts.slice(0,4)};
-const stepBar=stage=>`<div class="p-steps" aria-label="Drill steps">${[['1','First priority'],['2','Reflection'],['3','Medications'],['4','Compare']].map(([n,l],i)=>`<span class="p-step ${i===stage?'on':i<stage?'done':''}"><b>${i<stage?svg('ok'):n}</b>${l}</span>`).join('')}</div>`;
+// finished steps can be reopened. After the reveal only Medications can, as the first two were answered blind
+const STEP_BACK=['to-start','back-reflect','to-meds-back'];
+const stepBar=stage=>`<ol class="p-steps" aria-label="Drill steps">${STEP.map((l,i)=>{const done=i<stage,open=done&&(stage<3||i===2),inner=`<b aria-hidden="true">${done?svg('ok'):i+1}</b>${l}`;
+ return`<li class="p-step ${i===stage?'on':done?'done':''}"${i===stage?' aria-current="step"':''}>${open?`<button type="button" data-pr="${STEP_BACK[i]}" aria-label="Go back to ${l}">${inner}</button>`:`<span>${inner}</span>`}</li>`}).join('')}</ol>`;
 const caseToggle=()=>`<details class="p-case-toggle"${prOf().noteOpen?' open':''}><summary>Case note (as written)<span>Show / hide</span></summary><pre class="p-raw">${esc(st.text)}</pre></details>`;
 
 const blindMeds=()=>{const txt=st.text.toLowerCase();return [...st.facts.meds].map((m,i)=>({m,i,pos:(()=>{const p=txt.indexOf(m.written.toLowerCase());return p>=0?p:1e6+i})()})).sort((a,b)=>a.pos-b.pos).map(x=>x.m)};
 function renderPractice(){const box=$('practice'),f=st.facts,medsList=blindMeds(),pr=prOf(),c=st.check;
- if(!medsList.length){box.innerHTML=`<div class="p-card soft"><h2>No case loaded yet</h2><p class="small">Pick a practice case from the sidebar, or add a made-up note with <b>New patient</b>.</p></div>`;return}
- const meta=S.find(x=>x.id===st.id),caseTitle=meta?meta.title:who(st);
- const stage=pr.stage??(pr.revealed?3:0);
- const head=(tag,showSkip=true)=>`<div class="p-head"><div class="p-top"><div><div class="p-meta"><span class="p-pill lime">${tag}</span><span class="p-pill soft">Fictional case · Practice only</span></div><h1>${esc(caseTitle)}</h1></div>
-  <div class="p-acts">${stage===3?`<button type="button" data-pr="restart">Restart drill</button><button type="button" class="lime" data-pr="dash">Open dashboard ${svg('right')}</button>`:showSkip?`<button type="button" data-pr="skip" title="Shows automatic flags and the unreviewed draft">Skip to dashboard ${svg('right')}</button>`:''}</div></div>${stepBar(stage)}</div>`;
+ if(!medsList.length){box.innerHTML=`<div class="p-card soft"><h2>No case loaded yet</h2><p class="small">Pick one from <b>Cases</b>, or add a made-up note with <b>New patient</b>.</p></div>`;return}
+ const stage=pr.stage??(pr.revealed?3:0);box.dataset.stage=stage;
+ const title=(h,p)=>`<div class="p-title"><h1>${h}</h1>${p?`<p>${p}</p>`:''}</div>`;
+ const under=`<div class="p-under">${stage===3?'<button type="button" data-pr="restart">Restart drill</button>':'<button type="button" data-pr="skip" title="Shows automatic flags and the unreviewed draft">Skip to dashboard</button>'}</div>`;
 
  // Step 1: Case shown once + one question + one response + Continue
  if(stage===0){
-  box.innerHTML=`${head('Practice drill')}
-  <div class="p-card"><pre class="p-raw">${esc(st.text)}</pre></div>
-  <div class="p-card"><h2>What is your first priority?</h2>
-   <textarea id="pr-priority" class="p-ta" rows="4" aria-label="What is your first priority?" placeholder="Note the first concern, risk, or missing information you would address before reviewing individual medications.">${esc(pr.priority||'')}</textarea>
+  box.innerHTML=`${stepBar(stage)}
+  <div class="p-card">${title('What is your first priority?','Read the note, then say what you would deal with first.')}
+   <pre class="p-raw p-note">${esc(st.text)}</pre>
+   <div class="p-ask"><textarea id="pr-priority" class="p-ta" rows="3" maxlength="2000" aria-label="What is your first priority?" aria-describedby="pr-hint" placeholder="A concern, a risk, or something missing from the note">${esc(pr.priority||'')}</textarea></div>
    <p class="p-hint" id="pr-hint" hidden>Write a brief thought to continue, or skip to the dashboard.</p>
-   <div class="p-foot"><span class="small">Open-text only — no score is assigned.</span><button type="button" class="lime" data-pr="to-reflect">Continue ${svg('right')}</button></div>
-  </div>`;return}
+   <div class="p-foot"><span class="small">Not scored. Never write about a real patient.</span><button type="button" class="lime" data-pr="to-reflect">Continue ${svg('right')}</button></div>
+  </div>${under}`;return}
 
  // Step 2: Brief non-judgmental reflection before progressive medication review
  if(stage===1){
-  box.innerHTML=`${head('Step 2 · Reflection')}
-  ${caseToggle()}
-  <div class="p-card"><h2>Your first priority</h2><div class="p-quote">${esc(pr.priority.trim())}</div></div>
-  <div class="p-card soft"><h2>Before checking each medication, pause and consider</h2>
+  box.innerHTML=`${stepBar(stage)}
+  <div class="p-card">${title('Pause and consider','Nothing to fill in. Think these through before you look at each drug.')}
    <ul class="p-prompts">${reflectPrompts().map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
-   <p class="small">This prototype does not mark open-text answers right or wrong. Next, you'll review each medication one at a time before seeing any automatic flags or the unreviewed draft.</p>
+   <div class="p-grp"><span class="lbl">Your first priority</span><div class="p-quote">${esc(pr.priority.trim())}</div></div>
+   ${caseToggle()}
    <div class="p-foot"><button type="button" data-pr="to-start">${svg('left')}Back</button><button type="button" class="lime" data-pr="to-meds">Review medications ${svg('right')}</button></div>
-  </div>`;return}
+  </div>${under}`;return}
 
  // Step 3: Progressive medication review — one medication card at a time
  if(stage===2){
   pr.sel=Math.min(pr.sel||0,medsList.length-1);const cur=medsList[pr.sel],isLast=pr.sel===medsList.length-1;
-  box.innerHTML=`${head('Step 3 · Medications')}
-  ${caseToggle()}
-  <div class="p-card" id="p-one">
+  box.innerHTML=`${stepBar(stage)}
+  <div class="p-card" id="p-one">${title('Make your call on each drug','The flags stay hidden until you compare.')}
    <div class="p-mednav"><span class="small">Medication ${pr.sel+1} of ${medsList.length}</span>
     <div class="p-dots" role="group" aria-label="Jump to medication">${medsList.map((m,n)=>`<button type="button" class="p-dot ${pr.risks[m.drug]||pr.actions[m.drug]||pr.notes[m.drug]?.trim()?'done':''}" data-pm="${n}"${n===pr.sel?' aria-current="step"':''} aria-label="Medication ${n+1}: ${esc(cap(m.written))}">${n+1}</button>`).join('')}</div>
    </div>
-   <div><h3>${esc(cap(cur.written))} <span>${esc(cur.dose||'')}</span></h3><p class="small" style="margin-top:6px">Automatic risk flags, rules, and draft remain hidden until you compare.</p></div>
+   <div><h3>${esc(cap(cur.written))} <span>${esc(cur.dose||'')}</span></h3></div>
    <div class="p-grp"><span class="lbl">Your risk assessment</span><div class="p-chips" role="group" aria-label="Risk assessment for ${esc(cap(cur.written))}">${PR_RISKS.map(([k,l])=>`<button type="button" class="p-chip" data-risk="${k}" aria-pressed="${pr.risks[cur.drug]===k}">${l}</button>`).join('')}</div></div>
    <div class="p-grp"><span class="lbl">Your proposed action</span><div class="p-chips" role="group" aria-label="Proposed action for ${esc(cap(cur.written))}">${PR_ACTS.map(([k,l])=>`<button type="button" class="p-chip" data-act="${k}" aria-pressed="${pr.actions[cur.drug]===k}">${l}</button>`).join('')}</div></div>
-   <div class="p-grp"><label for="pr-note">Explain your reasoning</label><textarea id="pr-note" class="p-ta" rows="3" placeholder="Why this call? What would you verify or monitor?">${esc(pr.notes[cur.drug]||'')}</textarea></div>
-   <div class="p-foot"><button type="button" data-pstep="${pr.sel-1}">${svg('left')}${pr.sel===0?'Back to reflection':'Previous'}</button>${isLast?`<button type="button" class="lime" data-pr="reveal">Compare with rules &amp; draft ${svg('right')}</button>`:`<button type="button" class="lime" data-pstep="${pr.sel+1}">Next medication ${svg('right')}</button>`}</div>
-  </div>`;return}
+   <div class="p-grp"><label for="pr-note">Explain your reasoning</label><textarea id="pr-note" class="p-ta" rows="3" maxlength="2000" placeholder="Why this call? What would you verify or monitor?">${esc(pr.notes[cur.drug]||'')}</textarea></div>
+   ${caseToggle()}
+   <div class="p-foot"><button type="button" data-pstep="${pr.sel-1}">${svg('left')}${pr.sel===0?'Back':'Previous'}</button>${isLast?`<button type="button" class="lime" data-pr="reveal">Compare with the rules ${svg('right')}</button>`:`<button type="button" class="lime" data-pstep="${pr.sel+1}">Next medication ${svg('right')}</button>`}</div>
+  </div>${under}`;return}
 
  // Step 4: Revealed side-by-side comparison (zero scores, zero right/wrong grading)
- const sysMiss=[...(f.missing.length?['Missing from note: '+f.missing.join(', ')+'.']:[]),...(f.stopped||[]).map(x=>x.listed?`${x.drug} listed and also described as stopped.`:`${x.drug} described as stopped (not reviewed).`),...(f.cascades||[]).map(x=>`Possible cascade: ${cap(x.text.replace(/->/g,'→'))} (${x.drugs.join(' or ')}).`),...(f.read_as?.length?['Spellings read as: '+f.read_as.map(r=>`${r.from} → ${r.to}`).join(', ')+'.']:[])];
+ const sysMiss=[...(f.general||[]).map(x=>cap(x.text)),...(f.missing.length?['Missing from note: '+f.missing.join(', ')+'.']:[]),...(f.stopped||[]).map(x=>x.listed?`${x.drug} listed and also described as stopped.`:`${x.drug} described as stopped (not reviewed).`),...(f.cascades||[]).map(x=>`Possible cascade: ${cap(x.text.replace(/->/g,'→'))} (${x.drugs.join(' or ')}).`),...(f.read_as?.length?['Spellings read as: '+f.read_as.map(r=>`${r.from} → ${r.to}`).join(', ')+'.']:[])];
  const sysDraftWarn=[...(c?.review||[]).map(cap),...Object.entries(c?.tapers||{}).flatMap(([d,a])=>a.map(t=>`${cap(d)}: ${t}`))];
  const suggs=c?.suggestions||{},extras=c?.extra||[];
- box.innerHTML=`${head('Step 4 · Compare & reflect',false)}
-  <div class="honest">${svg('alert')}<span><b>Practice comparison only.</b> Automatic rules and the model draft are <b>not</b> clinically verified answers, and <b>no pharmacist has reviewed the model's draft</b>. Compare both sides critically.</span></div>
+ box.innerHTML=`${stepBar(stage)}
+  ${title('Compare your calls',`Your answers beside the rules${c?' and the draft':''}. Pick what goes in your note.`)}
+  <div class="honest">${svg('alert')}<span><b>Practice comparison only.</b> ${c?"Automatic rules and the model draft are <b>not</b> clinically verified answers, and <b>no pharmacist has reviewed the model's draft</b>.":'Automatic rules are <b>not</b> clinically verified answers and they miss things. This case has no model draft yet.'} Compare both sides critically.</span></div>
   ${caseToggle()}
   <div class="cmp-top">
    <div class="cmp-box"><span class="cmp-k">Your first priority</span>${pr.priority?.trim()?`<p>${esc(pr.priority.trim())}</p>`:'<p class="small">No first priority recorded.</p>'}</div>
-   <div class="cmp-box sys"><span class="cmp-k">Case context · rules &amp; draft checks</span>${sysMiss.length?`<ul>${sysMiss.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<p class="small">No missing-field or cascade rules fired. Still check the note yourself.</p>'}${sysDraftWarn.length?sysDraftWarn.map(t=>`<div class="cmp-warn">${svg('alert')}<span><b>Draft warning:</b> ${esc(t)}</span></div>`).join(''):''}${extras.length?`<p class="small"><b>Draft addition:</b> ${extras.map(x=>esc(x.title+': '+x.text)).join(' ')}</p>`:''}</div>
+   <div class="cmp-box sys"><span class="cmp-k">Case context · rules${c?' &amp; draft checks':''}</span>${sysMiss.length?`<ul>${sysMiss.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<p class="small">No missing-field or cascade rules fired. Still check the note yourself.</p>'}${sysDraftWarn.length?sysDraftWarn.map(t=>`<div class="cmp-warn">${svg('alert')}<span><b>Draft warning:</b> ${esc(t)}</span></div>`).join(''):''}${extras.length?`<p class="small"><b>Draft addition:</b> ${extras.map(x=>esc(x.title+': '+x.text)).join(' ')}</p>`:''}</div>
   </div>
   <div class="cmp-list">${medsList.map((m)=>{const rk=pr.risks[m.drug],ac=pr.actions[m.drug],nt=pr.notes[m.drug]?.trim(),sg=suggs[m.drug],tw=c?.tapers?.[m.drug]||[],d=st.dec[m.drug];
    const sub=m.written.toLowerCase()===m.drug?'':m.drug,fl=m.flags.map(fl=>tidy(cap(fl.text)));
    return`<article class="cmp"><div class="cmp-head"><h3>${esc(cap(m.written))} ${m.dose?`<span>${esc(m.dose)}</span>`:''}${sub?` <span class="small">(${esc(sub)})</span>`:''}</h3><div class="p-acts"><span class="pill ${m.level}">${LEVEL[m.level]}</span>${m.taper?'<span class="pill taper">Taper caution</span>':''}</div></div>
    <div class="cmp-cols">
     <div class="cmp-box"><span class="cmp-k">Your call</span><p><b>${esc([PR_RISK_L[rk],PR_ACT_L[ac]].filter(Boolean).join(' · ')||'No choice recorded')}</b></p>${nt?`<p class="small">${esc(nt)}</p>`:'<p class="small">No written reasoning recorded.</p>'}</div>
-    <div class="cmp-box sys"><span class="cmp-k">Automatic rules &amp; unreviewed draft</span>${fl.length?`<ul>${fl.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="small">No Beers or kidney rule matched. That is not the same as safe.</p>'}${sg?`<p class="small"><b>Draft says:</b> ${tidy(sg.short||sg.full)}</p>`:'<p class="small">No model draft line for this drug.</p>'}${tw.map(t=>`<div class="cmp-warn">${svg('alert')}<span>${esc(t)}</span></div>`).join('')}</div>
+    <div class="cmp-box sys"><span class="cmp-k">Automatic rules${c?' &amp; unreviewed draft':''}</span>${fl.length?`<ul>${fl.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="small">No Beers or kidney rule matched. That is not the same as safe.</p>'}${sg?`<p class="small"><b>Draft says:</b> ${tidy(sg.short||sg.full)}</p>`:c?'<p class="small">No model draft line for this drug.</p>':''}${tw.map(t=>`<div class="cmp-warn">${svg('alert')}<span>${esc(t)}</span></div>`).join('')}</div>
    </div>
-   <div class="cmp-acts"><span class="small">${d?`In note: ${d.k==='accept'?'draft suggestion':d.k==='reject'?'kept as is':'your plan'}`:'Not added to note yet'}</span>${sg?.full?`<button type="button" data-use="${esc(m.drug)}" data-mode="accept"${d?.k==='accept'?' class="lime"':''}>Use draft in note</button>`:''}<button type="button" data-use="${esc(m.drug)}" data-mode="keep"${d?.k==='reject'?' class="lime"':''}>Keep as is</button><button type="button" data-use="${esc(m.drug)}" data-mode="dash">Edit in dashboard</button></div></article>`}).join('')}</div>
-  <div class="p-bar"><button type="button" data-pr="to-meds-back">${svg('left')}Back to medications</button><div class="p-acts"><button type="button" data-pr="note">Open practice note ${svg('right')}</button><button type="button" class="lime" data-pr="dash">Open dashboard ${svg('right')}</button></div></div>`}
+   <div class="cmp-acts"><span class="small">${d?`In note: ${d.k==='accept'?'draft suggestion':d.k==='reject'?'kept as is':'your plan'}`:'Not added to note yet'}</span>${sg?.full?`<button type="button" data-use="${esc(m.drug)}" data-mode="accept"${d?.k==='accept'?' class="lime"':''}>Use draft in note</button>`:''}<button type="button" data-use="${esc(m.drug)}" data-mode="keep"${d?.k==='reject'?' class="lime"':''}>Keep as is</button><button type="button" data-use="${esc(m.drug)}" data-mode="dash">${c?'Edit in dashboard':'Write a plan'}</button></div></article>`}).join('')}</div>
+  <div class="p-bar"><button type="button" data-pr="to-meds-back">${svg('left')}Back to medications</button><div class="p-acts"><button type="button" data-pr="note">Open practice note ${svg('right')}</button><button type="button" class="lime" data-pr="dash">Open dashboard ${svg('right')}</button></div></div>${under}`}
 
 const who=m=>{const p=m.facts.patient;return[p.age&&`${p.age}-year-old`,p.sex].filter(Boolean).join(' ')||'Patient '+m.id.slice(1)};
-function syncCases(n,snap){const box=$('cases'),hiBadge=c=>`<i aria-label="${c} high risk">${c}${svg('alert')}</i>`,drillBadge=()=>`<i class="drill-b" aria-label="Practice drill">Drill</i>`,
- list=[...S.map(s=>{const sn=seen[s.id],rev=sn?!!sn.practice?.revealed:false;return[s.id,s.title,s.id,rev?hiBadge(n(s.facts)):drillBadge()]}),...mine.map(m=>[m.id,who(m),'user',hiBadge(n(m.facts))]),['new','New patient','plus','']];
- const key=list.map(x=>x[0]).join('|'),built=key!==casesKey;
- if(built){casesKey=key;box.innerHTML='<div class="case-ind" aria-hidden="true"></div>'+list.map(([id,t,ic,b])=>`<div class="case" data-row="${id}"><button data-id="${id}">${svg(ic)}<span>${esc(t)}</span>${b}</button></div>`).join('')}
- list.forEach(([id,,,b])=>{const d=box.querySelector(`[data-row="${id}"]`),on=st.id===id,btn=d.firstElementChild,oldI=btn.querySelector('i');
-  if(oldI&&b&&oldI.outerHTML!==b)oldI.outerHTML=b;
-  d.classList.toggle('on',on);btn.setAttribute('aria-pressed',on)});
- placeCaseInd(built||snap)}
-function draw(){const f=st.facts,p=f.patient,k=f.kidney,c=st.check,has=f.meds.length>0,hi=f.meds.filter(m=>m.level==='high').length,n=x=>x.meds.filter(m=>m.level==='high').length;
+/* home, cases and the sidebar read progress from the open cases */
+const PIC={Falls:'falls',Bleeding:'bleeding',Confusion:'cascades',Sedation:'sedatives',Kidney:'kidney',Diabetes:'long-lists',Heart:'keep',"Parkinson's":'tapers','Bladder and bowel':'names',Interactions:'interactions'},STEP=['First priority','Reflection','Medications','Compare'];
+const inCase=(c,f)=>{const now=st;st=c;try{return f()}finally{st=now}};
+const summary=id=>{const s=S.find(x=>x.id===id),c=seen[id],own=!s,pr=c?.practice,f=(c||s).facts,n=f.meds.length;
+ const decided=!!c&&Object.keys(c.dec).length>0,begun=!!pr&&(pr.stage>0||pr.revealed||!!pr.priority?.trim()),started=begun||decided;
+ const plans=c&&n?inCase(c,()=>items().map(i=>plan(i)!==null)):[],share=plans.length?plans.filter(Boolean).length/plans.length:0;
+ const done=plans.length>0&&share===1,at=pr?.revealed?3:pr?.stage||0;
+ return{id,title:s?s.title:who(c),about:[s&&who({id,facts:f}),`${n} medication${n===1?'':'s'}`].filter(Boolean).join(', '),image:PIC[s?.topic]||'missing',topic:s?.topic,plan:!!s?.check,started,done,
+  progress:Math.round(100*(done?1:begun?(at+(at===3?share:0))/4:share)),
+  step:done?4:begun?at+1:own?null:0,status:done?'Note finished':begun?`Step ${at+1} of 4: ${STEP[at]}`:decided?'Decisions started':own?'Rules checked':'Not started'}};
+function frame(){const samples=S.map(s=>summary(s.id)),own=mine.map(m=>summary(m.id)),all=[...samples,...own],here=all.find(c=>c.id===last);
+ const next=all.find(c=>c.id===last&&c.started&&!c.done)||all.find(c=>c.started&&!c.done)||samples.find(c=>!c.done);
+ const inside=route==='case';$('home').hidden=route!=='home';$('catalog').hidden=route!=='cases';$('profile').hidden=route!=='profile';$('casebar').hidden=!inside;
+ if(route==='home')$('home').innerHTML=DoseCueHome.home({next,samples,own});
+ if(route==='cases')DoseCueHome.drawCases($('catalog'),{samples,own});
+ $('here').hidden=!(inside||here?.started);$('here').innerHTML=here?`<a href="#${here.id}" title="${esc(here.status)}" aria-label="${esc(`${here.title}. ${here.status}`)}"${inside?' aria-current="page"':''}><span>${esc(here.title)}</span><i class="here-bar" aria-hidden="true"><i style="width:${here.progress}%"></i></i></a>`:'';
+ document.querySelectorAll('#nav [data-nav]').forEach(a=>{if(a.dataset.nav===route||(inside&&a.dataset.nav==='cases'&&innerWidth<1080))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(inside)$('crumb').textContent=here?.title||'';
+ document.title=({home:'Home',cases:'Cases',new:'New patient',profile:'Profile and settings',case:here?.title})[route]+' | DoseCue';
+ const now=!inside?route:st.view==='practice'?`practice-${prOf().stage}`:st.view;
+ if(now!==screen){screen=now;window.DoseCueScreen=now;dispatchEvent(new CustomEvent('dosecue:screen',{detail:now}))}}
+function draw(){const f=st.facts,p=f.patient,k=f.kidney,c=st.check,has=f.meds.length>0,hi=f.meds.filter(m=>m.level==='high').length,inside=route==='case';
  st.view||='review';st.sel=Math.min(st.sel||0,Math.max(0,items().length-1));
- if(st.view==='review'&&isDrill()&&!prOf().revealed){prOf().revealed=true;seedLearnerDecisions()}
- $('practice').hidden=st.view!=='practice';$('review').hidden=st.view!=='review';$('notes').hidden=st.view!=='note';document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.view));
- const isAdding=st.id==='new',leftAdding=wasAdding&&!isAdding;
- if(leftAdding&&!calm.matches){clearTimeout(asideTimer);document.body.classList.remove('aside-in');void document.body.offsetWidth;document.body.classList.add('aside-in');asideTimer=setTimeout(()=>document.body.classList.remove('aside-in'),520)}
- wasAdding=isAdding;
- document.body.classList.toggle('adding',isAdding);
- document.body.classList.toggle('drilling',!isAdding&&st.view==='practice'&&has);
- syncCases(n,leftAdding&&innerWidth<1080);
+ if(inside&&st.view==='review'&&isDrill()&&!prOf().revealed){prOf().revealed=true;seedLearnerDecisions()}
+ $('practice').hidden=!inside||st.view!=='practice';$('review').hidden=!inside||st.view!=='review';$('notes').hidden=!inside||st.view!=='note';$('disclaimer').hidden=route==='new';document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.view));
+ document.body.classList.toggle('adding',route==='new');
+ if(!has&&st.id!=='new')$('pad').open=true;
  $('dashbar').hidden=!has;
  $('dashbar').innerHTML=has?(prOf().revealed?`<span><strong>Practice dashboard</strong> · Fictional case. No pharmacist has reviewed the model draft.</span><div class="p-acts"><button type="button" data-db="compare">Compare with drill</button><button type="button" data-db="restart">Restart blind drill</button></div>`:`<span><strong>Practice dashboard</strong> · Fictional case. Hide flags to practise this case blind first.</span><button type="button" data-db="practice">Practise blind</button>`):'';
  $('title').textContent=has?([p.age&&`${p.age}-year-old`,p.sex].filter(Boolean).join(' ')||'Age and sex not given'):st.text.trim()?'No medications found in this note':'Paste a case note to begin';
@@ -535,30 +532,37 @@ async function run(){const adding=st.id==='new',text=(adding?$('new'):$('note'))
  busy=true;$('run').disabled=true;ready();
  try{let facts;if(server)facts=await post('api/facts',text);else{const p=await engine();say('Checking medications');p.globals.set('case_text',text);facts=JSON.parse(p.runPython('json.dumps(api.facts(case_text))'))}
   if(adding&&!facts.meds.length)throw Error('No medications found. Add them with their names, for example "Meds: Ambien 10 mg".');
-  const id=adding?'p'+(mine.length+1):st.id;st={id,text,facts,check:null,saved:false,dec:{},log:[],sel:0,view:'review',photos:adding?{}:st.photos||{},practice:blankPractice()};seen[id]=st;last=id;if(id[0]==='p'){const i=mine.findIndex(m=>m.id===id);i<0?mine.push(st):mine[i]=st}if(adding){$('note').value=text;$('new').value='';look();scrollTo(0,0)}draw();intro();
+  const id=adding?'p'+(mine.length+1):st.id;st={id,text,facts,check:null,saved:false,dec:{},log:[],sel:0,view:'review',photos:adding?{}:st.photos||{},practice:blankPractice()};seen[id]=st;last=id;if(id[0]==='p'){const i=mine.findIndex(m=>m.id===id);i<0?mine.push(st):mine[i]=st}if(adding){route='case';history.replaceState(null,'','#'+id);$('note').value=text;$('new').value='';look();toTop()}draw();intro();if(adding)focusTitle();
   if(server?.model&&facts.meds.length){draftFor(st);say('Flags are ready. The draft takes about a minute.')}
   else say(server?'Checked on your server.':'Checked in this browser. The note was not sent anywhere.')}
  catch(e){say(e.message||'Something went wrong. Try again.')}
  busy=false;$('run').disabled=false;ready()}
-function open(id,again){const s=S.find(x=>x.id===id);just=null;
- if(id==='new')st={id:'new',text:'',facts:EMPTY,check:null,saved:false,dec:{},log:[],sel:0,view:'review',practice:blankPractice()};
- else{if(again&&!s)Object.assign(seen[id],{dec:{},log:[],sel:0,view:'review',practice:blankPractice()});st=seen[id]=again&&s?fresh(s):seen[id]||fresh(s);last=id;$('note').value=st.text}
- say(id==='new'?'':st.wait?'The model is writing this draft.':st.saved?'Made-up drill case · practice only.':'Kept in this tab only. It is gone when you close it.');draw();
- if(id==='new'){look();scrollTo(0,0);$('new').focus({preventScroll:true});typing()}else intro()}
-const show=v=>{st.view=v;draw();scrollTo({top:innerWidth<1080?document.querySelector('main').offsetTop:0})};
+// the address says where you are: #home, #cases, #new or a case id. Links and the back button both use it
+const known=id=>S.some(x=>x.id===id)||mine.some(m=>m.id===id);
+const go=to=>{if(location.hash==='#'+to)visit(to);else location.hash=to};
+const toTop=()=>scrollTo(0,0),focusTitle=()=>{const h=[...document.querySelectorAll('main h1')].find(x=>x.offsetParent);if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
+function visit(to,quiet){if(busy)return history.replaceState(null,'','#'+(route==='case'?st.id:route));just=null;const id=known(to)?to:'';
+ route=id?'case':['new','cases','profile'].includes(to)?to:'home';
+ if(route==='new'){st={id:'new',text:'',facts:EMPTY,check:null,saved:false,dec:{},log:[],sel:0,view:'review',practice:blankPractice()};say('');draw();look();toTop();$('new').focus({preventScroll:true});typing();return}
+ if(id)last=id;
+ st=seen[last]||=fresh(S.find(x=>x.id===last)||first);$('note').value=st.text;$('pad').open=false;
+ say(st.wait?'The model is writing this draft.':st.saved?'Made-up drill case · practice only.':'Kept in this tab only. It is gone when you close it.');
+ draw();toTop();if(route==='case')intro();if(!quiet)focusTitle()}
+addEventListener('hashchange',()=>visit(location.hash.slice(1)));
+const show=v=>{st.view=v;draw();scrollTo({top:0})};
 const pick=n=>{just=null;st.sel=n;one();document.querySelector(`#meds [data-n="${n}"]`)?.scrollIntoView({block:'nearest',inline:'center'})};
 let decided=0; // Accept and Next share a spot, so a double click must not carry on to the next drug
 const step=g=>{if(Date.now()-decided<450)return;if(g==='note')return show('note');pick(+g);$('one').scrollIntoView({block:'nearest'});document.querySelector('#one .pick button')?.focus({preventScroll:true})};
 
-$('cases').onclick=e=>{const b=e.target.closest('[data-id]');if(b&&!busy)open(b.dataset.id,b.classList.contains('round'))};
+$('skip').onclick=()=>$('main').focus();
 $('tabs').onclick=e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v)};
-$('dashbar').onclick=e=>{const b=e.target.closest('[data-db]');if(!b)return;const a=b.dataset.db;if(a==='restart')restartPractice();else{if(a==='practice'){prOf().revealed=false;prOf().stage=0}else if(a==='compare')prOf().stage=3;show('practice')}};
-$('n-back').onclick=()=>show('review');$('n-drill').onclick=()=>show('practice');
-$('notes').onclick=e=>{const pn=e.target.closest('[data-pr-note]');if(pn){if(pn.dataset.prNote==='back')return show('practice');prOf().revealed=true;prOf().stage=3;seedLearnerDecisions();draw();return}const j=e.target.closest('[data-jump]');if(!j)return;st.sel=+j.dataset.jump;show('review');$('one').scrollIntoView({block:'nearest'})};
-$('practice').onclick=e=>{const pr=prOf(),medsList=blindMeds(),cur=medsList[pr.sel];
+$('dashbar').onclick=e=>{const b=e.target.closest('[data-db]');if(!b)return;const a=b.dataset.db;if(a==='restart')restartPractice();else{if(a==='practice'){prOf().revealed=false;prOf().stage=0}else if(a==='compare')prOf().stage=3;show('practice')}focusTitle()};
+$('notes').onclick=e=>{const pn=e.target.closest('[data-pr-note]');if(pn){if(pn.dataset.prNote==='back')return show('practice');prOf().revealed=true;prOf().stage=3;seedLearnerDecisions();draw();return}const j=e.target.closest('[data-jump]');if(!j)return;st.sel=+j.dataset.jump;show('review');$('one').scrollIntoView({block:'nearest'});document.querySelector('#one .pick button')?.focus({preventScroll:true})};
+const practiceClick=e=>{const pr=prOf(),medsList=blindMeds(),cur=medsList[pr.sel];
  const act=e.target.closest('[data-pr]');if(act){const a=act.dataset.pr;
   if(a==='to-reflect'){if(!pr.priority?.trim()){const h=$('pr-hint');if(h)h.hidden=false;$('pr-priority')?.focus();return}pr.stage=1;renderPractice();intro();return}
   if(a==='to-start'){pr.stage=0;renderPractice();intro();return}
+  if(a==='back-reflect'){pr.stage=1;renderPractice();intro();return}
   if(a==='to-meds'){pr.stage=2;pr.sel=0;renderPractice();intro();return}
   if(a==='to-meds-back'){pr.stage=2;pr.sel=Math.max(0,medsList.length-1);renderPractice();intro();return}
   if(a==='reveal')return revealPractice();
@@ -575,6 +579,10 @@ $('practice').onclick=e=>{const pr=prOf(),medsList=blindMeds(),cur=medsList[pr.s
   if(mode==='accept'){st.log.push([k,st.dec[k]]);st.dec[k]={k:'accept',t:''}}
   else if(mode==='keep'){st.log.push([k,st.dec[k]]);st.dec[k]={k:'reject',t:pr.notes[k]?.trim()||''}}
   renderPractice();note()}};
+$('practice').onclick=e=>{const b=e.target.closest('button'),stage=prOf().stage,view=st.view;practiceClick(e);if(!b||b.isConnected)return;frame();if(b.dataset.mode==='dash')return document.querySelector('#one .pick button')?.focus({preventScroll:true});
+ if(st.view!==view||prOf().stage!==stage){toTop();return focusTitle()}
+ const same=['risk','act','pm'].find(k=>b.dataset[k]!=null),again=same?document.querySelector(`#practice [data-${same}="${b.dataset[same]}"]`):b.dataset.use?[...document.querySelectorAll('#practice [data-use]')].find(x=>x.dataset.use===b.dataset.use&&x.dataset.mode===b.dataset.mode):null,h=again||document.querySelector('#p-one h3');
+ if(h){if(!again)h.tabIndex=-1;h.focus({preventScroll:!!again})}};
 $('practice').addEventListener('toggle',e=>{if(e.target.classList?.contains('p-case-toggle'))prOf().noteOpen=e.target.open},true);
 $('practice').oninput=e=>{const pr=prOf(),cur=blindMeds()[pr.sel];
  if(e.target.id==='pr-priority'){pr.priority=e.target.value;const h=$('pr-hint');if(h&&pr.priority.trim())h.hidden=true}
@@ -608,8 +616,8 @@ const look=()=>{const e=$('new'),v=e.value;$('found').innerHTML=SPOT.map(([n,x])
 const put=t=>{$('new').value=t.slice(0,12000);$('addmsg').textContent='';look();$('new').focus()};
 let tick=0;function typing(){clearTimeout(tick);const g=$('ghost'),L=TRY.map(t=>t[1]);if(calm.matches){g.textContent=L[0];return}let n=0,i=0,d=1;
  (function f(){if(st.id!=='new')return;const t=L[n];if(!$('new').value){i+=d;g.textContent=t.slice(0,i);if(i>=t.length){d=-3;tick=setTimeout(f,2200);return}if(i<=0){d=1;i=0;n=(n+1)%L.length}}tick=setTimeout(f,d>0?34:12)})()}
-$('new').oninput=()=>{look();$('addmsg').textContent=''};$('new').onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();run()}else if(e.key==='Escape'&&!busy)open(last)};
-$('ask').onsubmit=e=>{e.preventDefault();run()};$('close').onclick=()=>{if(!busy)open(last)};
+$('new').oninput=()=>{look();$('addmsg').textContent=''};$('new').onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();run()}else if(e.key==='Escape'&&!busy)go('cases')};
+$('ask').onsubmit=e=>{e.preventDefault();run()};$('close').onclick=()=>{if(!busy)go('cases')};
 $('tries').onclick=e=>{const b=e.target.closest('[data-t]');if(b&&!busy)put(TRY[b.dataset.t][1])};
 const load=async f=>{if(!f||busy)return;if(f.size>2e5||!/^text\/|^$/.test(f.type)||!/\.(txt|md|text)$/i.test(f.name))return say('That file can\'t be read here. Use a plain text file, or paste the note.');put(await f.text())};
 $('pickfile').onclick=()=>$('file').click();$('file').onchange=e=>{load(e.target.files[0]);e.target.value=''};
@@ -630,9 +638,25 @@ $('hero').onpointermove=e=>{const g=e.target.closest('.glow');if(!g||e.pointerTy
  for(const[k,v]of[['--x',x*100+'%'],['--y',y*100+'%'],['--ry',(x-.5)*7+'deg'],['--rx',(.5-y)*7+'deg'],['--dx',(.5-x)*26+'px'],['--dy',(.5-y)*26+'px']])g.style.setProperty(k,v)};
 $('hero').onpointerout=e=>{const g=e.target.closest('.glow');if(g&&!g.contains(e.relatedTarget))for(const k of['--rx','--ry','--dx','--dy'])g.style.removeProperty(k)};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('copy').textContent='Copied'}catch{$('copy').textContent='Select the text above to copy'}setTimeout(()=>$('copy').textContent='Copy note',2500)};
-const start=d=>{if(d?.mine)mine.push(...d.mine);if(d?.st)st=d.st;mine.forEach(m=>seen[m.id]=m);if(st.id!=='new')seen[st.id]=st;look();if(st.id==='new')typing();$('note').value=d?.note??st.text;draw();if(!d?.st)intro();if(!d?.st)say('Made-up drill case · practice only.')};
+const TAB='dosecue_tab',slim=({photos,wait,...c})=>c;
+addEventListener('pagehide',()=>{if(hot?.ready)return;dispatchEvent(new Event('dosecue:saving'));try{sessionStorage.setItem(TAB,JSON.stringify({v:1,last,mine:mine.map(m=>m.id),open:Object.values(seen).filter(c=>c.id!=='new').map(slim)}))}catch{/* full or blocked: this tab just starts fresh */}});
+const restore=()=>{try{const d=JSON.parse(sessionStorage.getItem(TAB));if(d?.v!==1)return;
+  for(const c of d.open)if(S.some(x=>x.id===c.id)||/^p\d+$/.test(c.id))seen[c.id]=c;
+  mine.push(...d.mine.map(id=>seen[id]).filter(Boolean));if(seen[d.last])last=d.last}catch{/* nothing usable was saved */}};
+const start=d=>{if(d?.mine)mine.push(...d.mine);if(d?.st)st=d.st;mine.forEach(m=>seen[m.id]=m);if(d?.st){last=st.id==='new'?last:st.id;if(st.id!=='new')seen[st.id]=st}else restore();
+ visit(d?.st?st.id:location.hash.slice(1),true);if(d?.note&&st.id!=='new')$('note').value=d.note};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({st,mine,note:$('note').value}));
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 fetch('api/health').then(r=>r.ok?r.json():null).then(j=>{if(j?.dosecue){server=j;fine()}}).catch(()=>{});
+// account: the case works with or without one
+addEventListener('dosecue:learner',()=>{learner=readLearner();note()});
+addEventListener('dosecue:clear',()=>{for(const id in seen)delete seen[id];mine.length=0;last=S[0].id;st=seen[last]=fresh(S[0]);$('note').value=st.text;$('new').value='';try{sessionStorage.removeItem(TAB)}catch{/* nothing was saved */}draw()});
+// what sync.js may read and change: built-in cases with their original note, never a patient someone added
+window.DoseCueCases={known:id=>S.some(s=>s.id===id),get:id=>seen[id],started:id=>summary(id).started,
+ all:()=>Object.values(seen).filter(c=>c.saved&&S.some(s=>s.id===c.id)),
+ put:(id,state)=>{const c=seen[id]={...fresh(S.find(s=>s.id===id)),...state};if(st.id===id)st=c;return c},
+ drop:id=>{const s=S.find(x=>x.id===id);if(st.id===id)st=seen[id]=fresh(s);else delete seen[id]},
+ redraw:()=>{const id=document.activeElement?.id;draw();if(id&&document.activeElement?.id!==id)$(id)?.focus({preventScroll:true})},
+ leave:()=>{if(route==='case')go('home')}};
 }
-</script></body></html>
+</script><script src="sync.js"></script><script src="profile.js"></script><script src="tutorial.js"></script></body></html>

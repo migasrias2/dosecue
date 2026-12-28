@@ -37,6 +37,7 @@ header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:cen
 .brand{display:inline-flex;align-items:center;gap:9px;min-height:44px;text-decoration:none;font-size:25px;font-weight:600;letter-spacing:-.05em}.brand svg{width:25px;height:25px}
 #menu-btn{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:5px;font-size:19px;font-weight:500;letter-spacing:-.02em;transition:background .2s}#menu-btn:hover{background:#ffffff1c}
 .acts{display:flex;align-items:center;gap:6px}.try{display:grid;place-items:center;min-height:44px;padding:0 18px;border-radius:5px;background:var(--lime);color:#000;font-weight:500;text-decoration:none;transition:border-radius .5s var(--out)}@media(hover:hover){.try:hover{border-radius:50px}}
+.login{display:grid;place-items:center;min-height:44px;padding:0 12px;border-radius:5px;font-weight:500;text-decoration:none;transition:background .2s}.login:hover{background:#ffffff1c}
 .burger{position:relative;width:26px;height:10px}.burger::before,.burger::after{content:"";position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:currentColor;transition:transform .4s var(--out)}.burger::before{top:0}.burger::after{bottom:0}
 .open .burger::before{transform:translateY(4px) rotate(45deg)}.open .burger::after{transform:translateY(-4px) rotate(-45deg)}
 .drop{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s cubic-bezier(.65,0,.35,1),visibility 0s .5s}.open .drop{grid-template-rows:1fr;visibility:visible;transition-delay:.1s,0s}
@@ -103,11 +104,17 @@ details p{padding-bottom:22px;color:#555}details p+p{margin-top:-10px}
 footer{background:var(--lime);border-radius:32px 32px 0 0;padding:64px var(--gut) 48px}.foot{display:grid;grid-template-columns:1fr auto auto;gap:32px 72px}.foot>p{font-size:18px;max-width:25em}.foot .k{font-size:14px;color:#0009;margin-bottom:8px}.foot li a{display:inline-block;padding:5px 0;text-decoration:none}.foot li a:hover{text-decoration:underline;text-underline-offset:4px}
 footer hr{border:0;height:1px;background:#0000001f;margin:52px 0}footer h2{font-size:clamp(46px,8.4vw,108px);letter-spacing:-.055em;line-height:.98}.fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;margin-top:36px;font-size:14px;color:#000000a8}
 
+/* drug use then and now. Bars start at zero and share one scale: full width is 45% */
+.trend{margin-top:clamp(48px,6vw,80px);padding:clamp(26px,4vw,48px);border-radius:24px;background:var(--ink);color:#fff;text-align:left}.trend h3{max-width:22em;font-size:clamp(23px,2.6vw,32px);font-weight:500;line-height:1.2;letter-spacing:-.03em;text-wrap:balance}.trend>p{margin-top:8px;color:#a8a8a8}
+.trend-two{display:grid;grid-template-columns:1fr 1fr;gap:36px clamp(32px,5vw,72px);margin-top:clamp(28px,4vw,44px)}.trend h4{margin-bottom:16px;font-size:16px;font-weight:500;letter-spacing:-.01em}
+.trend dl{display:grid;gap:10px;margin:0}.tr{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:12px;color:#a8a8a8}.tr dt{font-size:15px;white-space:nowrap}.tr dd{display:flex;align-items:center;gap:10px;margin:0;padding-right:62px}.tr i{flex:none;width:calc(var(--v)/.45);height:22px;border-radius:0 4px 4px 0;background:#6e6e6e;transform-origin:0 50%}.tr b{font-size:18px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.tr.now{color:#fff}.tr.now i{background:var(--lime)}
+.js .trend .tr i{transform:scaleX(0);transition:transform .9s var(--out) calc(.2s + var(--w,0s))}.js .trend.on .tr i{transform:none}
+@media(max-width:767px){.trend-two{grid-template-columns:1fr}}
 .js .in{opacity:0;transform:translateY(28px);transition:opacity .6s var(--out) var(--d,0s),transform .6s var(--out) var(--d,0s)}.js .in.on{opacity:1;transform:none}
 
 @media(max-width:1279px){.wheel-box{--k:.74}}
 @media(max-width:1023px){.skills{flex-direction:column;gap:40px}.stick{position:static;width:auto}.stack{width:100%}.cards{grid-template-columns:1fr}.cards>div{min-height:0}.cards .go{gap:22px}}
-@media(max-width:479px){.try{display:none}}
+@media(max-width:479px){.try{display:none}}@media(max-width:359px){.login{padding-inline:6px}}
 @media(max-width:767px){:root{--gut:20px}.wheel-box{--k:.58}.steps,.skill{grid-template-columns:1fr}.steps{gap:16px}.steps li{min-height:230px;padding:26px}.skill>div{padding:36px 18px 30px}.skill img{aspect-ratio:4/3}.nums{grid-template-columns:1fr;gap:44px}.hero{padding-top:132px}.hero .mid{text-align:left}.lead{margin-inline:0}#trail,.cta canvas{display:none}.close .btn,.stick .btn,.cta .btn{width:100%}.foot{grid-template-columns:1fr 1fr}.foot>p{grid-column:1/-1}.case{min-height:400px;padding:28px}.faq{border-radius:24px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -120,7 +127,7 @@ footer hr{border:0;height:1px;background:#0000001f;margin:52px 0}footer h2{font-
 
 <header id="head"><nav class="bar" aria-label="Main">
 <div class="top"><a class="brand" href="#main"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><g transform="rotate(-28 32 32)"><path d="M28 8C14 9 3 16 3 25s11 16 25 17ZM36 8c14 1 25 8 25 17S50 41 36 42ZM3 38c13 14 45 14 58 0v3c0 10-13 17-29 17S3 51 3 41Z"/></g></svg>dosecue</a>
-<div class="acts"><a class="try" href="app.html">Try the demo</a><button id="menu-btn" type="button" aria-expanded="false" aria-controls="drop"><span class="burger" aria-hidden="true"></span>Menu</button></div></div>
+<div class="acts"><a class="login" href="login.html">Sign in</a><a class="try" href="app.html">Try the demo</a><button id="menu-btn" type="button" aria-expanded="false" aria-controls="drop"><span class="burger" aria-hidden="true"></span>Menu</button></div></div>
 <div class="drop" id="drop"><div><div class="cards">
 <div><p class="k">This page</p><ul>
 <li><a href="#how">How it works<svg class="ic" aria-hidden="true"><use href="#up"/></svg></a></li>
@@ -130,7 +137,7 @@ footer hr{border:0;height:1px;background:#0000001f;margin:52px 0}footer h2{font-
 <li><a href="app.html#messy-044">GI bleed on a blood thinner<svg class="ic" aria-hidden="true"><use href="#up"/></svg></a></li>
 <li><a href="app.html#messy-013">Hallucinations with Parkinson's<svg class="ic" aria-hidden="true"><use href="#up"/></svg></a></li>
 <li><a href="app.html#messy-014">Sedation and unsteady gait<svg class="ic" aria-hidden="true"><use href="#up"/></svg></a></li></ul></div>
-<div class="go"><p>Made-up patients only. No account needed.</p><a class="btn white" href="app.html">Try the demo<i><svg class="ic" aria-hidden="true"><use href="#right"/></svg></i></a></div>
+<div class="go"><p>Made-up patients only. You can try it without an account.</p><a class="btn white" href="app.html">Try the demo<i><svg class="ic" aria-hidden="true"><use href="#right"/></svg></i></a></div>
 </div></div></div></nav></header>
 <div class="shade" id="shade"></div>
 
@@ -174,9 +181,13 @@ footer hr{border:0;height:1px;background:#0000001f;margin:52px 0}footer h2{font-
 <div class="in"><b data-to="100" data-post="K">100K</b><p class="soft">or so emergency hospital stays a year from drug harm, in Americans 65 and older</p></div>
 <div class="in" style="--d:.1s"><b data-to="48" data-post="%">48%</b><p class="soft">of those stays were in people aged 80 or older</p></div>
 <div class="in" style="--d:.2s"><b data-to="67" data-post="%">67%</b><p class="soft">involved warfarin, insulin, antiplatelets or diabetes tablets</p></div></div>
-<p class="src soft">US estimates for 2007 to 2009. <a href="https://doi.org/10.1056/NEJMsa1103053">Budnitz et al., New England Journal of Medicine, 2011</a>, via PubMed.</p></div></section>
+<p class="src soft">US estimates for 2007 to 2009. <a href="https://doi.org/10.1056/NEJMsa1103053">Budnitz et al., New England Journal of Medicine, 2011</a>, via PubMed.</p>
+<figure class="trend in" aria-labelledby="trend-t"><h3 id="trend-t">More than 1 in 3 take five or more prescription drugs</h3><p>US adults aged 62 to 85</p>
+<div class="trend-two"><div><h4>Take five or more prescription drugs</h4><dl><div class="tr"><dt>2015–16</dt><dd><i style="--v:31%" aria-hidden="true"></i><b>31%</b></dd></div><div class="tr now"><dt>2021–23</dt><dd><i style="--v:35.7%;--w:.12s" aria-hidden="true"></i><b>35.7%</b></dd></div></dl></div>
+<div><h4>Take a combination that could interact badly</h4><dl><div class="tr"><dt>2015–16</dt><dd><i style="--v:25.7%" aria-hidden="true"></i><b>25.7%</b></dd></div><div class="tr now"><dt>2021–23</dt><dd><i style="--v:22.3%;--w:.12s" aria-hidden="true"></i><b>22.3%</b></dd></div></dl></div></div></figure>
+<p class="src soft">Survey of almost 5,000 people. <a href="https://doi.org/10.1001/jama.2026.17268">Qato et al., JAMA, 2026</a>, figures as reported by <a href="https://www.newsweek.com/1-in-5-older-americans-take-medications-that-could-cause-major-interactions-12489184">Newsweek</a>.</p></div></section>
 
-<section id="cases" style="padding-inline:0"><div style="padding:0 var(--gut)"><div class="wrap row in"><h2>Pick a patient</h2><div class="arrows"><button type="button" id="prev-b" aria-label="Earlier cases"><svg class="ic" aria-hidden="true"><use href="#prev"/></svg></button><button type="button" id="next-b" aria-label="More cases"><svg class="ic" aria-hidden="true"><use href="#next"/></svg></button></div></div></div>
+<section id="cases" style="padding-inline:0"><div style="padding:0 var(--gut)"><div class="wrap row in"><h2>100 patients to practise on</h2><div class="arrows"><button type="button" id="prev-b" aria-label="Earlier cases"><svg class="ic" aria-hidden="true"><use href="#prev"/></svg></button><button type="button" id="next-b" aria-label="More cases"><svg class="ic" aria-hidden="true"><use href="#next"/></svg></button></div></div></div>
 <ul class="rail" id="rail">
 <li><a class="case" href="app.html#messy-044"><h3>GI bleed on a blood thinner</h3><div><p class="soft">He's 74, with kidney disease and atrial fibrillation. Dizzy, and bleeding from the gut. Four drugs on the list.</p><b>Open case<svg class="ic" aria-hidden="true"><use href="#next"/></svg></b></div></a></li>
 <li><a class="case" href="app.html#messy-013"><h3>Hallucinations with Parkinson's</h3><div><p class="soft">She's 75, with dementia and incontinence. The hallucinations are getting worse and she keeps falling. Sodium is 128.</p><b>Open case<svg class="ic" aria-hidden="true"><use href="#next"/></svg></b></div></a></li>
@@ -188,8 +199,8 @@ footer hr{border:0;height:1px;background:#0000001f;margin:52px 0}footer h2{font-
 <details><summary>Does it mark my answers?<svg class="ic" aria-hidden="true"><use href="#down"/></svg></summary><p>No. It shows your answer next to the rules and the draft, and you judge the difference. Neither of them is a verified answer, so there is no score.</p></details>
 <details><summary>Has a clinician checked it?<svg class="ic" aria-hidden="true"><use href="#down"/></svg></summary><p>Not yet. No pharmacist or doctor has reviewed the model's drafts. The rules are based on part of the 2023 AGS Beers Criteria and still need checking against the published tables. "No flag found" doesn't mean safe.</p></details>
 <details><summary>How good are the drafts?<svg class="ic" aria-hidden="true"><use href="#down"/></svg></summary><p>Good enough to argue with. On 50 made-up notes, our automatic grader found no errors of the four kinds it looks for. But it uses the same rules as DoseCue, so it can't see mistakes outside them. In 5 of those notes the draft also stopped a drug the answer key hadn't flagged.</p><p>Tapers are the weak spot. We could check 17 of its sedative schedules, and 16 were too fast. Finding that is part of the practice.</p></details>
-<details><summary>Can I use it for a real patient?<svg class="ic" aria-hidden="true"><use href="#down"/></svg></summary><p>No. Use made-up notes only, and never paste anything from a real chart. In the browser demo, the note stays on your computer.</p></details>
-<details><summary>What does it cost?<svg class="ic" aria-hidden="true"><use href="#down"/></svg></summary><p>Nothing, and you don't need an account.</p></details>
+<details><summary>Can I use it for a real patient?<svg class="ic" aria-hidden="true"><use href="#down"/></svg></summary><p>No. Use made-up notes only, and never paste anything from a real chart. A note you add stays in your browser. If you sign in, your answers on the practice cases are saved to your account.</p></details>
+<details><summary>What does it cost?<svg class="ic" aria-hidden="true"><use href="#down"/></svg></summary><p>Nothing. You can try the demo without an account.</p></details>
 </div></div></section>
 
 <section><div class="wrap cta in"><canvas id="trail2" aria-hidden="true"></canvas><h2>Which one would you question first?</h2><p>A 74-year-old on four drugs is bleeding. Start there.</p><a class="btn white" href="app.html#messy-044">Try the demo<i><svg class="ic" aria-hidden="true"><use href="#right"/></svg></i></a></div></section>
@@ -197,7 +208,7 @@ footer hr{border:0;height:1px;background:#0000001f;margin:52px 0}footer h2{font-
 
 <footer><div class="wrap"><div class="foot"><p>DoseCue is polypharmacy practice for doctors and doctors in training. You review a made-up patient, then compare your calls.</p>
 <div><p class="k">This page</p><ul><li><a href="#how">How it works</a></li><li><a href="#skills">What you practise</a></li><li><a href="#questions">Questions</a></li></ul></div>
-<div><p class="k">Practise</p><ul><li><a href="app.html">Try the demo</a></li><li><a href="#cases">Pick a patient</a></li></ul></div></div>
+<div><p class="k">Practise</p><ul><li><a href="app.html">Try the demo</a></li><li><a href="#cases">Pick a patient</a></li><li><a href="login.html">Sign in</a></li></ul></div></div>
 <hr><h2>Every pill needs<br>a reason to stay</h2>
 <div class="fine"><span>Practice prototype. Not for real patients.</span><span>Not affiliated with the American Geriatrics Society.</span></div></div></footer>
 

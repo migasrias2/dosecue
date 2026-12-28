@@ -1,285 +1,114 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Start practicing · DoseCue</title>
-<meta name="description" content="Start practicing medication reviews on made-up cases with DoseCue. No account needed.">
+<title>Sign in | DoseCue</title>
+<meta name="description" content="Sign in to DoseCue or create an account. Polypharmacy practice for doctors and doctors in training.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='%231c1c1c'%3E%3Cg transform='rotate(-28 32 32)'%3E%3Cpath d='M28 8C14 9 3 16 3 25s11 16 25 17ZM36 8c14 1 25 8 25 17S50 41 36 42ZM3 38c13 14 45 14 58 0v3c0 10-13 17-29 17S3 51 3 41Z'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@800&family=Inter+Tight:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght,ROND@800,100&display=swap">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap">
 <style>
-/* same tokens as the app and landing page: one light palette, lime for action, risk colours only for risk */
-:root{color-scheme:light;--bg:#e3e3e3;--row:#ebebeb;--card:#f6f6f6;--ink:#1c1c1c;--soft:#5c5c5c;--line:#d3d3d3;--lime:#dff500;--red:#d81650;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.22,1,.36,1);--sh1:0 1px 2px #0000000f,0 8px 20px -8px #00000033;--sh2:0 2px 4px #0000000a,0 12px 22px -10px #00000024,0 34px 54px -26px #00000040;--gut:clamp(16px,3.6vw,48px)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p{margin:0;font-weight:400}
-a{color:inherit}
-button,input{font:inherit;color:inherit}
-[hidden]{display:none!important}
-:focus-visible{outline:3px solid #3b6cff;outline-offset:2px}
-.dot{font-family:Doto,"Inter Tight",sans-serif;font-variation-settings:"ROND" 100;font-weight:800;line-height:1;letter-spacing:-.02em}
-.small{font-size:14px;line-height:1.45;color:var(--soft)}
-svg.i{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
-a.skip{position:absolute;left:-999px}a.skip:focus{left:16px;top:16px;z-index:60}
+/* same look as the landing page: white, ink bar, lime, soft grey cards */
+:root{color-scheme:light;--bg:#fff;--ink:#1c1c1c;--muted:#f4f4f4;--soft:#666;--line:#e4e4e4;--lime:#dff500;--bad:#d81650;--out:cubic-bezier(.16,1,.3,1);--gut:24px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,p,fieldset{margin:0;padding:0;border:0}h1,h2{font-weight:500;letter-spacing:-.05em;line-height:1.02;text-wrap:balance}
+a{color:inherit}button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}
+::selection{background:var(--lime);color:#000}:focus-visible{outline:3px solid #3b6cff;outline-offset:3px;border-radius:6px}h2:focus{outline:none}
+.soft{color:var(--soft)}.skip{position:fixed;left:16px;top:-80px;z-index:90;background:var(--lime);padding:12px 18px;border-radius:6px}.skip:focus{top:16px}
+.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}
 
-/* page frame */
-.page{max-width:1220px;margin:0 auto;padding:18px var(--gut) 28px;display:flex;flex-direction:column;gap:18px}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 8px 8px 20px;border-radius:6px;background:var(--lime);color:#000;font-weight:500;text-decoration:none;transition:border-radius .5s var(--out),box-shadow .5s var(--out)}
+.btn i{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;transition:transform .3s var(--out)}
+@media(hover:hover){.btn:not(:disabled):hover{border-radius:50px;box-shadow:0 12px 30px -10px #0000003d}.btn:not(:disabled):hover i{transform:scale(1.1)}}
+.btn:disabled{background:var(--line);color:var(--soft);cursor:not-allowed}
+.btn.busy{cursor:progress}.btn.busy i{animation:beat .8s ease-in-out infinite alternate}@keyframes beat{to{transform:scale(.7)}}
 
-/* top bar */
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px}
-.brand{display:inline-flex;align-items:center;gap:9px;font-size:21px;font-weight:600;letter-spacing:-.045em;color:var(--ink);text-decoration:none;border-radius:9999px;padding:6px 4px;line-height:1;transition:opacity .2s var(--ease)}
-.brand:hover{opacity:.68}
-.brand svg.logo{width:22px;height:22px;fill:currentColor;flex:none}
-.top-acts{display:flex;align-items:center;gap:8px}
-.nav-link{display:inline-flex;align-items:center;height:42px;padding:0 15px;border-radius:9999px;font-size:14.5px;font-weight:500;color:var(--soft);text-decoration:none;transition:background-color .2s var(--ease),color .2s var(--ease)}
-.nav-link:hover{background:#ffffff99;color:var(--ink)}
+header{position:relative;z-index:5;display:flex;justify-content:center;padding:16px 16px 0}
+.bar{width:min(100%,672px);display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 18px;background:var(--ink);color:#fff;border-radius:8px;box-shadow:0 20px 44px -18px #0000005c}
+.brand{display:inline-flex;align-items:center;gap:9px;min-height:44px;text-decoration:none;font-size:25px;font-weight:600;letter-spacing:-.05em}.brand svg{width:25px;height:25px}
+.try{display:grid;place-items:center;min-height:44px;padding:0 18px;border-radius:5px;background:var(--lime);color:#000;font-weight:500;text-decoration:none;transition:border-radius .5s var(--out)}@media(hover:hover){.try:hover{border-radius:50px}}
 
-/* tactile 3D pill buttons: realistic bevel, inner light cushion, ambient depth, exact DoseCue colors */
-.btn,button.btn{position:relative;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:10px 24px;border-radius:9999px;background:linear-gradient(180deg,#fff 0%,#f7f7f7 52%,#eaeaea 100%);color:var(--ink);font-weight:500;text-shadow:0 1px 0 #ffffff99;box-shadow:inset 0 1.5px 1px #fff,inset 0 8px 14px -5px #fff,inset 8px 0 12px -7px #ffffffcc,inset -8px 0 12px -7px #ffffffcc,inset 0 -7px 13px -5px #0000001c,inset 0 -1.5px 1px #ffffffcc,0 0 0 1px #00000014,0 2px 3px #00000014,0 7px 15px -4px #0000001f,0 13px 24px -10px #0000001a;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .25s,color .25s}
-.btn:active:not(:disabled){transform:translateY(1px) scale(.985);box-shadow:inset 0 2px 5px #00000024,inset 0 -1px 1px #ffffffcc,0 0 0 1px #00000018,0 1px 2px #00000014}
-.btn:disabled{opacity:.55;cursor:not-allowed}
-.btn.sm{min-height:42px;height:42px;padding:0 17px;border-radius:9999px;font-size:14.5px;gap:7px}
-.btn.sm svg.i{width:16px;height:16px}
-.btn.lime{background:linear-gradient(180deg,#f0ff5c 0%,#dff500 48%,#c9e000 100%);color:var(--ink);text-shadow:0 1px 0 #ffffff85;box-shadow:inset 0 1.5px 1px #fffffff0,inset 0 9px 15px -4px #faffb5,inset 9px 0 13px -6px #f6ff94cc,inset -9px 0 13px -6px #f6ff94cc,inset 0 -8px 14px -4px #99af008f,inset 0 -1.5px 1px #f6ffa6b3,0 0 0 1px #b8cc00cc,0 2px 3px #424d0024,0 7px 16px -3px #85990042,0 14px 26px -8px #6f800038}
-.btn.lime:active:not(:disabled){transform:translateY(1px) scale(.985);box-shadow:inset 0 2px 6px #7d900070,inset 0 -1px 1px #f6ffa6b3,0 0 0 1px #afc200d4,0 1px 2px #424d0024}
-.btn.soft{background:linear-gradient(180deg,#f4f4f4 0%,#e9e9e9 52%,#dcdcdc 100%);color:var(--ink);font-weight:500;min-height:48px;padding:8px 18px;box-shadow:inset 0 1.5px 1px #ffffffeb,inset 0 8px 14px -5px #ffffffbd,inset 8px 0 12px -7px #ffffff99,inset -8px 0 12px -7px #ffffff99,inset 0 -7px 12px -5px #0000001f,inset 0 -1.5px 1px #ffffffa6,0 0 0 1px #00000014,0 2px 3px #00000012,0 6px 13px -4px #0000001a}
-.btn.soft:active:not(:disabled){transform:translateY(1px) scale(.985);box-shadow:inset 0 2px 5px #00000024,inset 0 -1px 1px #ffffff99,0 0 0 1px #00000018,0 1px 2px #00000012}
-.btn svg.arrow{transition:transform .35s var(--ease)}
-@media(hover:hover){
-  .btn:hover:not(:disabled){transform:translateY(-1px);background:linear-gradient(180deg,#fff 0%,#fafafa 50%,#ededed 100%);box-shadow:inset 0 1.5px 1.5px #fff,inset 0 9px 16px -5px #fff,inset 8px 0 12px -7px #ffffffdb,inset -8px 0 12px -7px #ffffffdb,inset 0 -7px 13px -5px #0000001a,inset 0 -1.5px 1px #ffffffd9,0 0 0 1px #00000017,0 3px 5px #00000017,0 10px 20px -5px #00000024,0 16px 30px -10px #0000001f}
-  .btn.lime:hover:not(:disabled){background:linear-gradient(180deg,#f3ff6b 0%,#e5fb0c 48%,#cce200 100%);box-shadow:inset 0 1.5px 1.5px #fffffff2,inset 0 10px 16px -4px #fbffbd,inset 9px 0 13px -6px #f7ff99cf,inset -9px 0 13px -6px #f7ff99cf,inset 0 -8px 14px -4px #82940099,inset 0 -1.5px 1px #f8ffb3b8,0 0 0 1px #abc000d1,0 3px 5px #424d002b,0 10px 22px -4px #7a8a0054,0 18px 32px -10px #66750047}
-  .btn.soft:hover:not(:disabled){transform:translateY(-1px);background:linear-gradient(180deg,#f7f7f7 0%,#ededed 50%,#e0e0e0 100%);box-shadow:inset 0 1.5px 1.5px #fffffff2,inset 0 9px 15px -5px #ffffffcc,inset 8px 0 12px -7px #ffffffab,inset -8px 0 12px -7px #ffffffab,inset 0 -7px 12px -5px #0000001c,inset 0 -1.5px 1px #ffffffb3,0 0 0 1px #00000017,0 3px 5px #00000014,0 9px 18px -5px #00000021}
-  .btn:hover:not(:disabled) svg.arrow{transform:translateX(3px)}
-}
-/* outer architectural panel (matches .panel in app.html) */
-.shell{background:var(--row);border-radius:46px;padding:10px;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:10px;min-height:648px;animation:shellIn .5s var(--spring) both}
-@keyframes shellIn{from{opacity:0;transform:translateY(14px) scale(.99)}}
+main{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center;max-width:1152px;margin:0 auto;padding:clamp(36px,6vh,72px) var(--gut) 56px}
+.side{width:100%;max-width:440px;justify-self:center}
+h1,#done h2{font-size:clamp(42px,5vw,62px)}.lead{margin-top:14px;font-size:19px;color:var(--soft)}
+form{display:grid;gap:18px;margin-top:30px}
+.field label:not(.roles label),legend{display:block;margin-bottom:7px;font-weight:500;padding:0}
+.box{position:relative}.box input{width:100%;min-height:56px;padding:0 18px;border:1px solid transparent;border-radius:6px;background:var(--muted);font-size:17px;transition:border-color .2s,background .2s}
+.box input:hover{background:#efefef}.box input:focus{outline:0;border-color:var(--ink);background:#fff;box-shadow:0 0 0 3px var(--lime)}.box input[aria-invalid=true]{border-color:var(--bad)}
+#password{padding-right:76px}#peek{position:absolute;right:6px;top:6px;min-width:60px;height:44px;border-radius:5px;font-size:15px;color:var(--soft)}#peek:hover{color:var(--ink)}
+.err{color:var(--bad);font-size:15px}.err:not(:empty){margin-top:6px}.help{margin-top:6px;font-size:15px;color:var(--soft)}.err:not(:empty)+.help{display:none}
+.roles{display:flex;flex-wrap:wrap;gap:8px}.roles label{position:relative;cursor:pointer}.roles input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.roles span{display:grid;place-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:var(--muted);transition:border-radius .4s var(--out),background .2s}.roles label:hover span{background:#ebebeb}.roles input:checked+span{background:var(--ink);color:#fff;border-radius:50px}.roles input:focus-visible+span{outline:3px solid #3b6cff;outline-offset:3px}
+.msg:empty{display:none}.msg{padding:12px 16px;border-radius:6px;background:#fdeef2;color:#a50f3b}
+#off{margin-top:24px;padding:14px 18px;border-radius:6px;background:var(--muted)}
+.link{padding:6px 0;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.link:hover{text-decoration-thickness:2px}
+.under{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:16px}
+#done .btn{margin-top:28px;min-width:220px}#done .link{display:block;margin-top:14px}#done p{overflow-wrap:anywhere}
 
-/* left visual stage: lime arch + interactive 3D dot-matrix capsule */
-.stage{position:relative;isolation:isolate;overflow:hidden;border-radius:36px;background:#ececea;padding:24px 28px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
-.stage::before{content:"";position:absolute;inset:-8% -14% -14%;z-index:-2;background:radial-gradient(ellipse 76% 68% at 50% 106%,#b9cf00 0%,#dff500 20%,#ebfa5c 36%,#f1f4cd 52%,#f4f4f1 72%,transparent 100%);filter:blur(22px);animation:breathe 14s ease-in-out infinite alternate}
-@keyframes breathe{to{transform:scale(1.06) translateY(-2.5%)}}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
-
-.stage-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.status-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 11px;border-radius:9999px;background:#ffffffd6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13.5px;font-weight:500;color:var(--ink);box-shadow:0 1px 2px #0000000a}
-.status-pill i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px #dff50055,inset 0 0 0 1px #aebf00;flex:none}
-.proto-tag{font-size:13px;color:var(--soft);background:#ffffffa6;padding:6px 12px;border-radius:9999px}
-
-.pill-slot{flex:1;min-height:240px;width:100%}
-
-.stage-foot{display:grid;gap:14px;max-width:44ch}
-.stage-foot h2{font-size:clamp(26px,2.55vw,36px);line-height:1.06;letter-spacing:-.048em;color:var(--ink);text-wrap:balance}
-.stage-foot p{font-size:15.5px;line-height:1.45;color:#3d422d;text-wrap:pretty}
-.chips{display:flex;flex-wrap:wrap;gap:6px;padding-top:2px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:14px;background:#ffffffc4;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:13.5px;color:#272a1d}
-.chip .dot{font-size:14px;color:var(--ink)}
-
-/* right form card */
-.form-card{background:#fff;border-radius:36px;padding:clamp(26px,3.3vw,44px);display:flex;flex-direction:column;justify-content:center;gap:22px;position:relative}
-.form-inner{width:100%;max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
-
-/* form header */
-.fhead{display:grid;gap:7px}
-.fhead h1{font-size:clamp(30px,3.1vw,40px);line-height:1.05;letter-spacing:-.048em}
-.fhead p{font-size:15.5px;color:var(--soft);line-height:1.45}
-
-/* fields */
-.fields{display:grid;gap:14px}
-.field{display:grid;gap:7px}
-.field label,.field .lbl{font-size:14px;font-weight:500;color:var(--ink);letter-spacing:-.01em}
-.input-wrap{position:relative;display:flex;align-items:center}
-.field input{width:100%;min-height:52px;padding:0 18px;border:1.5px solid transparent;border-radius:20px;background:var(--card);font-size:16px;color:var(--ink);outline:none;transition:background-color .22s var(--ease),border-color .22s var(--ease),box-shadow .22s var(--ease)}
-.field input::placeholder{color:#868686}
-.field input:hover{background:#f0f0f0}
-.field input:focus{background:#fff;border-color:var(--ink);box-shadow:0 0 0 4px #1c1c1c12}
-/* role chips  */
-.roles{display:flex;flex-wrap:wrap;gap:8px}
-.roles button{border:0;background:linear-gradient(180deg,#f4f4f4 0%,#e9e9e9 52%,#dcdcdc 100%);color:var(--ink);min-height:40px;padding:6px 16px;border-radius:9999px;font-size:14px;font-weight:500;cursor:pointer;text-shadow:0 1px 0 #ffffff8c;box-shadow:inset 0 1.5px 1px #ffffffeb,inset 0 7px 12px -5px #ffffffbd,inset 7px 0 10px -6px #ffffff99,inset -7px 0 10px -6px #ffffff99,inset 0 -6px 11px -4px #0000001c,inset 0 -1.5px 1px #ffffffa6,0 0 0 1px #00000014,0 2px 3px #00000012,0 5px 11px -4px #0000001a;transition:background .2s var(--ease),color .2s var(--ease),box-shadow .25s var(--ease),transform .25s var(--ease)}
-.roles button:hover{transform:translateY(-1px);background:linear-gradient(180deg,#f8f8f8 0%,#ededed 50%,#e0e0e0 100%)}
-.roles button[aria-pressed=true]{background:linear-gradient(180deg,#343434 0%,#1c1c1c 52%,#111 100%);color:#fff;text-shadow:0 1px 1px #00000066;box-shadow:inset 0 1.5px 1px #ffffff38,inset 0 8px 14px -5px #ffffff24,inset 8px 0 12px -7px #ffffff1c,inset -8px 0 12px -7px #ffffff1c,inset 0 -7px 14px -5px #00000080,inset 0 -1.5px 1px #ffffff24,0 0 0 1px #000000cc,0 2px 4px #0000002e,0 8px 16px -5px #00000040}
-.roles button:active{transform:translateY(1px) scale(.98)}
-
-/* inline note */
-.msg{display:flex;align-items:flex-start;gap:10px;padding:12px 15px;border-radius:18px;font-size:14px;line-height:1.4;background:var(--card);color:var(--ink)}
-.msg i{width:9px;height:9px;border-radius:50%;margin-top:5px;flex:none;background:var(--lime);box-shadow:0 0 0 3px #dff50055}
-
-/* start button and planned work */
-.submit{width:100%;min-height:54px;font-size:16px}
-.future{padding-top:14px;border-top:2px dotted #bdbdbd}
-
-/* footer */
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:4px 4px 0}
-
-/* responsive */
-@media(max-width:920px){
-  .shell{grid-template-columns:1fr;border-radius:38px;padding:8px;gap:8px;min-height:0}
-  .form-card{order:-1;border-radius:30px;padding:24px 20px}
-  .stage{border-radius:30px;padding:20px;min-height:300px}
-  .pill-slot{min-height:150px}
-  .nav-link{display:none}
-}
-@media(max-width:460px){
-  .page{padding-inline:12px}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
+/* the lime panel, with the picture cards from the landing page */
+.panel{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(520px,72vh,660px);display:flex;flex-direction:column;justify-content:flex-end;padding:36px;border-radius:32px;background:var(--lime)}
+.panel h2{font-size:clamp(38px,4.2vw,56px);max-width:8em}.panel>p{margin-top:14px;max-width:24em}
+.pic{position:absolute;z-index:-1;width:min(62%,290px);padding:8px;background:#fff;border-radius:8px;box-shadow:0 18px 36px -16px #00000045;margin:0;transition:transform .6s var(--out)}
+.pic img{display:block;width:100%;height:auto;aspect-ratio:334/220;object-fit:cover;border-radius:4px 4px 110px 110px}.pic figcaption{padding:8px 0 2px;text-align:center;font-weight:500}
+.pic.a{left:-14px;top:38px;transform:rotate(-9deg)}.pic.b{right:-22px;top:88px;transform:rotate(8deg)}@media(hover:hover){.panel:hover .pic.a{transform:rotate(-5deg) translateY(-6px)}.panel:hover .pic.b{transform:rotate(4deg) translateY(-6px)}}
+footer{position:relative;z-index:1;max-width:1152px;margin:0 auto;padding:0 var(--gut) 28px;font-size:14px;color:var(--soft)}
+@media(max-width:899px){main{grid-template-columns:minmax(0,1fr);padding-top:40px}.panel,#trail{display:none}}
+@media(max-width:479px){:root{--gut:20px}form .btn,#done .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<a class="skip btn" href="#main">Skip to start</a>
-<div class="page">
-<header class="topbar">
-<a class="brand" href="index.html" aria-label="DoseCue overview">
-<svg class="logo" width="22" height="22" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><g transform="rotate(-28 32 32)"><path d="M28 8C14 9 3 16 3 25s11 16 25 17ZM36 8c14 1 25 8 25 17S50 41 36 42ZM3 38c13 14 45 14 58 0v3c0 10-13 17-29 17S3 51 3 41Z"/></g></svg>
-<span>dosecue</span>
-</a>
-<div class="top-acts">
-<a class="nav-link" href="index.html">Overview</a>
-<a class="btn sm" href="app.html">Try the demo<svg class="i arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-</div>
-</header>
+<canvas id="trail" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to the form</a>
+<header><nav class="bar" aria-label="Main"><a class="brand" href="index.html" aria-label="DoseCue home"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><g transform="rotate(-28 32 32)"><path d="M28 8C14 9 3 16 3 25s11 16 25 17ZM36 8c14 1 25 8 25 17S50 41 36 42ZM3 38c13 14 45 14 58 0v3c0 10-13 17-29 17S3 51 3 41Z"/></g></svg>dosecue</a><a class="try" href="app.html">Try the demo</a></nav></header>
 
-<main id="main" class="shell">
-<!-- left visual stage -->
-<section class="stage" id="stage" aria-label="About DoseCue">
-<canvas id="pill-cv" aria-hidden="true"></canvas>
-<div class="stage-top">
-<span class="status-pill" id="env-status"><i aria-hidden="true"></i><span>Runs in your browser</span></span>
-<span class="proto-tag">Research prototype</span>
+<main id="main">
+<div class="side">
+<section id="card" aria-labelledby="title">
+<h1 id="title">Welcome back</h1><p class="lead" id="lead">Sign in and pick up a case.</p>
+<p id="off" hidden>Accounts aren't switched on yet. You can <a href="app.html">try the demo</a> without one.</p>
+<form id="form" novalidate>
+<fieldset data-field="role" hidden><legend>I'm a</legend><div class="roles"><label><input type="radio" name="role" value="Doctor" checked><span>Doctor</span></label><label><input type="radio" name="role" value="Doctor in training"><span>Doctor in training</span></label><label><input type="radio" name="role" value="Medical student"><span>Medical student</span></label><label><input type="radio" name="role" value="Other clinician"><span>Other clinician</span></label></div></fieldset>
+<div class="field" data-field="name"><label for="name">Name</label>
+<div class="box"><input id="name" name="name" type="text" autocomplete="name" maxlength="60" aria-describedby="name-err"></div><p class="err" id="name-err"></p><p class="help">Shown as the reviewer on your practice notes.</p></div>
+<div class="field" data-field="email"><label for="email">Email</label>
+<div class="box"><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" aria-describedby="email-err"></div><p class="err" id="email-err"></p></div>
+<div class="field" data-field="password"><label for="password">Password</label>
+<div class="box"><input id="password" name="password" type="password" autocomplete="current-password" maxlength="72" aria-describedby="password-err password-help"><button type="button" id="peek" aria-pressed="false" aria-label="Show password">Show</button></div><p class="err" id="password-err"></p><p class="help" id="password-help" hidden>At least 8 characters.</p></div>
+<p class="msg" id="msg" role="alert"></p>
+<button class="btn" id="go" type="submit"><span id="go-label">Sign in</span><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></i></button>
+</form>
+<div class="under">
+<button type="button" class="link" data-on="signin" data-view="signup">Create an account</button>
+<button type="button" class="link" data-on="signin" data-view="forgot">Forgot password?</button>
+<button type="button" class="link" data-on="signup" data-view="signin" hidden>I already have an account</button>
+<button type="button" class="link" data-on="forgot" data-view="signin" hidden>Back to sign in</button>
 </div>
-<div class="pill-slot" id="pill-slot" aria-hidden="true"></div>
-<div class="stage-foot">
-<h2>Every pill needs a reason to stay</h2>
-<p>Rules check. The model drafts. You decide.</p>
-<div class="chips" aria-label="What to know">
-<span class="chip">Made-up patients only</span>
-<span class="chip">Part of the 2023 Beers Criteria</span>
-</div>
-</div>
+<noscript><p>Signing in needs JavaScript. Turn it on and reload this page.</p></noscript>
 </section>
-
-<!-- right start card: no accounts exist in this prototype, so nothing here asks for an email or password -->
-<section class="form-card" aria-labelledby="form-title">
-<div class="form-inner">
-<div class="fhead">
-<h1 id="form-title">Start practicing</h1>
-<p>Work through messy, made-up medication lists. See why each drug was flagged, then decide what stays.</p>
+<section id="done" hidden><h2 id="done-title" tabindex="-1"></h2><p class="lead" id="done-text" role="status"></p>
+<button type="button" class="btn" id="done-go"><span id="done-label"></span><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></i></button><button type="button" class="link" id="done-out" hidden>Sign out</button></section>
 </div>
-<div class="fields">
-<div class="field">
-<span class="lbl" id="role-label">I'm a</span>
-<div class="roles" role="group" aria-labelledby="role-label" id="role-group">
-<button type="button" data-role="Doctor" aria-pressed="true">Doctor</button>
-<button type="button" data-role="Doctor in training" aria-pressed="false">Doctor in training</button>
-<button type="button" data-role="Medical student" aria-pressed="false">Medical student</button>
-<button type="button" data-role="Other clinician" aria-pressed="false">Other clinician</button>
-</div>
-</div>
-<div class="field">
-<label for="learner-name">Display name (optional)</label>
-<div class="input-wrap"><input id="learner-name" type="text" autocomplete="off" maxlength="60" placeholder="Any name you like" aria-describedby="name-help"></div>
-<p class="small" id="name-help">Your name and role go on the "Reviewed by" line of your practice note. They stay in this tab.</p>
-</div>
-</div>
-<a class="btn lime submit" id="start" href="app.html">Try the demo<svg class="i arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-<div class="msg"><i aria-hidden="true"></i><span>No account needed. Accounts aren't wired up yet in this prototype.</span></div>
-<p class="future small">Future: institution SSO. Not built yet.</p>
-</div>
-</section>
+<aside class="panel" aria-label="About DoseCue">
+<figure class="pic a"><img src="img/cascades.webp" alt="" width="720" height="470"><figcaption>Prescribing cascades</figcaption></figure>
+<figure class="pic b"><img src="img/tapers.webp" alt="" width="720" height="470"><figcaption>Tapers</figcaption></figure>
+<h2>Every pill needs a reason to stay</h2><p>Make your call on every drug, then compare it with the rules and a drafted plan.</p>
+</aside>
 </main>
+<footer>Practice prototype. Not for real patients.</footer>
 
-<footer class="small">
-<span>Practice tool only. Not for real patients. You decide every line.</span>
-</footer>
-</div>
-
+<script src="auth.js"></script><script src="login.js"></script>
 <script>
-{
-const $=id=>document.getElementById(id),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>{t=clamp(t);return t*t*(3-2*t)},frac=x=>x-Math.floor(x);
-const hash=(x,y=0,z=0)=>frac(Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453);
-const RISK=['#ea2c67','#5b8def','#58b13c','#ff8a1f'],INK=['#141414','#3d3d3d','#777','#b4b4b4'],LIME=['#8a9900','#b4c600','#dff500','#f4ff9a'];
-const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v+.5)/16-.5);
-
-/* dot-matrix pill renderer  */
-class Dots{
- constructor(cv,cell){this.cv=cv;this.g=cv.getContext('2d');this.cellFor=cell;this.spr=new Map;this.on=false;this.ptr={x:-1e4,y:-1e4,vx:0,vy:0,a:0};
-  new ResizeObserver(()=>{this.fit();if(!this.on||calm)this.draw?.(2)}).observe(cv);this.fit();
-  new IntersectionObserver(e=>{this.on=e[e.length-1].isIntersecting;if(this.on)this.loop()},{rootMargin:'80px'}).observe(cv)}
- fit(){const r=this.cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);this.w=r.width;this.h=r.height;this.d=d;this.cell=this.cellFor(innerWidth);this.cv.width=Math.round(this.w*d);this.cv.height=Math.round(this.h*d);this.cols=Math.ceil(this.w/this.cell);this.rows=Math.ceil(this.h/this.cell);this.spr.clear()}
- sprite(c,s){const k=c+s;let o=this.spr.get(k);if(!o){const r=Math.max(.5,this.cell*.41*s/12*this.d),n=Math.ceil(r*2+2);o=document.createElement('canvas');o.width=o.height=n;const g=o.getContext('2d');g.fillStyle=c;g.beginPath();g.arc(n/2,n/2,r,0,7);g.fill();this.spr.set(k,o)}return o}
- put(x,y,c,s=1,a=1){const q=Math.round(clamp(s,0,1.5)*12);if(q<1||a<=.02)return;const o=this.sprite(c,q),k=this.cell*this.d;this.g.globalAlpha=a;this.g.drawImage(o,Math.round((x+.5)*k-o.width/2),Math.round((y+.5)*k-o.height/2))}
- clear(){this.g.globalAlpha=1;this.g.clearRect(0,0,this.cv.width,this.cv.height)}
- loop(){if(this.run)return;if(calm){this.draw?.(2);return}this.run=true;const f=t=>{if(!this.on){this.run=false;return}const p=this.ptr;p.vx*=.9;p.vy*=.9;this.draw?.(t/1000);requestAnimationFrame(f)};requestAnimationFrame(f)}
- track(el){el.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=this.cv.getBoundingClientRect(),p=this.ptr,x=e.clientX-r.left,y=e.clientY-r.top;if(p.a){p.vx=clamp(p.vx+(x-p.x)*.22,-48,48);p.vy=clamp(p.vy+(y-p.y)*.22,-48,48)}p.x=x;p.y=y;p.a=1});el.addEventListener('pointerleave',()=>{this.ptr.a=0;this.ptr.x=this.ptr.y=-1e4})}
-}
-
-const RA=.64,RB=.6,LEN=1,SPAN=2*(LEN+RA);
-function drawPill(D,{x,y,size,roll,yaw,o,grow,t}){
- const cell=D.cell,u=SPAN/size,cr=Math.cos(roll),sr=Math.sin(roll),cy=Math.cos(yaw),sy=Math.sin(yaw);
- const a=[cr*cy,sr*cy,sy],b=[-sr,cr,0],c=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],g=o*.58;
- const R=(SPAN/2+g+.1)/u,x0=Math.max(0,Math.floor((x-R)/cell)),x1=Math.min(D.cols,Math.ceil((x+R)/cell)),y0=Math.max(0,Math.floor((y-R)/cell)),y1=Math.min(D.rows,Math.ceil((y+R)/cell)),P=D.ptr;
- const sd=(px,py,pz)=>{const T=px*a[0]+py*a[1]+pz*a[2];
-  let q=T-g,s=clamp(q,0,LEN),A=Math.max(Math.hypot(px-a[0]*(s+g),py-a[1]*(s+g),pz-a[2]*(s+g))-RA,-q-.14*(1-o));
-  q=T+g;s=clamp(q,-LEN,0);const B=Math.max(Math.hypot(px-a[0]*(s-g),py-a[1]*(s-g),pz-a[2]*(s-g))-RB,q);return A<B?[A,1,T]:[B,0,T]};
- for(let j=y0;j<y1;j++)for(let i=x0;i<x1;i++){
-  let sx=(i+.5)*cell,syy=(j+.5)*cell,lift=0;
-  if(P.a){const dx=sx-P.x,dy=syy-P.y,w=Math.exp(-(dx*dx+dy*dy)/4800);sx-=P.vx*w*.8;syy-=P.vy*w*.8;lift=w*.2}
-  const px=(sx-x)*u,py=-(syy-y)*u;if(Math.abs(px*-sr+py*cr)>RA+.02)continue;
-  let z=2.2,h=null;for(let n=0;n<24;n++){const s=sd(px,py,z);if(s[0]<.013){h=s;break}z-=Math.max(s[0],.022);if(z<-2.2)break}
-  if(!h)continue;
-  const cap=h[1],T=h[2],q=cap?T-g:T+g,s=cap?clamp(q,0,LEN):clamp(q,-LEN,0),off=s+(cap?g:-g),r=cap?RA:RB;
-  let nx=px-a[0]*off,ny=py-a[1]*off,nz=z-a[2]*off;const nl=Math.hypot(nx,ny,nz);nx/=nl;ny/=nl;nz/=nl;
-  const face=nl<r-.05,ang=[nx*b[0]+ny*b[1]+nz*b[2],nx*c[0]+ny*c[1]+nz*c[2]];
-  const cx=Math.floor(q*7),h1=hash(cx,Math.floor(ang[0]*6),Math.floor(ang[1]*6)+cap*9);
-  const pop=ease(grow*2.2-h1*.5-Math.hypot(px,py)*.3);if(pop<=0)continue;
-  let col,sz=.96+lift;
-  if(face){const rr=nl/r;if(rr>.84)col=(cap?LIME:INK)[2];else{const hh=hash(i,j,Math.floor(t*1.2+h1*9));col=hh<.28?RISK[Math.floor(hh*14)%4]:hh<.68?'#fff':(cap?LIME:INK)[0];sz=.7}}
-  else{const dif=clamp(-nx*.42+ny*.66+nz*.6),sp=Math.pow(clamp(-nx*.24+ny*.38+nz*.89),34);
-   let v=.1+dif*.78+sp*.7+BAYER[(j&3)*4+(i&3)]*.3;if(nz<.3)v-=.3;if(!cap)v-=.12;
-   col=(cap?LIME:INK)[v<.3?0:v<.56?1:v<(cap?1.02:.92)?2:3];
-   const s2=hash(cx*3.1,Math.floor(ang[0]*9),Math.floor(ang[1]*9));if(s2>.987)col=RISK[Math.floor(hash(s2*999,Math.floor(t*.5+s2*50))*4)]}
-  D.put(i,j,col,sz*pop)}
-}
-
-{const stage=$('stage'),slot=$('pill-slot'),D=new Dots($('pill-cv'),w=>w<640?6.5:8);D.track(stage);
- let yaw=0,rol=0;
- D.draw=t=>{D.clear();if(!D.w||!D.h)return;
-  const sr=stage.getBoundingClientRect(),br=slot.getBoundingClientRect();
-  const X=br.left-sr.left+br.width/2,Y=br.top-sr.top+br.height/2+(calm?0:Math.sin(t*.85)*4);
-  const size=Math.min(br.height*1.12,br.width*.76,340);
-  const grow=2;
-  const P=D.ptr,px=P.a?clamp((P.x/D.w-.5)*2,-1,1):0,py=P.a?clamp((P.y/D.h-.5)*2,-1,1):0;
-  yaw+=(px*.5-yaw)*.06;rol+=(py*.22-rol)*.06;
-  const open=calm?.12:.08+.07*(.5+.5*Math.sin(t*.65));
-  /* quiet dot field along the arch */
-  for(let j=0;j<D.rows;j++)for(let i=0;i<D.cols;i++){
-   const h=hash(i,j);if(h>.3)continue;
-   const sx=(i+.5)*D.cell,sy=(j+.5)*D.cell,u=(sx/D.w-.5)/.65,v=(1-sy/D.h)/.78,arch=Math.max(0,1-Math.hypot(u,v));
-   const n=Math.sin(i*.15+t*.25)*Math.sin(j*.19-t*.18);let val=n*.6+h-.12+arch*.65;
-   if(P.a){const dx=sx-P.x,dy=sy-P.y;val+=1.05*Math.exp(-(dx*dx+dy*dy)/7500)}
-   if(val>.36)D.put(i,j,arch>.32?'#99ab00':'#c7c7c7',clamp((val-.24)*.72,.2,.72))}
-  drawPill(D,{x:X,y:Y,size,roll:.58+rol+(calm?0:Math.sin(t*.45)*.03),yaw:yaw-.14,o:open,grow,t});
- };
- D.draw(2);
-}
-
-/* live server detection (matches app.html) */
-if(/^https?:$/.test(location.protocol)&&location.hostname!=='t3-page.localhost'){
- fetch('api/health').then(r=>r.ok?r.json():null).then(j=>{
-  if(!j?.dosecue)return;
-  $('env-status').querySelector('span').textContent=j.model?'Server + model connected':'Local server connected';
- }).catch(()=>{});
-}
-
-/* role picker and optional display name. Both stay in this tab (sessionStorage) and are read by app.html */
-const KEY='dosecue_learner',roles=[...$('role-group').querySelectorAll('[data-role]')],nameBox=$('learner-name');
-const saved=()=>{try{return JSON.parse(sessionStorage.getItem(KEY))||{}}catch{return{}}};
-const chooseRole=role=>roles.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.role===role)));
-const save=()=>{const role=roles.find(b=>b.getAttribute('aria-pressed')==='true').dataset.role;
- try{sessionStorage.setItem(KEY,JSON.stringify({role,name:nameBox.value.trim().slice(0,60)}))}catch{/* storage is blocked: the demo works without it */}};
-{const s=saved();if(roles.some(b=>b.dataset.role===s.role))chooseRole(s.role);if(typeof s.name==='string')nameBox.value=s.name}
-$('role-group').addEventListener('click',e=>{const b=e.target.closest('[data-role]');if(b)chooseRole(b.dataset.role)});
-$('start').addEventListener('click',save);
-nameBox.addEventListener('keydown',e=>{if(e.key==='Enter')$('start').click()});
+{const calm=matchMedia('(prefers-reduced-motion:reduce)');
+// pointer trail: heat spreads and fades on a coarse grid, and an ordered dither turns it into dots
+const BAYER=[0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21].map(v=>(v+.5)/64);
+const trail=(cv,zone,[r,g,b],size)=>{const ctx=cv.getContext('2d'),CELL=4;let w=0,h=0,heat,next,img,last=null,quiet=0,running=false;
+ const fit=()=>{w=Math.ceil(cv.clientWidth/CELL);h=Math.ceil(cv.clientHeight/CELL);if(!w||!h)return;cv.width=w;cv.height=h;heat=new Float32Array(w*h);next=new Float32Array(w*h);img=ctx.createImageData(w,h)};
+ const dab=(x,y,power)=>{const R=size/CELL,x0=Math.max(1,x-2*R|0),x1=Math.min(w-2,x+2*R|0),y0=Math.max(1,y-2*R|0),y1=Math.min(h-2,y+2*R|0);for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++){const k=j*w+i;heat[k]=Math.min(.95,heat[k]+power*Math.exp(-((i-x)**2+(j-y)**2)/(R*R)))}};
+ const frame=()=>{let top=0;for(let j=1;j<h-1;j++)for(let i=1;i<w-1;i++){const k=j*w+i,v=Math.max(0,(heat[k]+heat[k-1]+heat[k+1]+heat[k-w]+heat[k+w])*.2-.006);next[k]=v;if(v>top)top=v;const p=k*4;img.data[p]=r;img.data[p+1]=g;img.data[p+2]=b;img.data[p+3]=v*v*1.3>BAYER[(j&7)*8+(i&7)]?255:0}
+  [heat,next]=[next,heat];ctx.putImageData(img,0,0);quiet=top>.01?0:quiet+1;if(quiet<3)requestAnimationFrame(frame);else running=false};
+ addEventListener('pointermove',e=>{if(e.pointerType==='touch'||calm.matches||!w)return;const box=cv.getBoundingClientRect(),z=zone.getBoundingClientRect();if(e.clientY>z.bottom||e.clientY<z.top){last=null;return}
+  const x=(e.clientX-box.left)/CELL,y=(e.clientY-box.top)/CELL,from=last||{x,y},n=Math.min(24,Math.ceil(Math.hypot(x-from.x,y-from.y)/5));for(let s=1;s<=n;s++)dab(from.x+(x-from.x)*s/n,from.y+(y-from.y)*s/n,.15);last={x,y};quiet=0;if(!running){running=true;requestAnimationFrame(frame)}},{passive:true});
+ addEventListener('resize',fit);fit()};
+trail(document.getElementById('trail'),document.body,[223,245,0],62);
 }
 </script></body></html>
